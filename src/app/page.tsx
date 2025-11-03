@@ -1,7 +1,7 @@
 export default function Home() {
 	return (
 		<div>
-			Hello World!
+			<marquee>WEB NGAN FAI MAI</marquee>
 		</div>
 	);
 }

@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist,Geist_Mono, Noto_Sans_Thai, Inter } from "next/font/google";
 import "../index.css";
+import "../global.css";
 import Providers from "@/components/providers";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
-	subsets: ["latin"],
+
+const notoSansThai = Noto_Sans_Thai({
+	variable: "--font-noto-sans-thai",
+	subsets: ["thai", "latin"],
 });
 
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
+const inter = Inter({
+	variable: "--font-inter",
 	subsets: ["latin"],
-});
+})
 
 export const metadata: Metadata = {
 	title: "oph2026edit",
@@ -26,7 +28,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+				className={`${notoSansThai.variable} ${inter.variable} antialiased`}
 			>
 				<Providers>
 						{children}

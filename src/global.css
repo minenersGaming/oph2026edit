@@ -1,0 +1,7 @@
+body {
+    font-family: var(--font-sans);
+}
+
+.gradient-blue {
+    background: linear-gradient(99deg, #467BCA 1.21%, #354FB0 47.15%, #042284 99.05%);
+}
