@@ -6,7 +6,7 @@ const Lamp: FC<{
 }> = ({ className }) => {
   return (
     <svg
-    className={`${className}`}
+      className={`${className}`}
       viewBox="0 0 1048 1920"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -41,8 +41,8 @@ const Lamp: FC<{
           y2="780.32"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" stop-opacity="0.82" />
-          <stop offset="1" stop-color="#F3E19D" stop-opacity="0.18" />
+          <stop stopColor="#F4F2C4" stopOpacity="0.82" />
+          <stop offset="1" stopColor="#F3E19D" stopOpacity="0.18" />
         </linearGradient>
       </defs>
     </svg>
