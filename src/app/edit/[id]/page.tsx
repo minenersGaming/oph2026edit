@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 import ShowWarning from "@/components/ShowWarning";
-import BackArrow from "@/app/vector/BackArrow";
+import BackArrow from "@/vectors/BackArrow";
 import TestimgLink from "@/components/explodingcomputer";
 import useFormik from "formik";
 
