@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import ShowWarning from "@/components/ShowWarning";
 import BackArrow from "@/app/vector/BackArrow";
 import TestimgLink from "@/components/explodingcomputer";
+import useFormik from "formik";
 
 const statusDisplay = {
 	passed: { text: "ผ่านการตรวจสอบ", color: "#19C57C" },
@@ -14,6 +15,12 @@ const statusDisplay = {
 const status = "pending"; // Example status, replace later
 
 const EditPage = () => {
+	const formik = useFormik({
+		initialValues: {
+			orgName: "",
+			orgEnglishName: "",
+			orgMember: ""
+		},});
 	const { id } = useParams();
 	console.log("Editing organization with id:", id);
 	return (
@@ -39,19 +46,17 @@ const EditPage = () => {
 						</p>
 					</div>
 					<div className="flex flex-row justify-end">
-						<button>
-							<div className="gradient-blue flex h-[40px] w-[120px] lg:h-[55px] lg:w-[206px] flex-row items-center justify-center rounded-full px-5 py-2.5 transition-all hover:scale-105">
+							<div className="gradient-blue flex h-10 w-[120px] lg:h-[55px] lg:w-[206px] flex-row items-center justify-center rounded-full px-5 py-2.5 transition-all hover:scale-105">
 								<p className="text-[16px] lg:text-[26px] text-white">ส่งการแก้ไข</p>
 							</div>
-						</button>
 					</div>
 				</div>
 			</div>
 			<div className="mt-10 flex flex-row items-center justify-center">
-				<div className="gradient-blue flex flex-col h-80 w-[300px] lg:w-[856px] md:flex-row items-center justify-evenly rounded-[50px]">
+				<div className="gradient-blue flex flex-col h-80 max-w-[856px] md:flex-row items-center justify-evenly rounded-[50px]">
 					<img className="w-[150px] h-[150px] lg:h-[278px] lg:w-[278px] rounded-[20px]" src={TestimgLink}/>
-					<div className="visible md:hidden h-[290px] w-[7px] rounded-[20px] bg-white" />
-					<div className="flex h-[278px] w-[500px] flex-col items-start justify-center">
+					<div className="hidden sm:visible h-[290px] w-[7px] rounded-[20px] bg-white" />
+					<div className="flex h-auto w-auto p-[10px] flex-col items-start justify-center">
 						<p className="font-bold text-[30px] lg:text-[44px] text-white">ชมรมคอมพิวเตอร์ไฟไหม้</p>
 						<p className="mt-5 font-normal text-[20px] lg:text-[26px] text-white uppercase">computer on fire club</p>
 					</div>
