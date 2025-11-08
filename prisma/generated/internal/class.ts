@@ -22,7 +22,7 @@ const config: runtime.GetPrismaClientConfig = {
       "value": "prisma-client"
     },
     "output": {
-      "value": "/Users/emmu/dev/oph2026edit/prisma/generated",
+      "value": "C:\\Users\\beta0\\OneDrive\\เดสก์ท็อป\\programming\\tucmc\\edit\\oph2026edit\\prisma\\generated",
       "fromEnvVar": null
     },
     "config": {
@@ -32,12 +32,12 @@ const config: runtime.GetPrismaClientConfig = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "darwin-arm64",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/Users/emmu/dev/oph2026edit/prisma/schema/schema.prisma",
+    "sourceFilePath": "C:\\Users\\beta0\\OneDrive\\เดสก์ท็อป\\programming\\tucmc\\edit\\oph2026edit\\prisma\\schema\\schema.prisma",
     "isCustomOutput": true
   },
   "relativePath": "../schema",

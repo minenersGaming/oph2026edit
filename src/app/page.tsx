@@ -1,18 +1,29 @@
+import Topline from "@/vectors/Topline";
 import Windows from "@/vectors/Windows";
 import LightBeams from "@/vectors/LightBeams";
 import StarL from "@/vectors/StarL";
+import StarR from "@/vectors/StarR";
 import GoogleIcon from "@/vectors/GoogleIcon";
 
 export default function Home() {
   return (
     <section className="h-screen bg-linear-to-bl from-[#467BCA] via-[#354FB0] via-41% to-[#042284] relative">
+      {/*TopLine md*/}
+      <div className="absolute w-full h-auto flex justify-center pt-0 lg:hidden">
+        <Topline className="w-[80vw] h-auto block" />
+      </div>
+      {/*star md*/}
       <div className="absolute ml-3 h-screen justify-start flex z-40 lg:hidden">
         <StarL className="w-1/2" />
+        <StarR className="w-1/2" />
       </div>
+      {/*star lg*/}
       <div className="hidden lg:block "></div>
+      {/*light beam */}
       <div className="absolute top-0 right-0 z-20">
         <LightBeams className="h-screen" />
       </div>
+      {/* window md */}
       <div className="flex flex-col items-center justify-center h-full space-y-16 z-30 relative">
         <div className="-mt-10">
           <Windows className="h-[40vh]" />
