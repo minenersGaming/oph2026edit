@@ -16,12 +16,12 @@ const statusDisplay = {
 const status = "pending"; // Example status, replace later
 
 const EditPage = () => {
-  const org = sampleClub;
+  const PageData = sampleClub;
   const formik = useFormik({
     initialValues: {
-      orgName: org.orgName,
-      orgEnglishName: org.orgEnglishName,
-      orgMember: org.orgMember,
+      Name: PageData.name,
+      EnglishName: PageData.englishName,
+      Member: PageData.member,
     },
     onSubmit: (values) => {
       console.log("Form submitted:", values);
@@ -70,10 +70,10 @@ const EditPage = () => {
           <div className="hidden sm:visible h-[290px] w-[7px] rounded-[20px] bg-white" />
           <div className="flex h-auto w-auto p-[10px] flex-col items-start justify-center">
             <p className="font-bold text-[30px] lg:text-[44px] text-white">
-              ชมรมคอมพิวเตอร์ไฟไหม้
+              ชมรม{PageData.name}
             </p>
             <p className="mt-5 font-normal text-[20px] lg:text-[26px] text-white uppercase">
-              computer on fire club
+              {PageData.englishName}
             </p>
           </div>
         </div>
