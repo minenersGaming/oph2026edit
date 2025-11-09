@@ -10,6 +10,13 @@ body {
     #042284 99.05%
   );
 }
+
+.gradient-text-blue {
+  background: linear-gradient(90deg, #467bca 0%, #354fb0 47%, #042284 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .register-gradient-blue {
   background: linear-gradient(67deg, #042284 0%, #354fb0 96.24%);
 }
