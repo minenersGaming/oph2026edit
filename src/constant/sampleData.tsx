@@ -1,5 +1,5 @@
 export const sampleClub = {
-  orgName: "ชมรมคอมพิวเตอร์ไฟไหม้",
-  orgEnglishName: "Computer on Fire Club",
-  orgMember: "10",
+  name: "คอมพิวเตอร์ไฟไหม้",
+  englishName: "Computer on Fire",
+  member: "10",
 };

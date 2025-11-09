@@ -29,7 +29,7 @@ const RegisterPage = () => {
               <div className="relative w-full">
                 <input
                   type="text"
-                  placeholder="clubs@triamudom.com"
+                  placeholder="clubs@triamudom.ac.th"
                   value={formik.values.email}
                   onChange={formik.handleChange}
                   className="border-2 border-gray-300 rounded px-3 pt-2 pb-2 w-[90%] block relative left-1/2 -translate-x-1/2"
@@ -75,8 +75,8 @@ const RegisterPage = () => {
                         สายการเรียน
                       </option>
                       <option value={1}>วิทย์-คณิต</option>
-                      <option value={2}>ศิลป์-คำนวน</option>
-                      <option value={3}>ศิลป์-ฝรั่งเศษ</option>
+                      <option value={2}>ศิลป์-คำนวณ</option>
+                      <option value={3}>ศิลป์-ฝรั่งเศส</option>
                       <option value={4}>ศิลป์-สเปน</option>
                       <option value={5}>ศิลป์-จีน</option>
                       <option value={6}>ศิลป์-เยอรมัน</option>
@@ -90,7 +90,7 @@ const RegisterPage = () => {
               <div className="w-full flex justify-center">
                 <button
                   type="submit"
-                  className="border border-[#4565DB] text-[#4565DB] text-xl rounded-sm mt-3 mb-7 py-1 px-3 "
+                  className="border border-[#4565DB] text-[#4565DB] text-xl rounded-sm mt-3 mb-7 py-1 px-3 uppercase"
                 >
                   submit
                 </button>
