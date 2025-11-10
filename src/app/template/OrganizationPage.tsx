@@ -47,12 +47,12 @@ export default function OrganizationPage({
       <div className=" flex">
         {/* status box */}
         <div className="flex justify-start items-center flex-1 ">
-          <p className="pr-1 md:pr-2.5 font-normal text-[#354FB0] text-[11px] md:text-5 lg:text-[26px]">
+          <p className="pr-1 md:pr-2.5 font-normal text-[#354FB0] text-[11px] md:text-[16px] lg:text-[26px]">
             {"สถานะ :"}
           </p>
           <p
             className={
-              "font-normal text-[#354FB0] text-[11px] md:text-5 lg:text-[26px]"
+              "font-normal text-[#354FB0] text-[11px] md:text-[16px] lg:text-[26px]"
             }
             style={{ color: display.color }}
           >
@@ -81,7 +81,7 @@ export default function OrganizationPage({
 
         <section className=" flex items-center justify-center">
           <div className="gradient-blue flex items-center rounded-[20px] w-full">
-            <div className="w-full flex flex-col justify-center m-4">
+            <div className="w-full flex flex-col justify-center m-4 md:my-7 lg:my-10">
               <p className="text-center font-bold text-md md:text-2xl text-white">
                 {receivedData.thaiName}
               </p>
@@ -110,12 +110,10 @@ export default function OrganizationPage({
         {/* section 2 ชมรมนี้ทำอะไรฝการรับสมัคร */}
         <section className="flex flex-col  my-5">
           <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
-            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
-              ชมรมนี้ทำอะไร
-            </p>
+            <p className="edit-sm-text-header">องค์กรนี้ทำอะไร</p>
             <div className="hidden md:flex md:flex-col  lg:w-[220px]">
               <p className="md:-mb-3 lg:mb-[-17px] text-left font-inter md:text-[40px] lg:text-[60px] not-italic font-bold gradient-text-blue">
-                ชมรมนี้
+                องค์กรนี้
               </p>
               <p className="md:-mt-3 lg:mt-[-17px] text-right font-inter md:text-[40px] lg:text-[60px] not-italic font-bold gradient-text-blue">
                 ทำอะไร
@@ -140,7 +138,7 @@ export default function OrganizationPage({
         {/*section 3 ประโยชน์/วิชา */}
         <section className="flex flex-col  my-5">
           <div className="flex flex-col items-center  md:flex-row md:justify-between mt-5">
-            <p className=" md:hidden w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
+            <p className="edit-sm-text-header">
               ตำแหน่งและหน้าที่ในแต่ละตำแหน่ง
             </p>
             <img
@@ -172,9 +170,7 @@ export default function OrganizationPage({
         {/* section 4 ผลงาน */}
         <section className="flex flex-col  my-5">
           <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
-            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
-              ผลงานของชมรม
-            </p>
+            <p className="edit-sm-text-header">ผลงานของชมรม</p>
             <div className=" hidden md:flex md:flex-col  lg:w-[220px]">
               <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold leading-18 gradient-text-blue  p-0">
                 ผลงาน

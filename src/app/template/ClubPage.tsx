@@ -120,9 +120,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
         {/* section 2 ชมรมนี้ทำอะไรฝการรับสมัคร */}
         <section className="flex flex-col  my-5">
           <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
-            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
-              ชมรมนี้ทำอะไร
-            </p>
+            <p className="edit-sm-text-header">ชมรมนี้ทำอะไร</p>
             <div className="hidden md:flex md:flex-col  lg:w-[220px]">
               <p className="md:-mb-3 lg:mb-[-17px] text-left font-inter md:text-[40px] lg:text-[60px] not-italic font-bold gradient-text-blue">
                 ชมรมนี้
@@ -150,12 +148,12 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
         {/*section 3 ประโยชน์/วิชา */}
         <section className="flex flex-col  my-5">
           <div className="flex flex-col items-center  md:flex-row md:justify-between mt-5">
-            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
+            <p className="edit-sm-text-header">
               ประโยชน์ที่ได้รับจากการเข้าชมรม
             </p>
             <img
               src={receivedData.benefit.img}
-              className=" aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px]  "
+              className="aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px]"
             />
             <div className="hidden  md:flex md:flex-col items-start">
               <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold leading-18 gradient-text-blue  p-0">
@@ -182,9 +180,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
         {/* section 4 ผลงาน */}
         <section className="flex flex-col  my-5">
           <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
-            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
-              ผลงานของชมรม
-            </p>
+            <p className="edit-sm-text-header">ผลงานของชมรม</p>
             <div className=" hidden md:flex md:flex-col  lg:w-[220px]">
               <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold leading-18 gradient-text-blue  p-0">
                 ผลงาน
@@ -197,7 +193,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
             </div>
             <img
               src={receivedData.performance.img}
-              className=" aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px] "
+              className="aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px]"
             />
           </div>
           <div className="w-full  flex justify-end mb-5">

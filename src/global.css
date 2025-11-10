@@ -17,6 +17,27 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-.register-gradient-blue {
-  background: linear-gradient(67deg, #042284 0%, #354fb0 96.24%);
+/*edit page format*/
+/* edit-screen-item-use*/
+
+.edit-sm-text-header {
+  width: 100%;
+  font-size: 1.4rem;
+  text-align: left;
+  font-weight: 700;
+  background: linear-gradient(90deg, #467bca 0%, #354fb0 47%, #042284 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@media (min-width: 768px) {
+  .edit-sm-text-header {
+    display: none;
+  }
+}
+
+.edit-sm-text-paragraph {
+}
+.edit-sm-text-review {
 }

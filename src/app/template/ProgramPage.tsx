@@ -119,9 +119,7 @@ export default function ProgramPage({
         {/* section 2 การรับสมัคร */}
         <section className="flex flex-col  my-5">
           <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
-            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
-              การรับสมัครและการสอบเข้า
-            </p>
+            <p className="edit-sm-text-header">การรับสมัครและการสอบเข้า</p>
             <div className="hidden md:flex md:flex-col md:w-[200px] lg:w-[280px] ">
               <p className="md:-mb-3 lg:mb-[-17px] text-left font-inter md:text-[30px] lg:text-[40px] not-italic font-bold gradient-text-blue">
                 การรับสมัคร
@@ -155,7 +153,7 @@ export default function ProgramPage({
         {/*section 3 วิชา */}
         <section className="flex flex-col my-5">
           <div className="flex flex-col items-center md:flex-row md:justify-between mt-5">
-            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
+            <p className="edit-sm-text-header">
               วิชา/หลักสูตรเพิ่มเติมที่เรียน
             </p>
             <img
@@ -186,9 +184,7 @@ export default function ProgramPage({
         {/* section 4 ความน่าสนใจ */}
         <section className="flex flex-col  my-5">
           <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
-            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
-              ความน่าสนใจของสายการเรียน
-            </p>
+            <p className="edit-sm-text-header">ความน่าสนใจของสายการเรียน</p>
             <div className=" hidden md:flex md:flex-col  lg:w-[220px]">
               <p className="text-right font-inter md:mb-[-18px] md:text-[30px] lg:text-[40px] not-italic font-bold leading-18 gradient-text-blue">
                 ความ
@@ -218,7 +214,7 @@ export default function ProgramPage({
       </div>
       {/* section รีวิว จากรุ่นพี่ */}
       <section className=" md:w-full lg:w-[830px] mx-auto  flex flex-col">
-        <p className="text-center font-inter mb-20 text-2xl md:text-[40px] lg:text-[60px] not-italic font-bold  gradient-text-blue ">
+        <p className="text-center font-inter mb-10 md:mb-20 text-2xl md:text-[40px] lg:text-[60px] not-italic font-bold  gradient-text-blue ">
           รีวิวจากรุ่นพี่
         </p>
         {/* div แต่ละ comment */}
