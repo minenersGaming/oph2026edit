@@ -86,19 +86,19 @@ export default function Template() {
     },
   });
   return (
-    <div className="m-5 md:m-20 lg:my-40 lg:mx-auto  lg:w-[950px] border-2 border-red-800 flex flex-col">
+    <div className="m-5 md:m-20 lg:my-40 lg:mx-auto  lg:w-[950px] flex flex-col">
       {/*<ShowWarning text="This is a warning message!" />*/}
       {/* ย้อนหลับ button */}
-      <div className="flex w-auto flex-row justify-start items-center border hover:scale-105">
+      <div className="flex w-auto flex-row justify-start items-center  hover:scale-105">
         <BackArrow className="w-9 md:w-10 lg:w-[37px] pr-1 md:pr-2.5" />
         <p className="font-normal text-[#354FB0] text-md md:text-[24px]">
           ย้อนกลับ
         </p>
       </div>
       {/*top box*/}
-      <div className="border flex">
+      <div className=" flex">
         {/* status box */}
-        <div className="flex justify-start items-center flex-1 border">
+        <div className="flex justify-start items-center flex-1 ">
           <p className="pr-1 md:pr-2.5 font-normal text-[#354FB0] text-[11px] md:text-5 lg:text-[26px]">
             {"สถานะ :"}
           </p>
@@ -127,11 +127,12 @@ export default function Template() {
           </p>
         </div>
       </div>
-      <div className=" my-7 md:my-10 md:mx-10 border border-blue-600 lg:mx-auto lg:w-[772px] flex flex-col">
+
+      <div className=" my-7 md:my-10 md:mx-auto md:w-[580px] lg:mx-auto lg:w-[772px] flex flex-col">
         {/*section 1 ป้ายชมรม  */}
-        <section className="border border-amber-700 flex items-center justify-center">
+        <section className=" flex items-center justify-center">
           <div className="gradient-blue flex items-center rounded-[20px] w-full">
-            <div className="h-30 md:h-45 lg:h-[187px] w-auto border flex items-center">
+            <div className="h-30 md:h-45 lg:h-[187px] w-auto  flex items-center">
               {/* img size 47*47 px*/}
               <img
                 className="aspect-square h-full rounded-[20px] m-2 md:m-5"
@@ -140,7 +141,7 @@ export default function Template() {
               <div className=" h-[110%] w-[5px] rounded-[20px] bg-white" />
             </div>
 
-            <div className="flex-1 flex flex-col m-2 md:mx-5 border h-30 md:h-45 lg:h-[187px]">
+            <div className="flex-1 flex flex-col m-2 md:mx-5  h-30 md:h-45 lg:h-[187px]">
               <div className="flex flex-col">
                 <p className="font-bold text-md md:text-2xl text-white">
                   {exampleCLub.thaiName}
@@ -171,116 +172,126 @@ export default function Template() {
         </section>
 
         {/* section 2 ชมรมนี้ทำอะไร */}
-        <section className="flex flex-col border my-5">
-          <div className="flex items-center border flex-col md:flex-row md:justify-between mt-5">
-            <div className="hidden md:flex md:flex-col border lg:w-[220px]">
-              <p className="md:-mb-3 lg:mb-[-17px] text-left font-inter md:text-[50px] lg:text-[70px] not-italic font-bold gradient-text-blue">
+        <section className="flex flex-col  my-5">
+          <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
+            <div className="hidden md:flex md:flex-col  lg:w-[220px]">
+              <p className="md:-mb-3 lg:mb-[-17px] text-left font-inter md:text-[40px] lg:text-[60px] not-italic font-bold gradient-text-blue">
                 ชมรมนี้
               </p>
-              <p className="md:-mt-3 lg:mt-[-17px] text-right font-inter md:text-[50px] lg:text-[70px] not-italic font-bold gradient-text-blue">
+              <p className="md:-mt-3 lg:mt-[-17px] text-right font-inter md:text-[40px] lg:text-[60px] not-italic font-bold gradient-text-blue">
                 ทำอะไร
               </p>
             </div>
-            <p className=" md:hidden border w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
+            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
               ชมรมนี้ทำอะไร
             </p>
             <img
               src={exampleCLub.work.img}
-              className=" aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px] border"
+              className=" aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px] "
             />
           </div>
-          <div className="w-full border flex justify-end mb-5">
+          <div className="w-full  flex justify-end mb-5">
             <p className=" text-center text-[11px] w-full md:text-[16px] md:w-[380px] lg:w-[500] text-[#354FB0]">
               ภาพบรรยากาศในชมรม
               <Pencil className="inline-block w-3 md:w-auto" />
             </p>
           </div>
-          <p className="text-[#354FB0] text-[11px] md:text-md">
+          <p className="text-[#354FB0] text-sm md:text-md">
             {exampleCLub.work.text}
           </p>
         </section>
 
         {/*section 3 ประโยชน์ */}
-        <section className="flex flex-col border my-5">
-          <div className="flex items-center border flex-col md:flex-row md:justify-between mt-5">
+        <section className="flex flex-col  my-5">
+          <div className="flex flex-col items-center  md:flex-row md:justify-between mt-5">
+            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
+              ประโยชน์ที่ได้รับจากการเข้าชมรม
+            </p>
             <img
               src={exampleCLub.benefit.img}
-              className=" aspect-509/307 md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px] border"
+              className=" aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px]  "
             />
-            <div className="border flex flex-col items-start">
-              <p className="text-center font-inter md:text-[50px] lg:text-[70px] not-italic font-bold leading-18 gradient-text-blue border p-0">
+            <div className="hidden  md:flex md:flex-col items-start">
+              <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold leading-18 gradient-text-blue  p-0">
                 ประโยชน์
               </p>
-              <div className="border md:w-40 lg:w-55">
-                <p className="font-inter md:text-[30px] lg:text-[40px] not-italic font-semibold leading-[0.85023] gradient-text-blue">
+              <div className=" md:w-40 lg:w-55">
+                <p className="font-inter md:text-[20px] lg:text-[30px] not-italic font-semibold leading-[0.85023] gradient-text-blue">
                   ที่ได้รับจากการเข้าชมรม
                 </p>
               </div>
             </div>
           </div>
-          <div className="w-full border flex justify-start mb-5">
-            <p className=" text-center md:w-[380px] lg:w-[500] text-[#354FB0] text-[16px]">
+          <div className="w-full  flex justify-start mb-5">
+            <p className=" text-center text-[11px] w-full md:w-[380px] lg:w-[500] text-[#354FB0] md:text-[16px]">
               ภาพบรรยากาศในชมรม
               <Pencil className="inline-block" />
             </p>
           </div>
-          <p className="text-[#354FB0]">{exampleCLub.benefit.text}</p>
+          <p className="text-[#354FB0] text-sm md:text-md">
+            {exampleCLub.benefit.text}
+          </p>
         </section>
         {/* section 4 ผลงาน */}
-        <section className="flex flex-col border my-5">
-          <div className="flex items-center border flex-col md:flex-row md:justify-between mt-5">
-            <div className="flex md:flex-col border lg:w-[220px]">
-              <p className="text-center font-inter md:text-[50px] lg:text-[70px] not-italic font-bold leading-18 gradient-text-blue border p-0">
+        <section className="flex flex-col  my-5">
+          <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
+            <p className=" md:hidden  w-full text-lg text-left font-inter not-italic font-bold gradient-text-blue">
+              ผลงานของชมรม
+            </p>
+            <div className=" hidden md:flex md:flex-col  lg:w-[220px]">
+              <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold leading-18 gradient-text-blue  p-0">
                 ผลงาน
               </p>
-              <div className="border">
-                <p className="font-inter text-end md:text-[30px] lg:text-[40px] not-italic font-semibold leading-[0.85023] gradient-text-blue">
+              <div className="">
+                <p className="font-inter text-end md:text-[20px] lg:text-[30px] not-italic font-semibold leading-[0.85023] gradient-text-blue">
                   ของชมรม
                 </p>
               </div>
             </div>
             <img
               src={exampleCLub.performance.img}
-              className=" aspect-509/307 md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px] border"
+              className=" aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px] "
             />
           </div>
-          <div className="w-full border flex justify-end mb-5">
-            <p className=" text-center md:w-[380px] lg:w-[500] text-[#354FB0] text-[16px]">
+          <div className="w-full  flex justify-end mb-5">
+            <p className=" text-center text-[11px] w-full md:w-[380px] lg:w-[500] text-[#354FB0] md:text-[16px]">
               ภาพบรรยากาศในชมรม
               <Pencil className="inline-block" />
             </p>
           </div>
-          <p className="text-[#354FB0]">{exampleCLub.performance.text}</p>
+          <p className="text-[#354FB0] text-sm md:text-md">
+            {exampleCLub.performance.text}
+          </p>
         </section>
       </div>
       {/* section รีวิว จากรุ่นพี่ */}
-      <section className=" md:w-full lg:w-[830px] mx-auto border flex flex-col">
-        <p className="text-center font-inter md:text-[40px] lg:text-[70px] not-italic font-bold  gradient-text-blue border">
+      <section className=" md:w-full lg:w-[830px] mx-auto  flex flex-col">
+        <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold  gradient-text-blue ">
           รีวิวจากรุ่นพี่
         </p>
         {/* div แต่ละ comment */}
-        <div className="flex flex-col w-full border border-red-800">
-          <div className="flex border border-blue-800">
+        <div className="flex flex-col w-full">
+          <div className="flex">
             <div className="flex-1 flex justify-center items-center">
-              <div className="flex flex-col border w-[153px]">
+              <div className="flex flex-col w-[120px] md:w-[153px]">
                 <img
                   src={exampleCLub.review[0].img}
                   className="aspect-square rounded-2xl"
                 />
-                <p className="text-[#042284] w-[153px] border mt-2 font-inter text-[32px] not-italic font-bold leading-none">
+                <p className="text-[#042284] w-[120px] md:w-[153px] mt-2 font-inter text-sm md:text-[20px] not-italic font-bold leading-none">
                   {exampleCLub.review[0].name}
                 </p>
-                <p className="gradient-text-blue font-inter text-[20px]">
+                <p className="gradient-text-blue w-[120px] md:w-[153px] font-inter text-sm md:text-[20px]">
                   เตรียมอุดม {exampleCLub.review[0].tu}
                 </p>
-                <p className="gradient-text-blue font-inter text-[20px]">
+                <p className="gradient-text-blue w-[120px] md:w-[153px] font-inter text-sm md:text-[20px]">
                   {exampleCLub.review[0].contact}
                 </p>
               </div>
             </div>
 
-            <div className="border border-[#354FB0] p-6 rounded-3xl md:w-[70%] lg:w-[537px]">
-              <p className="text-[#354FB0]  w-full">
+            <div className="border border-[#354FB0] p-3 md:p-6 rounded-3xl w-[70%] lg:w-[537px]">
+              <p className="text-[#354FB0] text-sm md:text-md w-full">
                 {exampleCLub.review[0].text}
               </p>
             </div>
@@ -289,26 +300,26 @@ export default function Template() {
         </div>
 
         {/* div แต่ละ comment */}
-        <div className="flex flex-col w-full border border-red-800">
-          <div className="flex border border-blue-800">
-            <div className="border border-[#354FB0] p-6 rounded-3xl md:w-[70%] lg:w-[537px]">
-              <p className="text-[#354FB0] w-full">
+        <div className="flex flex-col w-full ">
+          <div className="flex ">
+            <div className="border border-[#354FB0] p-3 md:p-6 rounded-3xl w-[70%] lg:w-[537px]">
+              <p className="text-[#354FB0] text-sm md:text-md w-full">
                 {exampleCLub.review[0].text}
               </p>
             </div>
             <div className="flex-1 flex justify-center items-center">
-              <div className="flex flex-col border w-[153px]">
+              <div className="flex flex-col w-[120px] md:w-[153px]">
                 <img
                   src={exampleCLub.review[0].img}
                   className="aspect-square rounded-2xl"
                 />
-                <p className="text-[#042284] w-[153px] border mt-2 font-inter text-[32px] not-italic font-bold leading-none">
+                <p className="text-[#042284] w-[120px] text-sm md:w-[153px] mt-2 font-inter md:text-[20px] not-italic font-bold leading-none">
                   {exampleCLub.review[0].name}
                 </p>
-                <p className="gradient-text-blue font-inter text-[20px]">
+                <p className="gradient-text-blue w-[120px] text-sm md:w-[153px] font-inter md:text-[20px]">
                   เตรียมอุดม {exampleCLub.review[0].tu}
                 </p>
-                <p className="gradient-text-blue font-inter text-[20px]">
+                <p className="gradient-text-blue w-[120px] text-sm md:w-[153px] font-inter md:text-[20px]">
                   {exampleCLub.review[0].contact}
                 </p>
               </div>
@@ -318,28 +329,28 @@ export default function Template() {
         </div>
 
         {/* div แต่ละ comment */}
-        <div className="flex flex-col w-full border border-red-800">
-          <div className="flex border border-blue-800">
+        <div className="flex flex-col w-full ">
+          <div className="flex ">
             <div className="flex-1 flex justify-center items-center">
-              <div className="flex flex-col border w-[153px]">
+              <div className="flex flex-col w-[120px] md:w-[153px]">
                 <img
                   src={exampleCLub.review[0].img}
                   className="aspect-square rounded-2xl"
                 />
-                <p className="text-[#042284] w-[153px] border mt-2 font-inter text-[32px] not-italic font-bold leading-none">
+                <p className="text-[#042284] w-[120px] md:w-[153px] mt-2 font-inter text-sm md:text-[20px] not-italic font-bold leading-none">
                   {exampleCLub.review[0].name}
                 </p>
-                <p className="gradient-text-blue font-inter text-[20px]">
+                <p className="gradient-text-blue w-[120px] md:w-[153px] font-inter text-sm md:text-[20px]">
                   เตรียมอุดม {exampleCLub.review[0].tu}
                 </p>
-                <p className="gradient-text-blue font-inter text-[20px]">
+                <p className="gradient-text-blue w-[120px] md:w-[153px] font-inter text-sm md:text-[20px]">
                   {exampleCLub.review[0].contact}
                 </p>
               </div>
             </div>
 
-            <div className="border border-[#354FB0] p-6 rounded-3xl md:w-[70%] lg:w-[537px] ">
-              <p className="text-[#354FB0] w-full">
+            <div className="border border-[#354FB0] p-3 md:p-6 rounded-3xl w-[70%] lg:w-[537px] ">
+              <p className="text-[#354FB0] text-sm md:text-md w-full">
                 {exampleCLub.review[0].text}
               </p>
             </div>
