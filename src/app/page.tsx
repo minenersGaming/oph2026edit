@@ -7,6 +7,7 @@ import GoogleIcon from "@/vectors/GoogleIcon";
 import MobileBrick from "@/vectors/MobileBrick";
 import ToplineLg from "@/vectors/ToplineLg";
 import LgBrick from "@/vectors/LgBrick";
+import Page from "./profile/googleButton";
 
 export default function Home() {
   return (
@@ -53,12 +54,7 @@ export default function Home() {
               ลงทะเบียน
             </p>
           </div>
-          <div className="mt-2 bg-linear-to-r from-[#FAD1CF] from-[1.12%] to-[#F4F2C4] to-[66.02%] cursor-pointer hover:scale-105 transition-all py-3 px-4 lg:px-11 lg:py-5 rounded-full flex justify-evenly items-center">
-            <GoogleIcon className="h-5 lg:h-7 mr-2" />
-            <p className="font-bold text-[#193596] font-[Noto_Sans_Thai] text-nowrap lg:text-xl">
-              LOG IN WITH GOOGLE
-            </p>
-          </div>
+                <Page/>
           <div className="flex items-center justify-center mt-2">
             <p className="text-[#F4F2C4] text-4xl font-semibold text-shadow-black ">
               กช.
