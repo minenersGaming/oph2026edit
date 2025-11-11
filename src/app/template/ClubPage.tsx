@@ -75,7 +75,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
       <div className=" my-7 md:my-10 md:mx-auto md:w-[580px] lg:mx-auto lg:w-[772px] flex flex-col">
         {/*section 1 ป้ายชมรม  */}
 
-        <section className=" flex items-center justify-center">
+        <section className=" flex items-center justify-center md:mb-10">
           <div className="gradient-blue flex items-center rounded-[20px] w-full">
             <div className="h-30 md:h-45 lg:h-[187px] w-auto  flex items-center">
               <img
@@ -256,13 +256,13 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
                   src={receivedData.review[0].img}
                   className="aspect-square rounded-2xl"
                 />
-                <p className="text-[#042284] w-[120px] text-sm md:w-[153px] mt-2 font-inter md:text-[20px] not-italic font-bold leading-none">
+                <p className="text-[#042284] text-left w-[120px] text-sm md:w-[153px] mt-2 font-inter md:text-[20px] not-italic font-bold leading-none">
                   {receivedData.review[0].name}
                 </p>
-                <p className="gradient-text-blue w-[120px] text-sm md:w-[153px] font-inter md:text-[20px]">
+                <p className="gradient-text-blue text-left w-[120px] text-sm md:w-[153px] font-inter md:text-[20px]">
                   เตรียมอุดม {receivedData.review[0].tu}
                 </p>
-                <p className="gradient-text-blue w-[120px] text-sm md:w-[153px] font-inter md:text-[20px]">
+                <p className="gradient-text-blue text-left w-[120px] text-sm md:w-[153px] font-inter md:text-[20px]">
                   {receivedData.review[0].contact}
                 </p>
               </div>

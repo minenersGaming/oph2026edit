@@ -8,7 +8,7 @@ import ClubPage from "./ClubPage";
 import ProgramPage from "./ProgramPage";
 import OrganizationPage from "./OrganizationPage";
 
-const receivedData: clubData | programData | organizeData = exampleClub;
+const receivedData: clubData | programData | organizeData = exampleProgram;
 
 /*
 sm	640px	Small devices (phones in landscape, small tablets)
