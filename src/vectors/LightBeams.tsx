@@ -30,8 +30,8 @@ const Lamp: FC<{
           y2="844.983"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" stop-opacity="0.82" />
-          <stop offset="1" stop-color="#F3E19D" stop-opacity="0" />
+          <stop stopColor="#F4F2C4" stopOpacity="0.82" />
+          <stop offset="1" stopColor="#F3E19D" stopOpacity="0" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_1723_518"

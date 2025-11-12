@@ -54,7 +54,7 @@ export default function Home() {
               ลงทะเบียน
             </p>
           </div>
-                <Page/>
+          <Page />
           <div className="flex items-center justify-center mt-2">
             <p className="text-[#F4F2C4] text-4xl font-semibold text-shadow-black ">
               กช.

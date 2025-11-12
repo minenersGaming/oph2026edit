@@ -205,9 +205,9 @@ const StarL: FC<{
           width="31.5566"
           height="42.5802"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
+          colorInterpolationFilters="sRGB"
         >
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feColorMatrix
             in="SourceAlpha"
             type="matrix"
@@ -240,9 +240,9 @@ const StarL: FC<{
           width="71.9746"
           height="89.4275"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
+          colorInterpolationFilters="sRGB"
         >
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feColorMatrix
             in="SourceAlpha"
             type="matrix"
@@ -275,9 +275,9 @@ const StarL: FC<{
           width="36.3711"
           height="49.3202"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
+          colorInterpolationFilters="sRGB"
         >
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feColorMatrix
             in="SourceAlpha"
             type="matrix"
@@ -310,9 +310,9 @@ const StarL: FC<{
           width="83.8496"
           height="104.352"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
+          colorInterpolationFilters="sRGB"
         >
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feColorMatrix
             in="SourceAlpha"
             type="matrix"
@@ -345,9 +345,9 @@ const StarL: FC<{
           width="60"
           height="74"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
+          colorInterpolationFilters="sRGB"
         >
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feColorMatrix
             in="SourceAlpha"
             type="matrix"
@@ -381,8 +381,8 @@ const StarL: FC<{
           y2="439.628"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_1729_519"
@@ -392,8 +392,8 @@ const StarL: FC<{
           y2="475.331"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_1729_519"
@@ -403,8 +403,8 @@ const StarL: FC<{
           y2="439.628"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint3_linear_1729_519"
@@ -414,8 +414,8 @@ const StarL: FC<{
           y2="475.331"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint4_linear_1729_519"
@@ -425,8 +425,8 @@ const StarL: FC<{
           y2="480.193"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint5_linear_1729_519"
@@ -436,8 +436,8 @@ const StarL: FC<{
           y2="553.304"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint6_linear_1729_519"
@@ -447,8 +447,8 @@ const StarL: FC<{
           y2="480.193"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint7_linear_1729_519"
@@ -458,8 +458,8 @@ const StarL: FC<{
           y2="553.304"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint8_linear_1729_519"
@@ -469,8 +469,8 @@ const StarL: FC<{
           y2="480.193"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint9_linear_1729_519"
@@ -480,8 +480,8 @@ const StarL: FC<{
           y2="553.304"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint10_linear_1729_519"
@@ -491,8 +491,8 @@ const StarL: FC<{
           y2="480.193"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint11_linear_1729_519"
@@ -502,8 +502,8 @@ const StarL: FC<{
           y2="553.304"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint12_linear_1729_519"
@@ -513,8 +513,8 @@ const StarL: FC<{
           y2="167.631"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint13_linear_1729_519"
@@ -524,8 +524,8 @@ const StarL: FC<{
           y2="125.691"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint14_linear_1729_519"
@@ -535,8 +535,8 @@ const StarL: FC<{
           y2="167.631"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint15_linear_1729_519"
@@ -546,8 +546,8 @@ const StarL: FC<{
           y2="125.691"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint16_linear_1729_519"
@@ -557,8 +557,8 @@ const StarL: FC<{
           y2="108.18"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint17_linear_1729_519"
@@ -568,8 +568,8 @@ const StarL: FC<{
           y2="22.2967"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint18_linear_1729_519"
@@ -579,8 +579,8 @@ const StarL: FC<{
           y2="108.18"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint19_linear_1729_519"
@@ -590,8 +590,8 @@ const StarL: FC<{
           y2="22.2967"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint20_linear_1729_519"
@@ -601,8 +601,8 @@ const StarL: FC<{
           y2="108.18"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint21_linear_1729_519"
@@ -612,8 +612,8 @@ const StarL: FC<{
           y2="22.2967"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint22_linear_1729_519"
@@ -623,8 +623,8 @@ const StarL: FC<{
           y2="108.18"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint23_linear_1729_519"
@@ -634,8 +634,8 @@ const StarL: FC<{
           y2="22.2967"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint24_linear_1729_519"
@@ -645,8 +645,8 @@ const StarL: FC<{
           y2="171.461"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint25_linear_1729_519"
@@ -656,8 +656,8 @@ const StarL: FC<{
           y2="111.586"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint26_linear_1729_519"
@@ -667,8 +667,8 @@ const StarL: FC<{
           y2="171.461"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint27_linear_1729_519"
@@ -678,8 +678,8 @@ const StarL: FC<{
           y2="111.586"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint28_linear_1729_519"
@@ -689,8 +689,8 @@ const StarL: FC<{
           y2="171.461"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint29_linear_1729_519"
@@ -700,8 +700,8 @@ const StarL: FC<{
           y2="111.586"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint30_linear_1729_519"
@@ -711,8 +711,8 @@ const StarL: FC<{
           y2="171.461"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F8B043" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F8B043" />
         </linearGradient>
         <linearGradient
           id="paint31_linear_1729_519"
@@ -722,8 +722,8 @@ const StarL: FC<{
           y2="111.586"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#F4F2C4" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
       </defs>
     </svg>

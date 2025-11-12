@@ -21,7 +21,7 @@ const Lamp: FC<{
       />
       <mask
         id="mask0_1720_515"
-        style={{ maskType: 'alpha' }}
+        style={{ maskType: "alpha" }}
         maskUnits="userSpaceOnUse"
         x="431"
         y="49"
@@ -430,7 +430,7 @@ const Lamp: FC<{
       />
       <mask
         id="mask1_1720_515"
-        style={{ maskType: 'alpha' }}
+        style={{ maskType: "alpha" }}
         maskUnits="userSpaceOnUse"
         x="43"
         y="49"
@@ -838,8 +838,8 @@ const Lamp: FC<{
           y2="1189.29"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_1720_515"
@@ -849,8 +849,8 @@ const Lamp: FC<{
           y2="1051.93"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_1720_515"
@@ -860,8 +860,8 @@ const Lamp: FC<{
           y2="826.232"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint3_linear_1720_515"
@@ -871,8 +871,8 @@ const Lamp: FC<{
           y2="1051.93"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint4_linear_1720_515"
@@ -882,9 +882,9 @@ const Lamp: FC<{
           y2="826.232"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#7AC4ED" />
-          <stop offset="0.527223" stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F4F2C4" />
+          <stop stopColor="#7AC4ED" />
+          <stop offset="0.527223" stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F4F2C4" />
         </linearGradient>
         <linearGradient
           id="paint5_linear_1720_515"
@@ -894,8 +894,8 @@ const Lamp: FC<{
           y2="873.523"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F4F2C4" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F4F2C4" />
         </linearGradient>
         <linearGradient
           id="paint6_linear_1720_515"
@@ -905,8 +905,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint7_linear_1720_515"
@@ -916,8 +916,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint8_linear_1720_515"
@@ -927,8 +927,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint9_linear_1720_515"
@@ -938,8 +938,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint10_linear_1720_515"
@@ -949,8 +949,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint11_linear_1720_515"
@@ -960,8 +960,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint12_linear_1720_515"
@@ -971,8 +971,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint13_linear_1720_515"
@@ -982,8 +982,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint14_linear_1720_515"
@@ -993,8 +993,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint15_linear_1720_515"
@@ -1004,8 +1004,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint16_linear_1720_515"
@@ -1015,8 +1015,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint17_linear_1720_515"
@@ -1026,8 +1026,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint18_linear_1720_515"
@@ -1037,8 +1037,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint19_linear_1720_515"
@@ -1048,8 +1048,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint20_linear_1720_515"
@@ -1059,8 +1059,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint21_linear_1720_515"
@@ -1070,8 +1070,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint22_linear_1720_515"
@@ -1081,8 +1081,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint23_linear_1720_515"
@@ -1092,8 +1092,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint24_linear_1720_515"
@@ -1103,8 +1103,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint25_linear_1720_515"
@@ -1114,8 +1114,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint26_linear_1720_515"
@@ -1125,8 +1125,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint27_linear_1720_515"
@@ -1136,8 +1136,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint28_linear_1720_515"
@@ -1147,8 +1147,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint29_linear_1720_515"
@@ -1158,8 +1158,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint30_linear_1720_515"
@@ -1169,8 +1169,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint31_linear_1720_515"
@@ -1180,8 +1180,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint32_linear_1720_515"
@@ -1191,8 +1191,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint33_linear_1720_515"
@@ -1202,8 +1202,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint34_linear_1720_515"
@@ -1213,8 +1213,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint35_linear_1720_515"
@@ -1224,8 +1224,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint36_linear_1720_515"
@@ -1235,8 +1235,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint37_linear_1720_515"
@@ -1246,8 +1246,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint38_linear_1720_515"
@@ -1257,8 +1257,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint39_linear_1720_515"
@@ -1268,8 +1268,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint40_linear_1720_515"
@@ -1279,8 +1279,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint41_linear_1720_515"
@@ -1290,8 +1290,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint42_linear_1720_515"
@@ -1301,8 +1301,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint43_linear_1720_515"
@@ -1312,8 +1312,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint44_linear_1720_515"
@@ -1323,8 +1323,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint45_linear_1720_515"
@@ -1334,8 +1334,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint46_linear_1720_515"
@@ -1345,8 +1345,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint47_linear_1720_515"
@@ -1356,8 +1356,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint48_linear_1720_515"
@@ -1367,8 +1367,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint49_linear_1720_515"
@@ -1378,8 +1378,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint50_linear_1720_515"
@@ -1389,8 +1389,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint51_linear_1720_515"
@@ -1400,8 +1400,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint52_linear_1720_515"
@@ -1411,8 +1411,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint53_linear_1720_515"
@@ -1422,8 +1422,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint54_linear_1720_515"
@@ -1433,8 +1433,8 @@ const Lamp: FC<{
           y2="668.258"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint55_linear_1720_515"
@@ -1444,8 +1444,8 @@ const Lamp: FC<{
           y2="636.436"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint56_linear_1720_515"
@@ -1455,9 +1455,9 @@ const Lamp: FC<{
           y2="774.196"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="0.523146" stop-color="#FFAEAB" />
-          <stop offset="1" stop-color="#EB7A7A" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="0.523146" stopColor="#FFAEAB" />
+          <stop offset="1" stopColor="#EB7A7A" />
         </linearGradient>
         <linearGradient
           id="paint57_linear_1720_515"
@@ -1467,9 +1467,9 @@ const Lamp: FC<{
           y2="774.196"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#7AC4ED" />
-          <stop offset="0.523146" stop-color="#0998D5" />
-          <stop offset="1" stop-color="#0759AA" />
+          <stop stopColor="#7AC4ED" />
+          <stop offset="0.523146" stopColor="#0998D5" />
+          <stop offset="1" stopColor="#0759AA" />
         </linearGradient>
         <linearGradient
           id="paint58_linear_1720_515"
@@ -1479,8 +1479,8 @@ const Lamp: FC<{
           y2="1189.29"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint59_linear_1720_515"
@@ -1490,8 +1490,8 @@ const Lamp: FC<{
           y2="1051.93"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint60_linear_1720_515"
@@ -1501,8 +1501,8 @@ const Lamp: FC<{
           y2="826.232"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint61_linear_1720_515"
@@ -1512,8 +1512,8 @@ const Lamp: FC<{
           y2="1051.93"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint62_linear_1720_515"
@@ -1523,9 +1523,9 @@ const Lamp: FC<{
           y2="826.232"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#7AC4ED" />
-          <stop offset="0.527223" stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F4F2C4" />
+          <stop stopColor="#7AC4ED" />
+          <stop offset="0.527223" stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F4F2C4" />
         </linearGradient>
         <linearGradient
           id="paint63_linear_1720_515"
@@ -1535,8 +1535,8 @@ const Lamp: FC<{
           y2="873.523"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FAD1CF" />
-          <stop offset="1" stop-color="#F4F2C4" />
+          <stop stopColor="#FAD1CF" />
+          <stop offset="1" stopColor="#F4F2C4" />
         </linearGradient>
         <linearGradient
           id="paint64_linear_1720_515"
@@ -1546,8 +1546,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint65_linear_1720_515"
@@ -1557,8 +1557,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint66_linear_1720_515"
@@ -1568,8 +1568,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint67_linear_1720_515"
@@ -1579,8 +1579,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint68_linear_1720_515"
@@ -1590,8 +1590,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint69_linear_1720_515"
@@ -1601,8 +1601,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint70_linear_1720_515"
@@ -1612,8 +1612,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint71_linear_1720_515"
@@ -1623,8 +1623,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint72_linear_1720_515"
@@ -1634,8 +1634,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint73_linear_1720_515"
@@ -1645,8 +1645,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint74_linear_1720_515"
@@ -1656,8 +1656,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint75_linear_1720_515"
@@ -1667,8 +1667,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint76_linear_1720_515"
@@ -1678,8 +1678,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint77_linear_1720_515"
@@ -1689,8 +1689,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint78_linear_1720_515"
@@ -1700,8 +1700,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint79_linear_1720_515"
@@ -1711,8 +1711,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint80_linear_1720_515"
@@ -1722,8 +1722,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint81_linear_1720_515"
@@ -1733,8 +1733,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint82_linear_1720_515"
@@ -1744,8 +1744,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint83_linear_1720_515"
@@ -1755,8 +1755,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint84_linear_1720_515"
@@ -1766,8 +1766,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint85_linear_1720_515"
@@ -1777,8 +1777,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint86_linear_1720_515"
@@ -1788,8 +1788,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint87_linear_1720_515"
@@ -1799,8 +1799,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint88_linear_1720_515"
@@ -1810,8 +1810,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint89_linear_1720_515"
@@ -1821,8 +1821,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint90_linear_1720_515"
@@ -1832,8 +1832,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint91_linear_1720_515"
@@ -1843,8 +1843,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint92_linear_1720_515"
@@ -1854,8 +1854,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint93_linear_1720_515"
@@ -1865,8 +1865,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint94_linear_1720_515"
@@ -1876,8 +1876,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint95_linear_1720_515"
@@ -1887,8 +1887,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint96_linear_1720_515"
@@ -1898,8 +1898,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint97_linear_1720_515"
@@ -1909,8 +1909,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint98_linear_1720_515"
@@ -1920,8 +1920,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint99_linear_1720_515"
@@ -1931,8 +1931,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint100_linear_1720_515"
@@ -1942,8 +1942,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint101_linear_1720_515"
@@ -1953,8 +1953,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint102_linear_1720_515"
@@ -1964,8 +1964,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint103_linear_1720_515"
@@ -1975,8 +1975,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint104_linear_1720_515"
@@ -1986,8 +1986,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint105_linear_1720_515"
@@ -1997,8 +1997,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint106_linear_1720_515"
@@ -2008,8 +2008,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint107_linear_1720_515"
@@ -2019,8 +2019,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint108_linear_1720_515"
@@ -2030,8 +2030,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint109_linear_1720_515"
@@ -2041,8 +2041,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint110_linear_1720_515"
@@ -2052,8 +2052,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint111_linear_1720_515"
@@ -2063,8 +2063,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint112_linear_1720_515"
@@ -2074,8 +2074,8 @@ const Lamp: FC<{
           y2="641.673"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint113_linear_1720_515"
@@ -2085,8 +2085,8 @@ const Lamp: FC<{
           y2="609.851"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4A9FEE" />
-          <stop offset="1" stop-color="#9CD6FF" />
+          <stop stopColor="#4A9FEE" />
+          <stop offset="1" stopColor="#9CD6FF" />
         </linearGradient>
         <linearGradient
           id="paint114_linear_1720_515"
@@ -2096,9 +2096,9 @@ const Lamp: FC<{
           y2="584.071"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#EB7A7A" />
-          <stop offset="0.476854" stop-color="#FFAEAB" />
-          <stop offset="1" stop-color="#FAD1CF" />
+          <stop stopColor="#EB7A7A" />
+          <stop offset="0.476854" stopColor="#FFAEAB" />
+          <stop offset="1" stopColor="#FAD1CF" />
         </linearGradient>
         <linearGradient
           id="paint115_linear_1720_515"
@@ -2108,9 +2108,9 @@ const Lamp: FC<{
           y2="747.611"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#7AC4ED" />
-          <stop offset="0.523146" stop-color="#0998D5" />
-          <stop offset="1" stop-color="#0759AA" />
+          <stop stopColor="#7AC4ED" />
+          <stop offset="0.523146" stopColor="#0998D5" />
+          <stop offset="1" stopColor="#0759AA" />
         </linearGradient>
       </defs>
     </svg>

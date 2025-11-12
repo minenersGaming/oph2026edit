@@ -8,7 +8,7 @@ const Topline: FC<{ className?: string }> = ({ className }) => {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      <g clip-path="url(#clip0_1904_1357)">
+      <g clipPath="url(#clip0_1904_1357)">
         <path
           d="M0.00390625 447.37V-0.5H256.665V279.565C256.665 282.639 255.172 285.521 252.661 287.294L14.9191 455.099C8.65259 459.522 0.00390625 455.04 0.00390625 447.37Z"
           fill="#D9D9D9"
@@ -89,8 +89,8 @@ const Topline: FC<{ className?: string }> = ({ className }) => {
           y2="621.464"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_1904_1357"
@@ -100,8 +100,8 @@ const Topline: FC<{ className?: string }> = ({ className }) => {
           y2="1060.33"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_1904_1357"
@@ -111,8 +111,8 @@ const Topline: FC<{ className?: string }> = ({ className }) => {
           y2="339.65"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#042284" />
-          <stop offset="1" stop-color="#315CAC" />
+          <stop stopColor="#042284" />
+          <stop offset="1" stopColor="#315CAC" />
         </linearGradient>
         <linearGradient
           id="paint3_linear_1904_1357"
@@ -122,8 +122,8 @@ const Topline: FC<{ className?: string }> = ({ className }) => {
           y2="448.503"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint4_linear_1904_1357"
@@ -133,8 +133,8 @@ const Topline: FC<{ className?: string }> = ({ className }) => {
           y2="887.371"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint5_linear_1904_1357"
@@ -144,8 +144,8 @@ const Topline: FC<{ className?: string }> = ({ className }) => {
           y2="166.689"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#042284" />
-          <stop offset="1" stop-color="#315CAC" />
+          <stop stopColor="#042284" />
+          <stop offset="1" stopColor="#315CAC" />
         </linearGradient>
         <linearGradient
           id="paint6_linear_1904_1357"
@@ -155,8 +155,8 @@ const Topline: FC<{ className?: string }> = ({ className }) => {
           y2="580.527"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint7_linear_1904_1357"
@@ -166,8 +166,8 @@ const Topline: FC<{ className?: string }> = ({ className }) => {
           y2="176.574"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#042284" />
-          <stop offset="1" stop-color="#315CAC" />
+          <stop stopColor="#042284" />
+          <stop offset="1" stopColor="#315CAC" />
         </linearGradient>
         <clipPath id="clip0_1904_1357">
           <rect

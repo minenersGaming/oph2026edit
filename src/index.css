@@ -19,11 +19,26 @@
     --background: 0 0% 100%;
     --foreground: 0 0% 0%;
   }
-  
+
   body {
     background-color: white;
     color: black;
-    font-family: var(--font-inter, var(--font-noto-sans-thai, var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial)));
+    font-family: var(
+      --font-inter,
+      var(
+        --font-noto-sans-thai,
+        var(
+          --font-sans,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial
+        )
+      )
+    );
   }
 }
 
@@ -39,5 +54,8 @@ label {
 
 code,
 pre {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Noto Sans Mono", "Segoe UI Mono", "Helvetica Neue", monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono",
+    "Noto Sans Mono", "Segoe UI Mono", "Helvetica Neue", monospace;
+}
+.register-gradient-blue {
 }

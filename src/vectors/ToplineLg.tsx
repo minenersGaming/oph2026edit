@@ -64,8 +64,8 @@ const ToplineLg: FC<{
           y2="381.5"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_2107_759"
@@ -75,8 +75,8 @@ const ToplineLg: FC<{
           y2="234.367"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#042284" />
-          <stop offset="1" stop-color="#315CAC" />
+          <stop stopColor="#042284" />
+          <stop offset="1" stopColor="#315CAC" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_2107_759"
@@ -86,8 +86,8 @@ const ToplineLg: FC<{
           y2="596.366"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint3_linear_2107_759"
@@ -97,8 +97,8 @@ const ToplineLg: FC<{
           y2="870.567"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0B1956" />
-          <stop offset="1" stop-color="#4319AE" />
+          <stop stopColor="#0B1956" />
+          <stop offset="1" stopColor="#4319AE" />
         </linearGradient>
         <linearGradient
           id="paint4_linear_2107_759"
@@ -108,8 +108,8 @@ const ToplineLg: FC<{
           y2="233.652"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#042284" />
-          <stop offset="1" stop-color="#315CAC" />
+          <stop stopColor="#042284" />
+          <stop offset="1" stopColor="#315CAC" />
         </linearGradient>
       </defs>
     </svg>
