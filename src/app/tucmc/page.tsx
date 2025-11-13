@@ -1,5 +1,5 @@
 import MenuIcon from "@/vectors/MenuIcon";
-
+import InspectorList from "@/components/InspectorList";
 const TUCMC = () => {
   return (
     <div className="flex flex-col w-screen justify-center">
@@ -8,12 +8,21 @@ const TUCMC = () => {
       </p>
       <div>
         <div className="flex flex-col items-center w-screen justify-center">
-          <div className="flex flex-row justify-between w-[90vw] ">
-            <div className="flex flex-row w-auto justify-start items-center">
-              <div className="rounded-full w-3 h-3 bg-[#FCB52B] mx-2"></div>
+          <div className="flex flex-row justify-between w-[90vw] sm:w-[75vw] ">
+            <div className="flex flex-row justify-start items-center w-[90vw] sm:w-[70vw]">
+              <div className="mx-2 text-amber-500">⬤</div>
               <p className="w-screen">หน่วยงานที่มีสถานะรอการตรวจสอบ</p>
             </div>
-            <MenuIcon className="h-5 w-5 my-5 " />
+            <div>
+              <MenuIcon className="h-8 hover:scale-105 transition-all" />
+            </div>
+          </div>
+          {/**Black bar */}
+          <div className="bg-black h-0.5 w-[80vw] sm:w-[75vw] m-5"></div>
+        </div>
+        <div>
+          <div className="flex w-screen justify-center mb-10 ">
+            <InspectorList icon="clubs" text="ชมรมคอมพิวเตอร์" />
           </div>
         </div>
       </div>

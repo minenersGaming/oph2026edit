@@ -1,3 +1,4 @@
+/**
 import { auth, signIn, signOut } from "@/auth";
 import GoogleIcon from "@/vectors/GoogleIcon";
 
@@ -13,7 +14,7 @@ export default async function SignIn() {
       <form
         action={async () => {
           "use server";
-          await signOut();
+          //await signOut();
         }}
       >
         <button>Sign Out</button>
@@ -24,7 +25,7 @@ export default async function SignIn() {
       <form
         action={async () => {
           "use server";
-          await signIn("google");
+          //await signIn("google");
         }}
       >
         <button className="mt-2 bg-linear-to-r from-[#FAD1CF] from-[1.12%] to-[#F4F2C4] to-[66.02%] cursor-pointer hover:scale-105 transition-all py-3 px-4 lg:px-11 lg:py-5 rounded-full flex justify-evenly items-center">
@@ -37,3 +38,25 @@ export default async function SignIn() {
     </>
   );
 }
+  **/
+import GoogleIcon from "@/vectors/GoogleIcon";
+const SignIn = () => {
+  return (
+    <>
+      <form
+        action={async () => {
+          "use server";
+          //await signIn("google");
+        }}
+      >
+        <button className="mt-2 bg-linear-to-r from-[#FAD1CF] from-[1.12%] to-[#F4F2C4] to-[66.02%] cursor-pointer hover:scale-105 transition-all py-3 px-4 lg:px-11 lg:py-5 rounded-full flex justify-evenly items-center">
+          <GoogleIcon className="h-5 lg:h-7 mr-2" />
+          <p className="font-bold text-[#193596] font-[Noto_Sans_Thai] text-nowrap lg:text-xl">
+            Sign In With Google
+          </p>
+        </button>
+      </form>
+    </>
+  );
+};
+export default SignIn;

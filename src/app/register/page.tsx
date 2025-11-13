@@ -18,7 +18,7 @@ const RegisterPage = () => {
     },
   });
   return (
-    <div className="w-screen h-screen gradient- from-[#042284] from-100% to-[#354FB0] to-100% relative overflow-visible">
+    <div className="w-screen h-screen gradient-bl relative overflow-visible">
       <LightRegister className="absolute z-1 block h-full w-auto" />
       <div className="absolute flex justify-center items-center w-full h-full">
         <div className="absolute z-2 w-[80%] -translate-y-[5vh] rounded-md bg-white  max-w-[800px]">

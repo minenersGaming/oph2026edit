@@ -3,6 +3,8 @@ import Windows from "@/vectors/Windows";
 import LightBeams from "@/vectors/LightBeams";
 import StarL from "@/vectors/StarL";
 import StarR from "@/vectors/StarR";
+import StarLLg from "@/vectors/StarLLg";
+import StarRLg from "@/vectors/StarRLg";
 import GoogleIcon from "@/vectors/GoogleIcon";
 import MobileBrick from "@/vectors/MobileBrick";
 import ToplineLg from "@/vectors/ToplineLg";
@@ -34,7 +36,10 @@ export default function Home() {
         <StarR className="w-1/2" />
       </div>
       {/*star lg*/}
-      <div className="hidden lg:block "></div>
+      <div className="absolute h-screen hidden lg:block z-40">
+        <StarLLg className="absolute h-[75vh] -right-47 top-30" />
+        <StarRLg className="absolute -right-[47vw] h-[65vh] top-30" />
+      </div>
       {/*light beam */}
       <div className="absolute top-0 right-0 z-20">
         <LightBeams className="h-screen" />

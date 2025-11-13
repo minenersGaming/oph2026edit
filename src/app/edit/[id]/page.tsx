@@ -1,5 +1,7 @@
 "use client";
-
+/** จริง ๆ ต้องอยู่หน้าเดียวกันกับ /tucmc/ เลย
+ *  เดี๋ยวต้องเอามากัน :skull:
+ */
 import { useParams } from "next/navigation";
 import ShowWarning from "@/components/ShowWarning";
 import BackArrow from "@/vectors/BackArrow";

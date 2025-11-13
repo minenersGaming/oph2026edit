@@ -35,7 +35,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
       {/* ย้อนหลับ button */}
       <div className="flex w-auto flex-row justify-start items-center">
         <BackArrow className="w-9 md:w-10 lg:w-[37px] pr-1 md:pr-2.5" />
-        <p className="font-normal text-[#354FB0] text-md md:text-[24px]">
+        <p className="font-normal text-[#354FB0] text-md md:text-2xl">
           ย้อนกลับ
         </p>
       </div>
@@ -43,12 +43,12 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
       <div className=" flex">
         {/* status box */}
         <div className="flex justify-start items-center flex-1 ">
-          <p className="pr-1 md:pr-2.5 font-normal text-[#354FB0] text-[11px] md:text-5 lg:text-[26px]">
+          <p className="pr-1 md:pr-2.5 font-normal text-[#354FB0] text-[11px] md:text-5 lg:text-xl">
             {"สถานะ :"}
           </p>
           <p
             className={
-              "font-normal text-[#354FB0] text-[11px] md:text-5 lg:text-[26px]"
+              "font-normal text-[#354FB0] text-[11px] md:text-5 lg:text-xl"
             }
             style={{ color: display.color }}
           >
@@ -58,15 +58,15 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
           {/* preview & ส่งการแก้ไข box */}
         </div>
 
-        <div className="rounded-full p-px gradient-blue flex mx-1 md:mx-4 h-[26px] md:h-10">
+        <div className="rounded-full p-px gradient-blue flex mx-1 md:mx-4 h-[26px] md:h-10 hover:scale-105 transition-all">
           <div className="bg-white rounded-full flex items-center justify-center px-3 h-6 md:px-5 md:py-2.5  md:h-[38px]">
-            <p className="text-[11px] md:text-[16px] lg:text-[26px] gradient-text-blue">
+            <p className="text-[11px] md:text-[13px] lg:text-[20px] gradient-text-blue">
               preview
             </p>
           </div>
         </div>
         <div className="gradient-blue flex h-[26px] px-3 md:h-10 items-center justify-center rounded-full md:px-5 md:py-2.5 transition-all hover:scale-105">
-          <p className="text-[11px] md:text-[16px] lg:text-[26px] text-white">
+          <p className="text-[11px] md:text-[13px] lg:text-[20px] text-white">
             ส่งการแก้ไข
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
           <div className="gradient-blue flex items-center rounded-[20px] w-full">
             <div className="h-30 md:h-45 lg:h-[187px] w-auto  flex items-center">
               <img
-                className="aspect-square h-full rounded-[20px] m-2 md:m-5"
+                className="aspect-square h-full rounded-[20px] m-2 md:m-5 object-cover"
                 src={receivedData.img}
               ></img>
               <div className=" h-[110%] w-[5px] rounded-[20px] bg-white" />
@@ -121,7 +121,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
         <section className="flex flex-col  my-5">
           <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
             <p className="edit-sm-text-header">ชมรมนี้ทำอะไร</p>
-            <div className="hidden md:flex md:flex-col  lg:w-[220px]">
+            <div className="hidden md:flex md:flex-col items-end lg:w-[220px]">
               <p className="md:-mb-3 lg:mb-[-17px] text-left font-inter md:text-[40px] lg:text-[60px] not-italic font-bold gradient-text-blue">
                 ชมรมนี้
               </p>
@@ -131,7 +131,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
             </div>
             <img
               src={receivedData.work.img}
-              className=" aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px] "
+              className=" object-cover aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px] "
             />
           </div>
           <div className="w-full  flex justify-end mb-5">
@@ -153,7 +153,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
             </p>
             <img
               src={receivedData.benefit.img}
-              className="aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px]"
+              className=" object-cover aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px]"
             />
             <div className="hidden  md:flex md:flex-col items-start">
               <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold leading-18 gradient-text-blue  p-0">
@@ -181,7 +181,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
         <section className="flex flex-col  my-5">
           <div className="flex items-center  flex-col md:flex-row md:justify-between mt-5">
             <p className="edit-sm-text-header">ผลงานของชมรม</p>
-            <div className=" hidden md:flex md:flex-col  lg:w-[220px]">
+            <div className=" hidden md:flex md:flex-col items-end lg:w-[220px]">
               <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold leading-18 gradient-text-blue  p-0">
                 ผลงาน
               </p>
@@ -193,7 +193,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
             </div>
             <img
               src={receivedData.performance.img}
-              className="aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px]"
+              className=" object-cover aspect-509/307 w-full md:w-[380px] lg:w-[500px] bg-gray-200 rounded-[23px]"
             />
           </div>
           <div className="w-full  flex justify-end mb-5">
@@ -209,7 +209,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
       </div>
       {/* section รีวิว จากรุ่นพี่ */}
       <section className=" md:w-full lg:w-[830px] mx-auto  flex flex-col">
-        <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold  gradient-text-blue ">
+        <p className="text-center font-inter md:text-[40px] lg:text-[60px] not-italic font-bold  gradient-text-blue my-5">
           รีวิวจากรุ่นพี่
         </p>
         {/* div แต่ละ comment */}
@@ -219,7 +219,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
               <div className="flex flex-col w-[120px] md:w-[153px]">
                 <img
                   src={receivedData.review[0].img}
-                  className="aspect-square rounded-2xl"
+                  className=" object-cover aspect-square rounded-2xl"
                 />
                 <p className="text-[#042284] w-[120px] md:w-[153px] mt-2 font-inter text-sm md:text-[20px] not-italic font-bold leading-none">
                   {receivedData.review[0].name}
@@ -254,7 +254,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
               <div className="flex flex-col w-[120px] md:w-[153px]">
                 <img
                   src={receivedData.review[0].img}
-                  className="aspect-square rounded-2xl"
+                  className=" object-cover aspect-square rounded-2xl"
                 />
                 <p className="text-[#042284] w-[120px] text-sm md:w-[153px] mt-2 font-inter md:text-[20px] not-italic font-bold leading-none">
                   {receivedData.review[0].name}
@@ -278,7 +278,7 @@ export default function ClubPage({ receivedData }: { receivedData: clubData }) {
               <div className="flex flex-col w-[120px] md:w-[153px]">
                 <img
                   src={receivedData.review[0].img}
-                  className="aspect-square rounded-2xl"
+                  className=" object-cover aspect-square rounded-2xl"
                 />
                 <p className="text-[#042284] w-[120px] md:w-[153px] mt-2 font-inter text-sm md:text-[20px] not-italic font-bold leading-none">
                   {receivedData.review[0].name}
