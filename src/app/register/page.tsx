@@ -2,6 +2,9 @@
 import LightRegister from "@/vectors/LightRegister";
 import { useFormik } from "formik";
 import { useState } from "react";
+import { AllData } from "@/lib/data";
+import ListedOptions from "@/components/ListedOptions";
+
 const RegisterPage = () => {
   const formik = useFormik({
     initialValues: {
@@ -15,7 +18,7 @@ const RegisterPage = () => {
     },
   });
   return (
-    <div className="w-screen h-screen register-gradient-blue relative overflow-hidden">
+    <div className="w-screen h-screen register-gradient-blue relative overflow-visible">
       <LightRegister className="absolute z-1 block h-full w-auto" />
       <div className="absolute flex justify-center items-center w-full h-full">
         <div className="absolute z-2 w-[80%] -translate-y-[5vh] rounded-md bg-white  max-w-[800px]">
@@ -82,14 +85,7 @@ const RegisterPage = () => {
                       <option value="" disabled selected hidden>
                         สายการเรียน
                       </option>
-                      <option value={1}>วิทย์-คณิต</option>
-                      <option value={2}>ศิลป์-คำนวณ</option>
-                      <option value={3}>ศิลป์-ฝรั่งเศส</option>
-                      <option value={4}>ศิลป์-สเปน</option>
-                      <option value={5}>ศิลป์-จีน</option>
-                      <option value={6}>ศิลป์-เยอรมัน</option>
-                      <option value={7}>ศิลป์-ญี่ปุ่น</option>
-                      <option value={8}>ศิลป์-เกาหลี</option>
+                      <ListedOptions Category="Programs" />
                     </select>
                   </div>
                 )}
@@ -99,14 +95,7 @@ const RegisterPage = () => {
                       <option value="" disabled selected hidden>
                         ชมรม
                       </option>
-                      <option value={1}>ชมรมการ์ตูน</option>
-                      <option value={2}>ของเล่นเพื่อการเรียนรู้</option>
-                      <option value={3}>ชมรมคณิตศาสตร์</option>
-                      <option value={4}>ชมรมคอมพิวเตอร์</option>
-                      <option value={5}>ชมรมดนตรีไทย</option>
-                      <option value={6}>ชมรมดนตรีสากล</option>
-                      <option value={7}>ชมรมดุริยางค์</option>
-                      <option value={8}>ชมรมนันทนาการ</option>
+                      <ListedOptions Category="Clubs" />
                       {/* add ชมรมและ รหัสชมรมเพิ้ม */}
                     </select>
                   </div>
@@ -117,10 +106,7 @@ const RegisterPage = () => {
                       <option value="" disabled selected hidden>
                         โครงการความสามารถพิเศษ
                       </option>
-                      <option value={1}>gifted math</option>
-                      <option value={2}>gifted science</option>
-                      <option value={3}>gifted english</option>
-                      <option value={4}>gifted thai</option>
+                      <ListedOptions Category="Gifted" />
                       {/* แก้ไขคำนำหน้า */}
                     </select>
                   </div>
@@ -131,10 +117,7 @@ const RegisterPage = () => {
                       <option value="" disabled selected hidden>
                         องค์กรนักเรียน
                       </option>
-                      <option value={1}>tucmc</option>
-                      <option value={2}>tupro</option>
-                      <option value={3}>AIC</option>
-                      <option value={4}>กน.</option>
+                      <ListedOptions Category="Organizations" />
                       {/* แก้ไขชื่อองค์กร */}
                     </select>
                   </div>
@@ -144,7 +127,7 @@ const RegisterPage = () => {
               <div className="w-full flex justify-center">
                 <button
                   type="submit"
-                  className="border border-[#4565DB] text-[#4565DB] text-xl rounded-sm mt-3 mb-7 py-1 px-3 uppercase"
+                  className=" hover:scale-105 transition-all border border-[#4565DB] text-[#4565DB] bg-transparent  hover:bg-[#4565DB] hover:text-white text-lg font-semibold rounded-[7px] mt-3 mb-7 py-1 px-6 uppercase"
                 >
                   submit
                 </button>

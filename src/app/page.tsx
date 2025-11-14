@@ -3,10 +3,13 @@ import Windows from "@/vectors/Windows";
 import LightBeams from "@/vectors/LightBeams";
 import StarL from "@/vectors/StarL";
 import StarR from "@/vectors/StarR";
+import StarLLg from "@/vectors/StarLLg";
+import StarRLg from "@/vectors/StarRLg";
 import GoogleIcon from "@/vectors/GoogleIcon";
 import MobileBrick from "@/vectors/MobileBrick";
 import ToplineLg from "@/vectors/ToplineLg";
 import LgBrick from "@/vectors/LgBrick";
+import Page from "./profile/googleButton";
 
 export default function Home() {
   return (
@@ -33,7 +36,10 @@ export default function Home() {
         <StarR className="w-1/2" />
       </div>
       {/*star lg*/}
-      <div className="hidden lg:block "></div>
+      <div className="absolute h-screen hidden lg:block z-40">
+        <StarLLg className="absolute h-[75vh] -right-47 top-30" />
+        <StarRLg className="absolute -right-[47vw] h-[65vh] top-30" />
+      </div>
       {/*light beam */}
       <div className="absolute top-0 right-0 z-20">
         <LightBeams className="h-screen" />
@@ -53,12 +59,7 @@ export default function Home() {
               ลงทะเบียน
             </p>
           </div>
-          <div className="mt-2 bg-linear-to-r from-[#FAD1CF] from-[1.12%] to-[#F4F2C4] to-[66.02%] cursor-pointer hover:scale-105 transition-all py-3 px-4 lg:px-11 lg:py-5 rounded-full flex justify-evenly items-center">
-            <GoogleIcon className="h-5 lg:h-7 mr-2" />
-            <p className="font-bold text-[#193596] font-[Noto_Sans_Thai] text-nowrap lg:text-xl">
-              LOG IN WITH GOOGLE
-            </p>
-          </div>
+          <Page />
           <div className="flex items-center justify-center mt-2">
             <p className="text-[#F4F2C4] text-4xl font-semibold text-shadow-black ">
               กช.
