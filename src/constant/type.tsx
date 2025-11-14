@@ -1,144 +1,43 @@
 export type Status = "passed" | "failed" | "pending";
+export type Groups = "club" | "program" | "gifted" | "organization";
 
-export type clubData = {
-  type: "club";
-  status: Status;
+export type ReviewItem = {
   img: string;
+  name: string;
+  tu: number;
+  contact: string;
+  text: string;
+};
+
+export type dataType = {
+  type: Groups;
+  status: Status;
+  id: string;
+  img: string; //add initial value = null
   thaiName: string;
   engName: string;
   member: number;
   contact: {
-    IG: string | null;
-    FaceBook: string | null;
-    other: string | null;
+    IG: string;
+    FaceBook: string;
+    other: string;
   };
-  work: {
-    img: string;
-    text: string | null;
-  };
-  benefit: {
-    img: string;
-    text: string | null;
-  };
-  performance: {
-    img: string;
-    text: string | null;
-  };
-  review: [
+  section: [
     {
       img: string;
-      name: string | null;
-      tu: number | null;
-      contact: string | null;
-      text: string | null;
+      description: string;
+      text: string;
     },
     {
       img: string;
-      name: string | null;
-      tu: number | null;
-      contact: string | null;
-      text: string | null;
+      description: string;
+      text: string;
     },
     {
       img: string;
-      name: string | null;
-      tu: number | null;
-      contact: string | null;
-      text: string | null;
+      description: string;
+      text: string;
     }
   ];
-};
-
-export type programData = {
-  type: "program";
-  status: Status;
-  thaiName: string;
-  member: number;
-  contact: {
-    IG: string | null;
-    FaceBook: string | null;
-    other: string | null;
-  };
-  admission: {
-    img: string;
-    text: string | null;
-  };
-  subject: {
-    img: string;
-    text: string | null;
-  };
-  interest: {
-    img: string;
-    text: string | null;
-  };
-  review: [
-    {
-      img: string;
-      name: string | null;
-      tu: number | null;
-      contact: string | null;
-      text: string | null;
-    },
-    {
-      img: string;
-      name: string | null;
-      tu: number | null;
-      contact: string | null;
-      text: string | null;
-    },
-    {
-      img: string;
-      name: string | null;
-      tu: number | null;
-      contact: string | null;
-      text: string | null;
-    }
-  ];
-};
-
-export type organizeData = {
-  type: "organization";
-  status: Status;
-  thaiName: string;
-  member: number;
-  contact: {
-    IG: string | null;
-    FaceBook: string | null;
-    other: string | null;
-  };
-  work: {
-    img: string;
-    text: string | null;
-  };
-  position: {
-    img: string;
-    text: string | null;
-  };
-  performance: {
-    img: string;
-    text: string | null;
-  };
-  review: [
-    {
-      img: string;
-      name: string | null;
-      tu: number | null;
-      contact: string | null;
-      text: string | null;
-    },
-    {
-      img: string;
-      name: string | null;
-      tu: number | null;
-      contact: string | null;
-      text: string | null;
-    },
-    {
-      img: string;
-      name: string | null;
-      tu: number | null;
-      contact: string | null;
-      text: string | null;
-    }
-  ];
+  review: ReviewItem[]; //array
 };

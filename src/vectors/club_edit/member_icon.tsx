@@ -2,7 +2,7 @@ import type { FC } from "react";
 const MemberIcon: FC<{ className?: string }> = ({ className }) => {
   return (
     <svg
-      width="23"
+      width="15"
       height="23"
       viewBox="0 0 23 23"
       fill="none"
