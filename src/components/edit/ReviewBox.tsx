@@ -60,11 +60,12 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result as string);
-        setFieldValue(`img`, reader.result);
+        setFieldValue(`review[${i}].img`, reader.result);
       };
       reader.readAsDataURL(file);
     }
   };
+  //still err delete review idx 1 ค่า idx2 จะหายแทน
   const handleDelete = () => {
     const newReviews = [...formik.values.review];
     newReviews.splice(i, 1); // remove this review
@@ -81,6 +82,10 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
   useEffect(() => {
     adjustHeight();
   }, [values]);
+
+  useEffect(() => {
+    setPreview(values.review[i]?.img || "");
+  }, [i, values.review]);
 
   return (
     <div className="flex flex-col w-full border">
@@ -100,11 +105,6 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
             />
             <img src={preview} className={item.img} onClick={handleImgClick} />
 
-            {/*
-            <p className={item.h1 + (i === 1 ? " text-end " : " ")}>
-              {data.name}
-            </p>
-             */}
             <Field
               type="text"
               name={`review[${i}].name`}
@@ -113,6 +113,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
               maxLength={limit.review.Name}
             />
 
+            {/* err text-not overflow */}
             <div className="flex">
               <p className={item.h2 + (i === 1 ? " text-end " : " ")}>
                 เตรียมอุดมรุ่นที่{" "}
@@ -133,19 +134,10 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
               className={item.h2 + (i === 1 ? " text-end " : " ")}
               maxLength={limit.review.contact}
             />
-            {/*
-            <p className={item.h2 + (i === 1 ? " text-end " : " ")}>
-              เตรียมอุดม {data.tu}
-            </p>
-            <p className={item.h2 + (i === 1 ? " text-end " : " ")}>
-              {data.contact}
-            </p>
-             */}
           </div>
         </div>
 
         <div className={container.CommentBox}>
-          {/* <p className={item.p}>{data.text}</p>*/}
           <Field
             as="textarea"
             name={`review[${i}].text`}
