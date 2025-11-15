@@ -4,7 +4,8 @@ import ReviewBox from "./ReviewBox";
 import { h1 } from "@/constant/textclass";
 
 type DataType = {
-  review: ReviewItem[]; // array of reviews
+  review: ReviewItem[];
+  formik: any; // pass Formik instance??? need to adjust
 };
 
 const container = {
@@ -19,18 +20,35 @@ const item = {
   h1: " text-center w-full " + h1 + " my-4 ",
 };
 
-export default function ReviewSection({ review }: DataType) {
+export default function ReviewSection({ review, formik }: DataType) {
+  const handleAdd = () => {
+    console.log("add");
+
+    const newReview: ReviewItem = {
+      img: "",
+      name: "",
+      tu: 0,
+      contact: "",
+      text: "",
+    };
+    const newReviews = [...formik.values.review, newReview];
+    formik.setFieldValue("review", newReviews);
+  };
   return (
     <section className={container.section}>
       <p className={item.h1}>รีวิวจากรุ่นพี่</p>
 
       {/* Map over the review array */}
-      {review.map((data, index) => (
-        <ReviewBox key={index} data={data} i={index} />
+      {formik.values.review.map((data: ReviewItem, index: number) => (
+        <ReviewBox
+          data={data}
+          i={index}
+          formik={formik} // pass formik so ReviewBox can manipulate it
+        />
       ))}
-      {review.length < 3 && (
+      {formik.values.review.length < 3 && (
         <div className="w-full flex justify-center">
-          <ReviewAddButton className="w-35 md:w-[27vw]" />
+          <ReviewAddButton onClick={handleAdd} className="w-35 md:w-[27vw]" />
         </div>
       )}
     </section>

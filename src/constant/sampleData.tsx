@@ -15,7 +15,7 @@ export const exampleClub: dataType = {
   member: 40,
   contact: {
     IG: "xxxxxxxxxxxxxxxxxxx",
-    FaceBook: "xxxxxxxxxxxxxxxxxxx",
+    FB: "xxxxxxxxxxxxxxxxxxx",
     other: "xxxxxxxxxxxxxxxxxxx",
   },
   section: [
@@ -63,7 +63,7 @@ export const exampleProgram: dataType = {
   member: 4500,
   contact: {
     IG: "xxxxxxxxxxxxxx",
-    FaceBook: "xxxxxxxxxxxxxxxxxxx",
+    FB: "xxxxxxxxxxxxxxxxxxx",
     other: "xxxxxxxxxxxxxxxxxx",
   },
   section: [
@@ -104,7 +104,7 @@ export const exampleOrganization: dataType = {
   member: 4500,
   contact: {
     IG: "xxxxxxxxxxxxxx",
-    FaceBook: "xxxxxxxxxxxxxxxxxxx",
+    FB: "xxxxxxxxxxxxxxxxxxx",
     other: "xxxxxxxxxxxxxxxxxx",
   },
   section: [
