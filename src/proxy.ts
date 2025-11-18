@@ -1,8 +1,20 @@
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
+ 
+export function proxy(request: NextRequest) {
+  return NextResponse.redirect(new URL('/home', request.url))
+}
+ 
+export const config = {
+  matcher: '/about/:path*', //ถ้าอยู่ในpathนี้จะใช้function proxy
+}
+
+/*
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 
-const protectedRoutes = ['/register', '/edit', '/account'];
-const publicRoutes = ['/'];
+const protectedRoutes = ['/register','/edit', '/account'];
+const publicRoutes = [''];
 
 export default async function proxy(req: NextRequest) {
     const path = req.nextUrl.pathname;
@@ -15,9 +27,7 @@ export default async function proxy(req: NextRequest) {
     if (isProtectedRoute && !session?.user) {
         return NextResponse.redirect(new URL('/', req.url));
     }
-    // if (isPublicRoute && session?.user) {
-    //     return NextResponse.redirect(new URL('/register', req.url));
-    // }
 
     return NextResponse.next();
 }
+*/

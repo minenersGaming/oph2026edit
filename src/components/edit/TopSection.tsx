@@ -28,7 +28,7 @@ const TopSection = ({ status }: InputDataType) => {
   return (
     <>
       {/*top box*/}
-      <div className="border flex w-full">
+      <div className="border border-blue-800 flex w-full">
         {/* status box */}
         <div className="flex justify-start items-center flex-1 ">
           <p className={"pr-1 md:pr-2.5 text-[#354FB0] " + item.h2}>

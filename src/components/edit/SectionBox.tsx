@@ -7,6 +7,10 @@ import type { FormikProps } from "formik";
 import { useRef, useState, useEffect } from "react";
 import { limit } from "@/constant/limit";
 
+// x img delete icon
+
+//toast
+
 const sectionClass = {
   section: " flex flex-col " + " mb-10 " + " ",
   imgHeaderContainer:
@@ -21,7 +25,7 @@ const sectionClass = {
     " lg:w-[70%] lg:rounded-[23px] ",
   descriptionContainer: " flex w-full " + " mt-1 mb-3 ",
   description:
-    " text-center text-[#354FB0] " +
+    " text-center text-[#354FB0] border" +
     " text-[11px] w-full " +
     " md:text-[1.6vw] md:w-[70%] " +
     " lg:text-[1.3vw] w-[70%] ",
@@ -125,11 +129,14 @@ const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
             (index === 1 ? " md:justify-start " : " md:justify-end ")
           }
         >
-          <Field
-            type="text"
-            name={`section[${index}].description`}
-            className={sectionClass.description}
-          />
+          <div className="w-full md:w-[70%] border flex justify-center items-center">
+            <Field
+              type="text"
+              name={`section[${index}].description`}
+              className={sectionClass.description}
+            />
+            <Pencil />
+          </div>
         </div>
 
         <Field

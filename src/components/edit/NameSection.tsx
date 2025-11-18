@@ -9,7 +9,10 @@ const BoxImgRounded =
   " rounded-xl " + " md:rounded-[30px] " + " lg:rounded-[2vw] ";
 const BoxImgMargin = " m-[3vw] " + " md:m-[2.7vw] " + " lg:m-[2vw] ";
 
+// edit contact, ig,
+//img png/jpg --> ลดขนาด
 //format default+small-size+md+lg
+
 const Header_Text = {
   h1:
     " text-white " +
@@ -27,13 +30,16 @@ const Header_Text = {
     " md:text-[1.2vw] " +
     " lg:text-[1.2vw] ",
   p1:
-    " text-white shrink-0 font-light leading-[120%] " +
+    " text-white shrink-0 font-light border leading-[120%] " +
     " text-[3vw] " +
     " md:text-[1.6vw] " +
     " lg:text-[1.5vw] ",
   MemberIcon: " h-[4vw] w-auto mr-1 " + " md:h-[30px] md:mr-2 ",
   icon:
-    " inline-block h-auto" + " w-[1.1vw]" + " md:w-[1.1vw] " + " lg:w-[1.1vw] ",
+    " inline-block h-auto border " +
+    " w-[1.3vw]" +
+    " md:w-[1.8vw] " +
+    " lg:w-[1.4vw] ",
 };
 
 const Containter = {
@@ -189,13 +195,13 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
               <p className={Header_Text.h3}>สมาชิก {receivedData.member} คน</p>
             </div>
             <div className="flex flex-col">
-              <div className="flex  justify-center">
+              <div className="flex  justify-center border">
                 <p className={Header_Text.p1}>IG : </p>
                 <Field
                   type="text"
                   name="contact.IG"
-                  placeholder="xxxxxxxx"
-                  className={Header_Text.p1 + " text-center "}
+                  placeholder="XXXXXXXXXXXXX"
+                  className={Header_Text.p1 + "w-[200px]"}
                   maxLength={limit.contact}
                 />
               </div>
@@ -204,8 +210,8 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 <Field
                   type="text"
                   name="contact.FB"
-                  placeholder="xxxxxxxx"
-                  className={Header_Text.p1 + " text-center "}
+                  placeholder="XXXXXXXXXXXXX"
+                  className={Header_Text.p1 + "w-[200px]"}
                   maxLength={limit.contact}
                 />
               </div>
@@ -214,10 +220,11 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 <Field
                   type="text"
                   name="contact.other"
-                  placeholder="xxxxxxxx"
-                  className={Header_Text.p1 + " text-center "}
+                  placeholder="XXXXXXXXXXXXX"
+                  className={Header_Text.p1 + "w-[200px]"}
                   maxLength={limit.contact}
                 />
+                <PencilWhite className={Header_Text.icon} />
               </div>
               {/*<p className={Header_Text.h3 + " text-center "}>
                 IG : {receivedData.contact.IG}

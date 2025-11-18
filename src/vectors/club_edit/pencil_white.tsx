@@ -3,8 +3,8 @@ const PencilWhite: FC<{ className?: string }> = ({ className }) => {
   return (
     <svg
       width="13"
-      height="23"
-      viewBox="0 0 24 23"
+      height="1"
+      viewBox="0 0 20 21"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}

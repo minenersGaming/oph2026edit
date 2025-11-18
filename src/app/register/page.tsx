@@ -5,6 +5,8 @@ import { useState } from "react";
 import { AllData } from "@/lib/data";
 import ListedOptions from "@/components/ListedOptions";
 
+//add initail email
+
 const RegisterPage = () => {
   const formik = useFormik({
     initialValues: {

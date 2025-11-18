@@ -33,6 +33,8 @@ type GetPageProps = {
   receivedData: dataType;
 };
 
+//react quill
+
 export default function GetPage({ receivedData }: GetPageProps) {
   const formik = useFormik({
     initialValues: {

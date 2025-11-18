@@ -3,6 +3,8 @@ import ReviewAddButton from "@/vectors/club_edit/reviewAddButton";
 import ReviewBox from "./ReviewBox";
 import { h1 } from "@/constant/textclass";
 
+///lock ห้ามลบหมด
+
 type DataType = {
   review: ReviewItem[];
   formik: any; // pass Formik instance??? need to adjust
