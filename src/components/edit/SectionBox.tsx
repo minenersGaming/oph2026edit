@@ -5,6 +5,7 @@ import { p1, h2 } from "@/constant/textclass";
 import { Field, useFormikContext } from "formik";
 import type { FormikProps } from "formik";
 import { useRef, useState, useEffect } from "react";
+import UserBlue from "@/vectors/club_edit/user";
 import { limit } from "@/constant/limit";
 
 // x img delete icon
@@ -20,7 +21,7 @@ const sectionClass = {
     " lg:gap-[3vw] ",
   header: " block md:hidden " + h2,
   img:
-    " aspect-[509/307] flex-shrink-0 w-full rounded-md shadow-sm border border-white cursor-pointer " +
+    " aspect-[509/307] flex-shrink-0 w-full rounded-md bg-gray-300 shadow-sm border border-white cursor-pointer " +
     " md:w-[70%] md:rounded-[23px] md:shadow-md " +
     " lg:w-[70%] lg:rounded-[23px] ",
   descriptionContainer: " flex w-full " + " mt-1 mb-3 ",
@@ -132,6 +133,7 @@ const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
           <div className="w-full md:w-[70%] border flex justify-center items-center">
             <Field
               type="text"
+              placeholder="ภาพบรรยากาศในชมรม"
               name={`section[${index}].description`}
               className={sectionClass.description}
             />
@@ -142,6 +144,7 @@ const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
         <Field
           as="textarea"
           name={`section[${index}].text`}
+          placeholder="พิมพ์ข้อมูล..."
           innerRef={textareaRef}
           className={sectionClass.text + " h-auto overflow-hidden resize-none "}
           onInput={adjustHeight}

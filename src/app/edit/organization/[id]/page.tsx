@@ -1,3 +1,4 @@
+//Frontend (React + Formik) → Backend API (Node/Express/Next.js) → Prisma Client → MongoDB
 import {
   exampleClub,
   exampleProgram,

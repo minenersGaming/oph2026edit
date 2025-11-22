@@ -9,7 +9,7 @@ import GoogleIcon from "@/vectors/GoogleIcon";
 import MobileBrick from "@/vectors/MobileBrick";
 import ToplineLg from "@/vectors/ToplineLg";
 import LgBrick from "@/vectors/LgBrick";
-import Page from "./profile/googleButton";
+import GoogleButton from "@/components/landingPage/googleButton";
 
 export default function Home() {
   return (
@@ -59,7 +59,7 @@ export default function Home() {
               ลงทะเบียน
             </p>
           </div>
-          <Page />
+          <GoogleButton />
           <div className="flex items-center justify-center mt-2">
             <p className="text-[#F4F2C4] text-4xl font-semibold text-shadow-black ">
               กช.

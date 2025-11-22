@@ -17,7 +17,7 @@ const container = {
 
 const item = {
   img:
-    " aspect-square w-full shadow-sm " +
+    " aspect-square w-full shadow-sm bg-gray-300 " +
     " rounded-xl " +
     " md:rounded-2xl " +
     " lg:rounded-3xl ",
@@ -108,7 +108,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
             <Field
               type="text"
               name={`review[${i}].name`}
-              placeholder="xxxxxxxx"
+              placeholder="ชื่อ"
               className={item.h1 + (i === 1 ? " text-end " : " ")}
               maxLength={limit.review.Name}
             />
@@ -121,8 +121,11 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
               <Field
                 type="number"
                 name={`review[${i}].tu`}
-                placeholder="xxxxxxxx"
-                className={item.h2 + (i === 1 ? " text-end " : " ")}
+                placeholder="0"
+                className={
+                  item.h2 +
+                  "mr-5 appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield] text-end"
+                }
                 maxLength={limit.review.tu}
               />
             </div>
@@ -130,7 +133,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
             <Field
               type="text"
               name={`review[${i}].contact`}
-              placeholder="xxxxxxxx"
+              placeholder="ช่องทางการติดตาม"
               className={item.h2 + (i === 1 ? " text-end " : " ")}
               maxLength={limit.review.contact}
             />
@@ -142,7 +145,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
             as="textarea"
             name={`review[${i}].text`}
             innerRef={textareaRef}
-            placeholder="xxxxxxxx"
+            placeholder="พิมพ์ข้อมูล..."
             className={item.p + " h-auto overflow-hidden resize-none "}
             maxLength={limit.review.text}
             onInput={adjustHeight}
@@ -150,7 +153,13 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
         </div>
       </div>
 
-      <Delete className={item.delete} onClick={handleDelete} />
+      <Delete
+        className={
+          item.delete &&
+          (formik.values.review.length === 1 ? " hidden " : " mx-auto ")
+        }
+        onClick={handleDelete}
+      />
     </div>
   );
 }

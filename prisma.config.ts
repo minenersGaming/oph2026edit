@@ -1,4 +1,5 @@
 import path from "node:path";
+import 'dotenv/config'
 import type { PrismaConfig } from "prisma";
 import dotenv from "dotenv";
 
@@ -12,3 +13,4 @@ export default {
 		path: path.join("prisma", "migrations"),
 	},
 } satisfies PrismaConfig;
+

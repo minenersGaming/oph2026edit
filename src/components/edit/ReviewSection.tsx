@@ -50,7 +50,10 @@ export default function ReviewSection({ review, formik }: DataType) {
       ))}
       {formik.values.review.length < 3 && (
         <div className="w-full flex justify-center">
-          <ReviewAddButton onClick={handleAdd} className="w-35 md:w-[27vw]" />
+          <ReviewAddButton
+            onClick={handleAdd}
+            className="mt-5 hover:scale-110 transition-all w-35 md:w-[27vw]"
+          />
         </div>
       )}
     </section>

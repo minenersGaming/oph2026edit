@@ -1,33 +1,20 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { auth } from "@/lib/auth";
  
-export function proxy(request: NextRequest) {
-  return NextResponse.redirect(new URL('/home', request.url))
+export async function proxy(request: NextRequest) {
+  const session = await auth.api.getSession({
+    headers: request.headers,
+  });
+   if (!session) {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+  return NextResponse.next();
 }
  
 export const config = {
-  matcher: '/about/:path*', //ถ้าอยู่ในpathนี้จะใช้function proxy
+ matcher: [
+    "/edit/:path*",
+    "/register",
+  ],
 }
-
-/*
-import { auth } from "@/auth";
-import { NextRequest, NextResponse } from "next/server";
-
-const protectedRoutes = ['/register','/edit', '/account'];
-const publicRoutes = [''];
-
-export default async function proxy(req: NextRequest) {
-    const path = req.nextUrl.pathname;
-    const isProtectedRoute = protectedRoutes.includes(path)
-    const isPublicRoute = publicRoutes.includes(path)
-    const session = await auth();
-
-
-
-    if (isProtectedRoute && !session?.user) {
-        return NextResponse.redirect(new URL('/', req.url));
-    }
-
-    return NextResponse.next();
-}
-*/

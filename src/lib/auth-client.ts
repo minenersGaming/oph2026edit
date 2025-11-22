@@ -1,18 +1,8 @@
-import type { auth } from "../server/auth";
-import { createAuthClient } from "better-auth/client";
-import { inferAdditionalFields } from "better-auth/client/plugins";
+import { createAuthClient } from "better-auth/react"
+import 'dotenv/config';
 
 export const authClient = createAuthClient({
-	plugins: [inferAdditionalFields<typeof auth>()],
-});
-
-const signIn = async () => {
-	const data = await authClient.signIn.social({
-		provider: "google",
-		idToken: {
-			token: "",
-			accessToken: ""
-		}
-	});
-};
-
+    /** The base URL of the server (optional if you're using the same domain) */
+    baseURL: process.env.BETTER_AUTH_URL,
+})
+export const { signIn, signUp, useSession, signOut } = authClient;

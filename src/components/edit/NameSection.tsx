@@ -132,7 +132,20 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
             </div>
             <div className="flex my-1 md:my-3 items-center">
               <MemberIcon className={Header_Text.MemberIcon} />
-              <p className={Header_Text.h3}>สมาชิก {receivedData.member} คน</p>
+              <p className={Header_Text.h3}>
+                สมาชิก
+                <Field
+                  type="number"
+                  name="member"
+                  placeholder="0"
+                  className={
+                    Header_Text.h3 +
+                    "mr-3 text-end w-[5vw] border appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield]"
+                  }
+                  maxLength={limit.member}
+                />
+                คน
+              </p>
             </div>
             <div className="flex flex-col">
               <div className="flex">
@@ -192,7 +205,17 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
             </p>
             <div className="flex my-1 md:my-3 justify-center items-center">
               <MemberIcon className={Header_Text.MemberIcon} />
-              <p className={Header_Text.h3}>สมาชิก {receivedData.member} คน</p>
+              <p className={Header_Text.h3}>
+                สมาชิก
+                <Field
+                  type="number"
+                  name="member"
+                  placeholder="0"
+                  className={Header_Text.h3 + " w-5 border "}
+                  maxLength={limit.member}
+                />
+                คน
+              </p>
             </div>
             <div className="flex flex-col">
               <div className="flex  justify-center border">

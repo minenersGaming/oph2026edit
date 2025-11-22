@@ -1,10 +1,13 @@
+//bun prisma generateทุกครั้งที่แก้
+//bun prisma db push
 generator client {
-  provider = "prisma-client"
-  output   = "../generated"
-  moduleFormat = "esm"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "mongodb"
   url      = env("DATABASE_URL")
 }
+
+//bun prisma generateทุกครั้งที่แก้
+//bun prisma db push

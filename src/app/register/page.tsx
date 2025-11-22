@@ -1,16 +1,17 @@
 "use client";
 import LightRegister from "@/vectors/LightRegister";
 import { useFormik } from "formik";
-import { useState } from "react";
-import { AllData } from "@/lib/data";
 import ListedOptions from "@/components/ListedOptions";
+import { useSession } from "@/lib/auth-client";
 
 //add initail email
 
 const RegisterPage = () => {
+  const { data: session, isPending } = useSession();
+
   const formik = useFormik({
     initialValues: {
-      email: "",
+      email: session?.user?.email || "",
       type: "",
       subtype: "", //start val
     },
@@ -27,6 +28,7 @@ const RegisterPage = () => {
     { value: "organization", label: "องค์กรนักเรียน" },
   ];
 
+  if (isPending) return <p>Loading...</p>;
   return (
     <div className="w-screen h-screen register-gradient-blue relative overflow-visible">
       <LightRegister className="absolute z-1 block h-full w-auto" />

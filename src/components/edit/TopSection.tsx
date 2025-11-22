@@ -19,8 +19,7 @@ const buttonInnerweight = " w-[88px] " + "md:w-[148px] " + " lg:w-[198px] ";
 
 const item = {
   h2: " text-[11px] " + " md:text-[20px]" + " lg:text-[1.3vw] ",
-  button:
-    " flex items-center justify-center rounded-full transition-all hover:scale-105 ",
+  button: " flex items-center justify-center rounded-full ",
 };
 
 const TopSection = ({ status }: InputDataType) => {
@@ -48,7 +47,7 @@ const TopSection = ({ status }: InputDataType) => {
           className={
             " gradient-blue " +
             item.button +
-            "hover:scale-105" +
+            " transition-all hover:scale-105 " +
             buttonHeight +
             buttonweight +
             "mr-4 md:mx-6"
@@ -65,7 +64,10 @@ const TopSection = ({ status }: InputDataType) => {
         <button
           type="submit"
           className={
-            " gradient-blue " + item.button + buttonHeight + buttonweight
+            " gradient-blue transition-all hover:scale-105  " +
+            item.button +
+            buttonHeight +
+            buttonweight
           }
         >
           <p className={" text-white " + item.h2}>ส่งการแก้ไข</p>
