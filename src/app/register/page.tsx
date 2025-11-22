@@ -15,6 +15,7 @@ const RegisterPage = () => {
     onSubmit: (values) => {
       console.log("Form submitted:", values);
       //API here
+      
     },
   });
 
