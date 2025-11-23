@@ -2,23 +2,13 @@ import Pencil from "@/vectors/club_edit/pencil";
 import type { Groups } from "@/constant/type";
 import HeaderSection from "./HeaderSection";
 import { p1, h2 } from "@/constant/textclass";
-
-type sectionDataType = {
-  type: Groups;
-  section: number;
-  img: string;
-  description: string;
-  text: string;
-};
-
-//received tsx object??
-//Header text md
-//Header text sm
-
-//format default+sm+md+lg
+import { Field, useFormikContext } from "formik";
+import type { FormikProps } from "formik";
+import { useRef, useState, useEffect } from "react";
+import { limit } from "@/constant/limit";
 
 const sectionClass = {
-  section: " flex flex-col " + " my-5 " + " ",
+  section: " flex flex-col " + " mb-10 " + " ",
   imgHeaderContainer:
     " flex border " +
     " flex-col mt-5 " +
@@ -26,7 +16,7 @@ const sectionClass = {
     " lg:gap-[3vw] ",
   header: " block md:hidden " + h2,
   img:
-    " aspect-[509/307] flex-shrink-0 w-full rounded-md shadow-sm border border-white " +
+    " aspect-[509/307] flex-shrink-0 w-full rounded-md shadow-sm border border-white cursor-pointer " +
     " md:w-[70%] md:rounded-[23px] md:shadow-md " +
     " lg:w-[70%] lg:rounded-[23px] ",
   descriptionContainer: " flex w-full " + " mt-1 mb-3 ",
@@ -61,42 +51,94 @@ const SmHeaderText: Record<string, Record<number, string>> = {
     2: "วิธีเข้าร่วม",
   },
 };
+type SectionBlockProps = {
+  index: number;
+  type: Groups;
+  formik: FormikProps<any>;
+};
+const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
+  const { values, setFieldValue } = useFormikContext<any>();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [preview, setPreview] = useState(values.section[index].img);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
-const SectionBlock = ({ data }: { data: sectionDataType }) => {
+  const handleImgOnclick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPreview(reader.result as string); // preview image
+        setFieldValue(`section[${index}].img`, reader.result); // update Formik value
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const adjustHeight = () => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "auto"; // reset
+      textareaRef.current.style.height =
+        textareaRef.current.scrollHeight + "px"; // expand
+    }
+  };
+
+  useEffect(() => {
+    adjustHeight();
+  }, [values]);
   return (
     <>
       <section className={sectionClass.section}>
         <div
           className={
             sectionClass.imgHeaderContainer +
-            (data.section === 1 ? " md:flex-row-reverse " : " md:flex-row ")
+            (index === 1 ? " md:flex-row-reverse " : " md:flex-row ")
           }
         >
           <p className={sectionClass.header}>
-            {SmHeaderText[data.type]?.[data.section] ?? ""}
+            {SmHeaderText[type]?.[index] ?? ""}
           </p>
           <div className="hidden md:block md:border">
-            <HeaderSection
-              data={{
-                type: data.type,
-                section: data.section,
-              }}
-            />
+            <HeaderSection data={{ type, section: index }} />
           </div>
-          <img src={data.img} className={sectionClass.img} />
+
+          <input
+            type="file"
+            ref={fileInputRef}
+            className="hidden"
+            accept="image/*"
+            onChange={handleFileChange}
+          />
+
+          <img
+            src={preview}
+            className={sectionClass.img}
+            onClick={handleImgOnclick}
+          />
         </div>
         <div
           className={
             sectionClass.descriptionContainer +
-            (data.section === 1 ? " md:justify-start " : " md:justify-end ")
+            (index === 1 ? " md:justify-start " : " md:justify-end ")
           }
         >
-          <p className={sectionClass.description}>
-            ภาพบรรยากาศในชมรม
-            <Pencil className={sectionClass.pencil} />
-          </p>
+          <Field
+            type="text"
+            name={`section[${index}].description`}
+            className={sectionClass.description}
+          />
         </div>
-        <p className={sectionClass.text}>{data.text}</p>
+
+        <Field
+          as="textarea"
+          name={`section[${index}].text`}
+          innerRef={textareaRef}
+          className={sectionClass.text + " h-auto overflow-hidden resize-none "}
+          onInput={adjustHeight}
+        />
       </section>
     </>
   );

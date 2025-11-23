@@ -17,6 +17,14 @@ const RegisterPage = () => {
       //API here
     },
   });
+
+  const typeOptions = [
+    { value: "program", label: "สายการเรียน" },
+    { value: "club", label: "ชมรม" },
+    { value: "gifted", label: "โครงการพัฒนาความสามารถพิเศษ" },
+    { value: "organization", label: "องค์กรนักเรียน" },
+  ];
+
   return (
     <div className="w-screen h-screen register-gradient-blue relative overflow-visible">
       <LightRegister className="absolute z-1 block h-full w-auto" />
@@ -45,20 +53,17 @@ const RegisterPage = () => {
               <div className="py-2 px-[10%]">
                 <p className="mb-2">ประเภท</p>
                 <div className="flex flex-col gap-2 mb-4">
-                  {[1, 2, 3, 4].map((num) => (
-                    <label>
+                  {typeOptions.map((option) => (
+                    <label key={option.value}>
                       <input
                         type="radio"
                         name="type"
-                        value={num.toString()}
-                        checked={formik.values.type === num.toString()}
+                        value={option.value}
+                        checked={formik.values.type === option.value}
                         onChange={formik.handleChange}
                         className="mr-2"
                       />
-                      {num === 1 && "สายการเรียน"}
-                      {num === 2 && "ชมรม"}
-                      {num === 3 && "โครงการพัฒนาความสามารถพิเศษ"}
-                      {num === 4 && "องค์กรนักเรียน"}
+                      {option.label}
                     </label>
                   ))}
                 </div>
@@ -76,10 +81,12 @@ const RegisterPage = () => {
                     </select>
                   </div>
                 )}
-                {formik.values.type === "1" && (
+                {formik.values.type === "program" && (
                   <div className="flex flex-col gap-2 mb-4 w-[60%]">
                     <select
                       name="subtype"
+                      value={formik.values.subtype}
+                      onChange={formik.handleChange}
                       className="border-gray-300 border rounded p-2 overflow-scroll text-gray-700"
                     >
                       <option value="" disabled selected hidden>
@@ -89,9 +96,14 @@ const RegisterPage = () => {
                     </select>
                   </div>
                 )}
-                {formik.values.type === "2" && (
+                {formik.values.type === "club" && (
                   <div className="flex flex-col gap-2 mb-4 w-[60%]">
-                    <select className="border-gray-300 border rounded p-2 overflow-scroll text-gray-700">
+                    <select
+                      name="subtype"
+                      value={formik.values.subtype}
+                      onChange={formik.handleChange}
+                      className="border-gray-300 border rounded p-2 overflow-scroll text-gray-700"
+                    >
                       <option value="" disabled selected hidden>
                         ชมรม
                       </option>
@@ -100,9 +112,14 @@ const RegisterPage = () => {
                     </select>
                   </div>
                 )}
-                {formik.values.type === "3" && (
+                {formik.values.type === "gifted" && (
                   <div className="flex flex-col gap-2 mb-4 w-[60%]">
-                    <select className="border-gray-300 border rounded p-2 overflow-scroll text-gray-700">
+                    <select
+                      name="subtype"
+                      value={formik.values.subtype}
+                      onChange={formik.handleChange}
+                      className="border-gray-300 border rounded p-2 overflow-scroll text-gray-700"
+                    >
                       <option value="" disabled selected hidden>
                         โครงการความสามารถพิเศษ
                       </option>
@@ -111,9 +128,14 @@ const RegisterPage = () => {
                     </select>
                   </div>
                 )}
-                {formik.values.type === "4" && (
+                {formik.values.type === "organization" && (
                   <div className="flex flex-col gap-2 mb-4 w-[60%]">
-                    <select className="border-gray-300 border rounded p-2 overflow-scroll text-gray-700">
+                    <select
+                      name="subtype"
+                      value={formik.values.subtype}
+                      onChange={formik.handleChange}
+                      className="border-gray-300 border rounded p-2 overflow-scroll text-gray-700"
+                    >
                       <option value="" disabled selected hidden>
                         องค์กรนักเรียน
                       </option>

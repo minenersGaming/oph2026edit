@@ -1,6 +1,9 @@
-import type { dataType } from "@/constant/type";
+import type { Groups, Status } from "@/constant/type";
 import MemberIcon from "@/vectors/club_edit/member_icon";
 import PencilWhite from "@/vectors/club_edit/pencil_white";
+import { Field, useFormikContext } from "formik";
+import { limit } from "@/constant/limit";
+import { useRef, useState } from "react";
 
 const BoxImgRounded =
   " rounded-xl " + " md:rounded-[30px] " + " lg:rounded-[2vw] ";
@@ -35,7 +38,7 @@ const Header_Text = {
 
 const Containter = {
   section:
-    " flex items-center justify-center w-full " + " mb-5 " + " md:mb-10 ", //full w like outer div
+    " flex items-center justify-center w-full " + " mb-10 " + " md:mb-20 ", //full w like outer div
   //full w like the section
   blueBox:
     " gradient-blue flex items-center w-full shadow-sm " +
@@ -45,7 +48,9 @@ const Containter = {
 };
 
 const Object = {
-  img: ` w-[30%] ${BoxImgMargin} aspect-square shadow-sm ` + BoxImgRounded,
+  img:
+    ` w-[30%] ${BoxImgMargin} aspect-square shadow-sm cursor-pointer ` +
+    BoxImgRounded,
   whiteLine:
     " bg-white rounded-full " +
     " h-[27vw] w-[4px] " +
@@ -53,18 +58,61 @@ const Object = {
     " lg:h-[17vw] ",
 };
 
+type NameDataType = {
+  type: Groups;
+  status: Status;
+  id: string;
+  img: string; //add initial value = null
+  thaiName: string;
+  engName: string;
+  member: number;
+  contact: {
+    IG: string;
+    FB: string;
+    other: string;
+  };
+};
+
 type NameSectionProps = {
-  receivedData?: dataType;
+  receivedData?: NameDataType;
 };
 
 const NameSection = ({ receivedData }: NameSectionProps) => {
   if (!receivedData) return null;
 
-  if (receivedData.type === "club")
+  if (receivedData.type === "club") {
+    const { values, setFieldValue } = useFormikContext<any>();
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [preview, setPreview] = useState(values.img);
+    const handleImgOnclick = () => {
+      fileInputRef.current?.click();
+    };
+    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setPreview(reader.result as string); // update preview
+          setFieldValue(`img`, reader.result); // update Formik value
+        };
+        reader.readAsDataURL(file);
+      }
+    };
     return (
       <section className={Containter.section}>
         <div className={Containter.blueBox}>
-          <img className={Object.img} src={receivedData.img}></img>
+          <input
+            type="file"
+            ref={fileInputRef}
+            className="hidden"
+            accept="image/*"
+            onChange={handleFileChange}
+          />
+          <img
+            className={Object.img}
+            src={preview}
+            onClick={handleImgOnclick}
+          ></img>
           <div className={Object.whiteLine} />
 
           <div className={`${Containter.textBox} flex-1`}>
@@ -81,24 +129,54 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
               <p className={Header_Text.h3}>สมาชิก {receivedData.member} คน</p>
             </div>
             <div className="flex flex-col">
-              <p className={Header_Text.p1}>
+              <div className="flex">
+                <p className={Header_Text.p1}>IG : </p>
+                <Field
+                  type="text"
+                  name="contact.IG"
+                  placeholder="xxxxxxxx"
+                  className={Header_Text.p1}
+                  maxLength={limit.contact}
+                />
+              </div>
+              <div className="flex">
+                <p className={Header_Text.p1}>FB : </p>
+                <Field
+                  type="text"
+                  name="contact.FB"
+                  placeholder="xxxxxxxx"
+                  className={Header_Text.p1}
+                  maxLength={limit.contact}
+                />
+              </div>
+              <div className="flex">
+                <p className={Header_Text.p1}>อื่นๆ : </p>
+                <Field
+                  type="text"
+                  name="contact.other"
+                  placeholder="xxxxxxxx"
+                  className={Header_Text.p1}
+                  maxLength={limit.contact}
+                />
+              </div>
+
+              {/*<p className={Header_Text.p1}>
                 IG : {receivedData.contact.IG}
                 <PencilWhite className={Header_Text.icon} />
-              </p>
-              <p className={Header_Text.p1}>
+              </p> <p className={Header_Text.p1}>
                 FB : {receivedData.contact.FaceBook}
                 <PencilWhite className={Header_Text.icon} />
               </p>
               <p className={Header_Text.p1}>
                 อื่นๆ : {receivedData.contact.other}
                 <PencilWhite className={Header_Text.icon} />
-              </p>
+              </p>*/}
             </div>
           </div>
         </div>
       </section>
     );
-  else
+  } else
     return (
       <section className={Containter.section}>
         <div className={Containter.blueBox}>
@@ -111,18 +189,48 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
               <p className={Header_Text.h3}>สมาชิก {receivedData.member} คน</p>
             </div>
             <div className="flex flex-col">
-              <p className={Header_Text.h3 + " text-center "}>
+              <div className="flex  justify-center">
+                <p className={Header_Text.p1}>IG : </p>
+                <Field
+                  type="text"
+                  name="contact.IG"
+                  placeholder="xxxxxxxx"
+                  className={Header_Text.p1 + " text-center "}
+                  maxLength={limit.contact}
+                />
+              </div>
+              <div className="flex justify-center">
+                <p className={Header_Text.p1}>FB : </p>
+                <Field
+                  type="text"
+                  name="contact.FB"
+                  placeholder="xxxxxxxx"
+                  className={Header_Text.p1 + " text-center "}
+                  maxLength={limit.contact}
+                />
+              </div>
+              <div className="flex justify-center">
+                <p className={Header_Text.p1}>อื่นๆ : </p>
+                <Field
+                  type="text"
+                  name="contact.other"
+                  placeholder="xxxxxxxx"
+                  className={Header_Text.p1 + " text-center "}
+                  maxLength={limit.contact}
+                />
+              </div>
+              {/*<p className={Header_Text.h3 + " text-center "}>
                 IG : {receivedData.contact.IG}
                 <PencilWhite className={Header_Text.icon} />
               </p>
               <p className={Header_Text.h3 + " text-center "}>
-                FB : {receivedData.contact.FaceBook}
+                FB : {receivedData.contact.FB}
                 <PencilWhite className={Header_Text.icon} />
               </p>
               <p className={Header_Text.h3 + " text-center "}>
                 อื่นๆ : {receivedData.contact.other}
                 <PencilWhite className={Header_Text.icon} />
-              </p>
+              </p> */}
             </div>
           </div>
         </div>

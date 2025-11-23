@@ -1,9 +1,12 @@
+"use client";
+
 import type { dataType } from "@/constant/type";
 import NameSection from "@/components/edit/NameSection";
 import SectionBlock from "@/components/edit/SectionBox";
 import TopSection from "@/components/edit/TopSection";
 import ReviewSection from "@/components/edit/ReviewSection";
-
+import BackArrow from "@/vectors/BackArrow";
+import { useFormik, FormikProvider } from "formik";
 //format (default)+sm+md+lg
 const container = {
   OuterBox:
@@ -14,10 +17,16 @@ const container = {
   //edit weight sm,md,lg
   InnerBox:
     " flex flex-col border " +
-    " my-7 w-[90%] " +
+    " my-7 w-[90%] mx-auto " +
     " md:my-15 md:mx-auto md:w-[80%] " +
     " lg:my-15 lg:mx-auto lg:w-[70%] ",
 };
+
+const item = {
+  h1: " text-[#354FB0] " + " text-sm " + " md:text-[24px] " + " lg:text-[2vw] ",
+  Arrow: "w-6 pr-1 h-auto " + " md:w-[5.3vw]  md:pr-2.5 " + " lg:w-[3vw] ",
+};
+
 //small fix size??? or w-full?
 
 type GetPageProps = {
@@ -25,50 +34,102 @@ type GetPageProps = {
 };
 
 export default function GetPage({ receivedData }: GetPageProps) {
+  const formik = useFormik({
+    initialValues: {
+      type: receivedData.type,
+      status: receivedData.status,
+      id: receivedData.id,
+      img: receivedData.img,
+      thaiName: receivedData.thaiName,
+      engName: receivedData.engName,
+      member: receivedData.member,
+      contact: {
+        IG: receivedData.contact.IG,
+        FB: receivedData.contact.FB,
+        other: receivedData.contact.other,
+      },
+      section: [
+        {
+          img: receivedData.section[0].img,
+          description: receivedData.section[0].description,
+          text: receivedData.section[0].text,
+        },
+        {
+          img: receivedData.section[1].img,
+          description: receivedData.section[1].description,
+          text: receivedData.section[1].text,
+        },
+        {
+          img: receivedData.section[2].img,
+          description: receivedData.section[2].description,
+          text: receivedData.section[2].text,
+        },
+      ],
+      review: receivedData.review, //array
+    },
+    enableReinitialize: true,
+    onSubmit: (values) => {
+      console.log("submit:", values);
+    },
+  });
   return (
     <>
       <div className={container.OuterBox}>
-        <TopSection status={receivedData.status} />
-
-        <div className={container.InnerBox}>
-          {/*section 1 ป้ายชมรม  */}
-
-          <NameSection receivedData={receivedData} />
-
-          {/* section 2 ชมรมนี้ทำอะไรฝการรับสมัคร */}
-          <SectionBlock
-            data={{
-              type: receivedData.type,
-              section: 0,
-              img: receivedData.section[0].img,
-              description: receivedData.section[0].description,
-              text: receivedData.section[0].text,
-            }}
-          />
-
-          {/*section 3 ประโยชน์/วิชา */}
-          <SectionBlock
-            data={{
-              type: receivedData.type,
-              section: 1,
-              img: receivedData.section[1].img,
-              description: receivedData.section[1].description,
-              text: receivedData.section[1].text,
-            }}
-          />
-          {/* section 4 ผลงาน */}
-          <SectionBlock
-            data={{
-              type: receivedData.type,
-              section: 2,
-              img: receivedData.section[2].img,
-              description: receivedData.section[2].description,
-              text: receivedData.section[2].text,
-            }}
-          />
+        {/* ย้อนหลับ button */}
+        <div className="border flex w-full justify-start items-center">
+          <div className=" flex transition-all hover:scale-110 border">
+            <BackArrow className={item.Arrow} />
+            <p className={item.h1 + " w-fit "}>ย้อนกลับ</p>
+          </div>
         </div>
-        {/* section รีวิว จากรุ่นพี่ */}
-        <ReviewSection review={receivedData.review} />
+        <FormikProvider value={formik}>
+          <form onSubmit={formik.handleSubmit}>
+            <TopSection status={receivedData.status} />
+
+            <div className={container.InnerBox}>
+              {/*section 1 ป้ายชมรม  */}
+
+              <NameSection
+                receivedData={{
+                  type: receivedData.type,
+                  status: receivedData.status,
+                  id: receivedData.id,
+                  img: receivedData.img,
+                  thaiName: receivedData.thaiName,
+                  engName: receivedData.engName,
+                  member: receivedData.member,
+                  contact: {
+                    IG: receivedData.contact.IG,
+                    FB: receivedData.contact.FB,
+                    other: receivedData.contact.other,
+                  },
+                }}
+              />
+
+              {/* section 2 ชมรมนี้ทำอะไรฝการรับสมัคร */}
+              <SectionBlock
+                index={0}
+                type={receivedData.type}
+                formik={formik}
+              />
+
+              {/*section 3 ประโยชน์/วิชา */}
+              <SectionBlock
+                index={1}
+                type={receivedData.type}
+                formik={formik}
+              />
+              {/* section 4 ผลงาน */}
+              <SectionBlock
+                index={2}
+                type={receivedData.type}
+                formik={formik}
+              />
+            </div>
+            {/* section รีวิว จากรุ่นพี่ */}
+            <ReviewSection review={receivedData.review} formik={formik} />
+          </form>
+        </FormikProvider>
       </div>
     </>
   );

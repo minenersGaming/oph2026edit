@@ -1,3 +1,5 @@
+import { describe } from "node:test";
+
 export type Status = "passed" | "failed" | "pending";
 export type Groups = "club" | "program" | "gifted" | "organization";
 
@@ -19,7 +21,7 @@ export type dataType = {
   member: number;
   contact: {
     IG: string;
-    FaceBook: string;
+    FB: string;
     other: string;
   };
   section: [

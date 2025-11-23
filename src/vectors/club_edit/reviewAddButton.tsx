@@ -1,5 +1,10 @@
 import type { FC } from "react";
-const ReviewAddButton: FC<{ className?: string }> = ({ className }) => {
+interface ReviewAddButtonProps {
+  className?: string;
+  onClick?: () => void; // Function type
+}
+
+const ReviewAddButton: FC<ReviewAddButtonProps> = ({ className, onClick }) => {
   return (
     <svg
       width="309"
@@ -8,6 +13,7 @@ const ReviewAddButton: FC<{ className?: string }> = ({ className }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
+      onClick={onClick}
     >
       <rect
         width="308.243"

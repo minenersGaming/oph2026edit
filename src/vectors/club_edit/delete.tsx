@@ -1,5 +1,9 @@
 import type { FC } from "react";
-const Delete: FC<{ className?: string }> = ({ className }) => {
+interface DeleteProps {
+  className?: string;
+  onClick?: () => void; // Function type
+}
+const Delete: FC<DeleteProps> = ({ className, onClick }) => {
   return (
     <svg
       width="64"
@@ -8,6 +12,7 @@ const Delete: FC<{ className?: string }> = ({ className }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
+      onClick={onClick}
     >
       <g filter="url(#filter0_d_1080_499)">
         <circle cx="32" cy="28" r="28" fill="white" />
