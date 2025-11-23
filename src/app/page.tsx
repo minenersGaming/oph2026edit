@@ -61,7 +61,10 @@ export default function Home() {
           </div>
           <Page />
           <div className="flex items-center justify-center mt-2">
-            <p className="text-[#F4F2C4] text-4xl font-semibold text-shadow-black ">
+            <p
+              translate="no"
+              className="text-[#F4F2C4] text-4xl font-semibold text-shadow-black "
+            >
               กช.
             </p>
             <div className="mx-3 h-6 w-0.5 bg-[#F4F2C4] sm:h-8"></div>

@@ -1,39 +1,36 @@
 import type { Metadata } from "next";
-import { Geist,Geist_Mono, Noto_Sans_Thai, Inter } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_Thai, Inter } from "next/font/google";
 import "../index.css";
 import "../global.css";
 import Providers from "@/components/providers";
 
-
 const notoSansThai = Noto_Sans_Thai({
-	variable: "--font-noto-sans-thai",
-	subsets: ["thai", "latin"],
+  variable: "--font-noto-sans-thai",
+  subsets: ["thai", "latin"],
 });
 
 const inter = Inter({
-	variable: "--font-inter",
-	subsets: ["latin"],
-})
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
-	title: "oph2026edit",
-	description: "oph2026edit",
+  title: "Edit Triamudom OPH '26",
+  description: "Edit Info for Open House 2026",
 };
 
 export default function RootLayout({
-	children,
+  children,
 }: Readonly<{
-	children: React.ReactNode;
+  children: React.ReactNode;
 }>) {
-	return (
-		<html lang="en" suppressHydrationWarning>
-			<body
-				className={`${notoSansThai.variable} ${inter.variable} antialiased`}
-			>
-				<Providers>
-						{children}
-				</Providers>
-			</body>
-		</html>
-	);
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`${notoSansThai.variable} ${inter.variable} antialiased`}
+      >
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
 }
