@@ -2,24 +2,56 @@
 import LightRegister from "@/vectors/LightRegister";
 import { useFormik } from "formik";
 import ListedOptions from "@/components/ListedOptions";
+import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
+import { toast } from "react-toastify";
 
-//add initail email
+interface RegisterFormValues {
+  email: string;
+  type: string;
+  subtype: string;
+}
 
 const RegisterPage = () => {
   const { data: session, isPending } = useSession();
+  const router = useRouter();
 
-  const formik = useFormik({
+  const formik = useFormik<RegisterFormValues>({
     initialValues: {
       email: session?.user?.email || "",
       type: "",
       subtype: "", //start val
     },
-    onSubmit: (values) => {
+    validate: (values) => {
+      const errors: Partial<RegisterFormValues> = {};
+      if (!values.email || values.email.trim() === "")
+        errors.email = "กรุณากรอกอีเมล";
+      if (!values.type || values.type === "") errors.type = "กรุณาเลือกประเภท";
+      if (!values.subtype || values.subtype === "")
+        errors.subtype = "กรุณาเลือกรายละเอียด";
+      console.log(errors);
+      return errors;
+    },
+    onSubmit: async (values) => {
+      //api?
+      toast.success("ส่งข้อมูลสำเร็จ!");
+      router.push(`/edit/${values.type}/${values.subtype}` as any);
       console.log("Form submitted:", values);
-      //API here
     },
   });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Check for errors and show toasts
+    if (!formik.values.email || formik.values.email.trim() === "")
+      toast.error("กรุณากรอกอีเมล");
+    if (!formik.values.type || formik.values.type === "")
+      toast.error("กรุณาเลือกประเภท");
+    if (!formik.values.subtype || formik.values.subtype === "")
+      toast.error("กรุณาเลือกรายละเอียด");
+
+    formik.handleSubmit();
+  };
 
   const typeOptions = [
     { value: "program", label: "สายการเรียน" },
@@ -29,6 +61,7 @@ const RegisterPage = () => {
   ];
 
   if (isPending) return <p>Loading...</p>;
+
   return (
     <div className="w-screen h-screen register-gradient-blue relative overflow-visible">
       <LightRegister className="absolute z-1 block h-full w-auto" />
@@ -40,7 +73,7 @@ const RegisterPage = () => {
             </p>
           </div>
           <div>
-            <form onSubmit={formik.handleSubmit}>
+            <form onSubmit={handleSubmit}>
               <div className="relative w-full">
                 <input
                   type="text"

@@ -7,6 +7,8 @@ import TopSection from "@/components/edit/TopSection";
 import ReviewSection from "@/components/edit/ReviewSection";
 import BackArrow from "@/vectors/BackArrow";
 import { useFormik, FormikProvider } from "formik";
+import { toast } from "react-toastify";
+
 //format (default)+sm+md+lg
 const container = {
   OuterBox:
@@ -36,6 +38,33 @@ type GetPageProps = {
 //react quill
 
 export default function GetPage({ receivedData }: GetPageProps) {
+  const check_empty = (values: any): boolean => {
+    if (values.img === "" || values.member === "") return true;
+    for (let i = 0; i < 3; i++) {
+      if (
+        values.section[i].img === "" ||
+        values.section[i].description === "" ||
+        values.section[i].text === ""
+      ) {
+        return true;
+      }
+    }
+    if (values.review.length === 0) return true;
+    for (let i = 0; i < values.review.length; i++) {
+      if (
+        values.review[i].img === "" ||
+        values.review[i].name === "" ||
+        values.review[i].tu === "" ||
+        values.review[i].tu === 0 ||
+        values.review[i].contact === "" ||
+        values.review[i].text === ""
+      ) {
+        return true;
+      }
+    }
+    return false;
+  };
+
   const formik = useFormik({
     initialValues: {
       type: receivedData.type,
@@ -71,7 +100,15 @@ export default function GetPage({ receivedData }: GetPageProps) {
     },
     enableReinitialize: true,
     onSubmit: (values) => {
-      console.log("submit:", values);
+      const hasEmptyFields = check_empty(values);
+
+      if (hasEmptyFields) {
+        toast.error("กรุณากรอกข้อมูลให้ครบถ้วน");
+      } else {
+        // add api
+        toast.success("บันทึกข้อมูลสำเร็จ!");
+        console.log("submit:", values);
+      }
     },
   });
   return (

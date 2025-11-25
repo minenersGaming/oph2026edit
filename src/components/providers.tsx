@@ -11,8 +11,8 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       enableSystem
       disableTransitionOnChange
     >
+      <ToastContainer position="top-right" autoClose={2500} />
       {children}
-      <ToastContainer />
     </ThemeProvider>
   );
 }

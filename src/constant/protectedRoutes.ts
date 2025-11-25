@@ -6,6 +6,4 @@ export const protectedRoutes = [
     '/edit/sport',
     '/edit/organization',
     '/edit/program'
-    
-    
 ];

@@ -7,7 +7,6 @@ import type { FormikProps } from "formik";
 import { useRef, useState, useEffect } from "react";
 import UserBlue from "@/vectors/club_edit/user";
 import { limit } from "@/constant/limit";
-
 // x img delete icon
 
 //toast
@@ -94,6 +93,7 @@ const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
   useEffect(() => {
     adjustHeight();
   }, [values]);
+
   return (
     <>
       <section className={sectionClass.section}>
