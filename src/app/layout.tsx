@@ -15,8 +15,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "oph2026edit",
-  description: "oph2026edit",
+  title: "Edit Triamudom OPH '26",
+  description: "Edit Info for Open House 2026",
 };
 
 export default function RootLayout({
