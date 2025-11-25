@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Noto_Sans_Thai, Inter } from "next/font/google";
 import "../index.css";
 import "../global.css";
 import Providers from "@/components/providers";
-import "react-quill/dist/quill.snow.css"; // For the snow theme
 
 const notoSansThai = Noto_Sans_Thai({
   variable: "--font-noto-sans-thai",

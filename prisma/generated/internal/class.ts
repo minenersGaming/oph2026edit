@@ -22,7 +22,7 @@ const config: runtime.GetPrismaClientConfig = {
       "value": "prisma-client"
     },
     "output": {
-      "value": "C:\\Users\\beta0\\OneDrive\\เดสก์ท็อป\\programming\\tucmc\\edit\\oph2026edit\\prisma\\generated",
+      "value": "C:\\Users\\beta0\\OneDrive\\เดสก์ท็อป\\test\\oph2026edit\\prisma\\generated",
       "fromEnvVar": null
     },
     "config": {
@@ -37,7 +37,7 @@ const config: runtime.GetPrismaClientConfig = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\beta0\\OneDrive\\เดสก์ท็อป\\programming\\tucmc\\edit\\oph2026edit\\prisma\\schema\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\beta0\\OneDrive\\เดสก์ท็อป\\test\\oph2026edit\\prisma\\schema\\schema.prisma",
     "isCustomOutput": true
   },
   "relativePath": "../schema",
@@ -47,6 +47,7 @@ const config: runtime.GetPrismaClientConfig = {
     "db"
   ],
   "activeProvider": "mongodb",
+  "postinstall": true,
   "inlineDatasources": {
     "db": {
       "url": {
