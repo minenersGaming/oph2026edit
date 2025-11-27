@@ -4,6 +4,7 @@ import { p1 } from "@/constant/textclass";
 import { useRef, useState, useEffect } from "react";
 import { useFormikContext, Field } from "formik";
 import { limit } from "@/constant/limit";
+import TextEditor from "./TextEditor";
 
 const container = {
   ImgHeaderBox:
@@ -141,15 +142,15 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
         </div>
 
         <div className={container.CommentBox}>
-          <Field
-            as="textarea"
-            name={`review[${i}].text`}
-            innerRef={textareaRef}
-            placeholder="พิมพ์ข้อมูล..."
-            className={item.p + " h-auto overflow-hidden resize-none "}
-            maxLength={limit.review.text}
-            onInput={adjustHeight}
-          />
+          <div className="w-full">
+            <TextEditor
+              value={values.review[i].text}
+              onChange={(content) =>
+                setFieldValue(`review[${i}].text`, content)
+              }
+              className=""
+            />
+          </div>
         </div>
       </div>
 

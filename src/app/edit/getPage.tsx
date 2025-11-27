@@ -39,17 +39,25 @@ type GetPageProps = {
 
 export default function GetPage({ receivedData }: GetPageProps) {
   const check_empty = (values: any): boolean => {
-    if (values.img === "" || values.member === "") return true;
+    if (values.member === "") {
+      toast.error("กรุณากรอกจำนวนสมาชิกให้ครบถ้วน");
+      return true;
+    }
     for (let i = 0; i < 3; i++) {
       if (
         values.section[i].img === "" ||
         values.section[i].description === "" ||
         values.section[i].text === ""
       ) {
+        toast.error("กรุณากรอกข้อมูลsectionให้ครบถ้วน");
         return true;
       }
     }
-    if (values.review.length === 0) return true;
+    if (values.review.length < 1) {
+      toast.error("กรุณาใส่reviewอย่างน้อย1คน");
+      return true;
+    }
+
     for (let i = 0; i < values.review.length; i++) {
       if (
         values.review[i].img === "" ||
@@ -59,9 +67,11 @@ export default function GetPage({ receivedData }: GetPageProps) {
         values.review[i].contact === "" ||
         values.review[i].text === ""
       ) {
+        toast.error("กรุณากรอกข้อมูลreview ให้ครบถ้วน");
         return true;
       }
     }
+
     return false;
   };
 
@@ -102,9 +112,7 @@ export default function GetPage({ receivedData }: GetPageProps) {
     onSubmit: (values) => {
       const hasEmptyFields = check_empty(values);
 
-      if (hasEmptyFields) {
-        toast.error("กรุณากรอกข้อมูลให้ครบถ้วน");
-      } else {
+      if (!hasEmptyFields) {
         // add api
         toast.success("บันทึกข้อมูลสำเร็จ!");
         console.log("submit:", values);

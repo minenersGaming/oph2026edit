@@ -140,10 +140,11 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   placeholder="0"
                   className={
                     Header_Text.h3 +
-                    "mr-3 text-end w-[5vw] border appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield]"
+                    "mr-3 text-end w-[2.2vw] border appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield]"
                   }
                   maxLength={limit.member}
                 />
+                <PencilWhite className={Header_Text.icon} />
                 คน
               </p>
             </div>
@@ -157,6 +158,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   className={Header_Text.p1}
                   maxLength={limit.contact}
                 />
+                <PencilWhite className={Header_Text.icon} />
               </div>
               <div className="flex">
                 <p className={Header_Text.p1}>FB : </p>
@@ -167,6 +169,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   className={Header_Text.p1}
                   maxLength={limit.contact}
                 />
+                <PencilWhite className={Header_Text.icon} />
               </div>
               <div className="flex">
                 <p className={Header_Text.p1}>อื่นๆ : </p>
@@ -177,6 +180,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   className={Header_Text.p1}
                   maxLength={limit.contact}
                 />
+                <PencilWhite className={Header_Text.icon} />
               </div>
 
               {/*<p className={Header_Text.p1}>
@@ -211,9 +215,13 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   type="number"
                   name="member"
                   placeholder="0"
-                  className={Header_Text.h3 + " w-5 border "}
+                  className={
+                    Header_Text.h3 +
+                    " w-[2.2vw] border appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield] text-end"
+                  }
                   maxLength={limit.member}
                 />
+                <PencilWhite className={Header_Text.icon + " ml-2 "} />
                 คน
               </p>
             </div>
@@ -227,6 +235,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   className={Header_Text.p1 + "w-[200px]"}
                   maxLength={limit.contact}
                 />
+                <PencilWhite className={Header_Text.icon} />
               </div>
               <div className="flex justify-center">
                 <p className={Header_Text.p1}>FB : </p>
@@ -237,6 +246,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   className={Header_Text.p1 + "w-[200px]"}
                   maxLength={limit.contact}
                 />
+                <PencilWhite className={Header_Text.icon} />
               </div>
               <div className="flex justify-center">
                 <p className={Header_Text.p1}>อื่นๆ : </p>

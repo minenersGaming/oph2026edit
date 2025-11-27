@@ -11,11 +11,11 @@ type HeaderSectionProps = {
 //default+md+lg
 const Text = {
   h1:
-    " not-italic font-bold gradient-text-blue whitespace-nowrap overflow-x-auto " +
+    " not-italic font-bold gradient-text-blue whitespace-nowrap overflow-x-auto overflow-hidden " +
     " md:text-[5vw] " +
     " lg:text-[4vw] ",
   h2:
-    " not-italic font-semibold gradient-text-blue overflow-x-auto " +
+    " not-italic font-semibold gradient-text-blue overflow-x-auto overflow-hidden" +
     " md:text-[3vw] " +
     " lg:text-[2vw] ",
 };
@@ -74,7 +74,11 @@ const HeaderSection = ({ data }: HeaderSectionProps) => {
       return (
         <div className="hidden  md:flex md:flex-col items-start">
           <p className={Text.h1}>วิชา/</p>
-          <p className={Text.h2 + " w-[14vw] border leading-[120%]"}>
+          <p
+            className={
+              Text.h2 + " md:w-[18vw] lg:w-[14vw] border leading-[120%]"
+            }
+          >
             หลักสูตรเพิ่มเติมที่เรียน
           </p>
         </div>
@@ -85,7 +89,9 @@ const HeaderSection = ({ data }: HeaderSectionProps) => {
         <div className=" hidden md:flex md:flex-col">
           <p className={"text-right md:mb-[-1vw]" + Text.h1}>ความ</p>
           <p className={"text-right md:mt-[-1vw] " + Text.h1}>น่าสนใจ</p>
-          <p className={"text-right md:mt-[-1vw] " + Text.h2}>ของสายการเรียน</p>
+          <p className={"text-right md:mt-[-1vw] w-[25vw]  " + Text.h2}>
+            ของสายการเรียน
+          </p>
         </div>
       );
     }

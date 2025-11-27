@@ -5,11 +5,19 @@ import { p1, h2 } from "@/constant/textclass";
 import { Field, useFormikContext } from "formik";
 import type { FormikProps } from "formik";
 import { useRef, useState, useEffect } from "react";
+import TextEditor from "./TextEditor";
 import UserBlue from "@/vectors/club_edit/user";
 import { limit } from "@/constant/limit";
 // x img delete icon
 
-//toast
+// quill
+
+import dynamic from "next/dynamic";
+import "react-quill-new/dist/quill.snow.css";
+
+const ReactQuillNew = dynamic(() => import("react-quill-new"), {
+  ssr: false,
+});
 
 const sectionClass = {
   section: " flex flex-col " + " mb-10 " + " ",
@@ -141,14 +149,15 @@ const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
           </div>
         </div>
 
-        <Field
-          as="textarea"
-          name={`section[${index}].text`}
-          placeholder="พิมพ์ข้อมูล..."
-          innerRef={textareaRef}
-          className={sectionClass.text + " h-auto overflow-hidden resize-none "}
-          onInput={adjustHeight}
-        />
+        <div className="w-full">
+          <TextEditor
+            value={values.section[index].text}
+            onChange={(content) =>
+              setFieldValue(`section[${index}].text`, content)
+            }
+            className="mt-3 mb-7"
+          />
+        </div>
       </section>
     </>
   );

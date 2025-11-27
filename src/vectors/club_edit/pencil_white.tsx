@@ -2,8 +2,8 @@ import type { FC } from "react";
 const PencilWhite: FC<{ className?: string }> = ({ className }) => {
   return (
     <svg
-      width="13"
-      height="1"
+      width="15"
+      height="14"
       viewBox="0 0 20 21"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

@@ -20,3 +20,59 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+.ql-editor {
+  color: #354fb0; /* text-[#354FB0] */
+  font-family: "Bai", sans-serif; /* font-bai */
+  font-size: 12px; /* text-[12px] */
+}
+
+@media (min-width: 768px) {
+  /* md: */
+  .ql-editor {
+    font-size: 1.8vw; /* md:text-[1.8vw] */
+  }
+}
+
+@media (min-width: 1024px) {
+  /* lg: */
+  .ql-editor {
+    font-size: 1.3vw; /* lg:text-[1.3vw] */
+  }
+}
+
+/* Placeholder styling */
+.ql-editor.ql-blank::before {
+  color: #354fb0;
+  font-family: "Bai", sans-serif;
+  font-size: 12px;
+}
+
+@media (min-width: 768px) {
+  .ql-editor.ql-blank::before {
+    font-size: 1.8vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ql-editor.ql-blank::before {
+    font-size: 1.3vw;
+  }
+}
+
+.ql-emoji {
+  display: flex;
+  align-items: center; /* vertical centering */
+  justify-content: center; /* horizontal centering */
+  padding: 2px; /* optional */
+}
+.ql-emoji:after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url("https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f60a.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
