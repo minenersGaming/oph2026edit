@@ -1,5 +1,6 @@
 model Gifted {
     key         String @id @map("_id") // Use your key as the ID
+    status      String
     tag         String
     name        String
     thainame    String
@@ -21,6 +22,7 @@ model Gifted {
 
 model Club {
     key         String  @id @map("_id") // Use your key as the ID
+    status      String
     tag         String
     clubKey     String
     name        String?
@@ -44,6 +46,7 @@ model Club {
 
 model Organization {
     key         String @id @map("_id") // Use your key as the ID
+    status      String
     tag         String
     name        String
     thainame    String
@@ -65,6 +68,7 @@ model Organization {
 
 model Program {
     key         String @id @map("_id") // Use your key as the ID
+    status      String
     tag         String
     name        String
     thainame    String

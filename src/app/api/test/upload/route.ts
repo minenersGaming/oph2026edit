@@ -15,6 +15,7 @@ const uploadGifted = async() => {
     const gifted = await prisma.gifted.create({
       data: {
         key: data.key,
+        status:"",
         tag: data.tag,
         name: data.name,
         thainame: data.thainame,
@@ -48,6 +49,7 @@ const uploadClub = async() => {
     const club = await prisma.club.create({
       data: {
         key: data.key,
+        status:"",
         clubKey: data.clubKey,
         tag: data.tag,
         name: data.name,
@@ -84,6 +86,7 @@ const uploadOrganization = async() => {
     const Organization = await prisma.organization.create({
       data: {
         key: data.key,
+        status:"",
         tag: data.tag,
         name: data.name,
         thainame: data.thainame,
@@ -117,6 +120,7 @@ const uploadProgram = async() => {
     const Program = await prisma.program.create({
       data: {
         key: data.key,
+        status:"",
         tag: data.tag,
         name: data.name,
         thainame: data.thainame,
