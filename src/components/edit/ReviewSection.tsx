@@ -1,13 +1,14 @@
-import type { ReviewItem } from "@/constant/type";
+import type { review, dataType } from "@/constant/type";
 import ReviewAddButton from "@/vectors/club_edit/reviewAddButton";
 import ReviewBox from "./ReviewBox";
 import { h1 } from "@/constant/textclass";
+import type { FormikProps } from "formik";
 
 ///lock ห้ามลบหมด
 
 type DataType = {
-  review: ReviewItem[];
-  formik: any; // pass Formik instance??? need to adjust
+  review: review[];
+  formik: FormikProps<dataType>; // pass Formik instance??? need to adjust
 };
 
 const container = {
@@ -26,29 +27,30 @@ export default function ReviewSection({ review, formik }: DataType) {
   const handleAdd = () => {
     console.log("add");
 
-    const newReview: ReviewItem = {
-      img: "",
-      name: "",
-      tu: 0,
+    const newReview: review = {
+      count: "", //ค่อยใส่ในapi
+      profile: "",
+      nick: "",
+      gen: "",
       contact: "",
-      text: "",
+      content: "",
     };
-    const newReviews = [...formik.values.review, newReview];
-    formik.setFieldValue("review", newReviews);
+    const newReviews = [...formik.values.reviews, newReview];
+    formik.setFieldValue("reviews", newReviews);
   };
   return (
     <section className={container.section}>
       <p className={item.h1}>รีวิวจากรุ่นพี่</p>
 
       {/* Map over the review array */}
-      {formik.values.review.map((data: ReviewItem, index: number) => (
+      {formik.values.reviews.map((data: review, index: number) => (
         <ReviewBox
           data={data}
           i={index}
           formik={formik} // pass formik so ReviewBox can manipulate it
         />
       ))}
-      {formik.values.review.length < 3 && (
+      {formik.values.reviews.length < 3 && (
         <div className="w-full flex justify-center">
           <ReviewAddButton
             onClick={handleAdd}

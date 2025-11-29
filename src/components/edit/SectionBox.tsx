@@ -6,6 +6,7 @@ import { Field, useFormikContext } from "formik";
 import type { FormikProps } from "formik";
 import { useRef, useState, useEffect } from "react";
 import TextEditor from "./TextEditor";
+import type { dataType } from "@/constant/type";
 import UserBlue from "@/vectors/club_edit/user";
 import { limit } from "@/constant/limit";
 // x img delete icon
@@ -66,12 +67,12 @@ const SmHeaderText: Record<string, Record<number, string>> = {
 type SectionBlockProps = {
   index: number;
   type: Groups;
-  formik: FormikProps<any>;
 };
-const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
-  const { values, setFieldValue } = useFormikContext<any>();
+
+const SectionBlock = ({ index, type }: SectionBlockProps) => {
+  const { values, setFieldValue } = useFormikContext<dataType>();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [preview, setPreview] = useState(values.section[index].img);
+  const [preview, setPreview] = useState(values.section[index].captureimg);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const handleImgOnclick = () => {
@@ -84,7 +85,7 @@ const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result as string); // preview image
-        setFieldValue(`section[${index}].img`, reader.result); // update Formik value
+        setFieldValue(`section[${index}].captureimg`, reader.result); // update Formik value
       };
       reader.readAsDataURL(file);
     }
@@ -125,12 +126,34 @@ const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
             accept="image/*"
             onChange={handleFileChange}
           />
-
-          <img
-            src={preview}
-            className={sectionClass.img}
-            onClick={handleImgOnclick}
-          />
+          {values.section[index].captureimg ? (
+            <img
+              src={preview}
+              className={sectionClass.img}
+              onClick={handleImgOnclick}
+            />
+          ) : (
+            <div
+              className={`flex flex-col justify-center items-center text-gray-600 text-center ${sectionClass.img}`}
+            >
+              {/* Replace this with your icon if you want */}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="w-[6vw] h-[6vw] m-[2vw]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+              <p className="text-md">คลิกเพื่ออัปโหลด</p>
+            </div>
+          )}
         </div>
         <div
           className={
@@ -142,7 +165,7 @@ const SectionBlock = ({ index, type, formik }: SectionBlockProps) => {
             <Field
               type="text"
               placeholder="ภาพบรรยากาศในชมรม"
-              name={`section[${index}].description`}
+              name={`section[${index}].descimg`}
               className={sectionClass.description}
             />
             <Pencil />

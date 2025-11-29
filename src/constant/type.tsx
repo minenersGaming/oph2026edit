@@ -1,45 +1,130 @@
-import { describe } from "node:test";
+export type Status = "passed" | "failed" | "pending" | "";
+export type Groups = "clubs" | "programs" | "gifted" | "organizations";
 
-export type Status = "passed" | "failed" | "pending";
-export type Groups = "club" | "program" | "gifted" | "organization";
-
-export type ReviewItem = {
-  img: string;
-  name: string;
-  tu: number;
+export type review = {
+  count: string;
+  profile: string;
+  nick: string;
+  gen: string;
   contact: string;
-  text: string;
+  content: string;
 };
-
 export type dataType = {
-  type: Groups;
+  key: string;
+  logo: string;
   status: Status;
-  id: string;
-  img: string; //add initial value = null
-  thaiName: string;
-  engName: string;
-  member: number;
-  contact: {
-    IG: string;
-    FB: string;
-    other: string;
-  };
+  tag: Groups;
+  name: string;
+  thainame: string;
+  members: string;
+  ig: string;
+  fb: string;
+  others: string;
   section: [
     {
-      img: string;
-      description: string;
       text: string;
+      captureimg: string;
+      descimg: string;
     },
     {
-      img: string;
-      description: string;
       text: string;
+      captureimg: string;
+      descimg: string;
     },
     {
-      img: string;
-      description: string;
       text: string;
+      captureimg: string;
+      descimg: string;
     }
   ];
-  review: ReviewItem[]; //array
+  reviews: review[];
+};
+export type gifted = {
+  key: string;
+  status: Status;
+  tag: Groups;
+  name: string;
+  thainame: string;
+  members: string;
+  ig: string;
+  fb: string;
+  others: string;
+  admissions: string;
+  courses: string;
+  interests: string;
+  captureimg1: string;
+  descimg1: string;
+  captureimg2: string;
+  descimg2: string;
+  captureimg3: string;
+  descimg3: string;
+  reviews: review[];
+};
+
+export type club = {
+  key: string;
+  tag: Groups;
+  status: Status;
+  clubKey: string;
+  name: string;
+  thainame: string;
+  members: string;
+  ig: string;
+  fb: string;
+  others: string;
+  activities: string;
+  benefits: string;
+  working: string;
+  captureimg1: string;
+  descimg1: string;
+  captureimg2: string;
+  descimg2: string;
+  captureimg3: string;
+  descimg3: string;
+  logo: string;
+  reviews: review[];
+};
+
+export type organization = {
+  key: string;
+  tag: Groups;
+  status: Status;
+  name: string;
+  thainame: string;
+  members: string;
+  ig: string;
+  fb: string;
+  others: string;
+  activities: string;
+  position: string;
+  working: string;
+  captureimg1: string;
+  descimg1: string;
+  captureimg2: string;
+  descimg2: string;
+  captureimg3: string;
+  descimg3: string;
+  reviews: review[];
+};
+
+export type program = {
+  key: string;
+  tag: Groups;
+  status: Status;
+  name: string;
+  thainame: string;
+  members: string;
+  ig: string;
+  fb: string;
+  others: string;
+  admissions: string;
+  courses: string;
+  interests: string;
+  captureimg1: string;
+  descimg1: string;
+  captureimg2: string;
+  descimg2: string;
+  captureimg3: string;
+  descimg3: string;
+  reviews: review[];
 };

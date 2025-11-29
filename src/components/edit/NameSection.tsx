@@ -3,6 +3,8 @@ import MemberIcon from "@/vectors/club_edit/member_icon";
 import PencilWhite from "@/vectors/club_edit/pencil_white";
 import { Field, useFormikContext } from "formik";
 import { limit } from "@/constant/limit";
+import type { FormikProps } from "formik";
+import type { dataType } from "@/constant/type";
 import { useRef, useState } from "react";
 
 const BoxImgRounded =
@@ -32,8 +34,8 @@ const Header_Text = {
   p1:
     " text-white shrink-0 font-light border leading-[120%] " +
     " text-[3vw] " +
-    " md:text-[1.6vw] " +
-    " lg:text-[1.5vw] ",
+    " md:text-[1.3vw] " +
+    " lg:text-[1.3vw] ",
   MemberIcon: " h-[4vw] w-auto mr-1 " + " md:h-[30px] md:mr-2 ",
   icon:
     " inline-block h-auto border " +
@@ -50,6 +52,8 @@ const Containter = {
     " gradient-blue flex items-center w-full shadow-sm " +
     " md:shadow-lg " +
     BoxImgRounded,
+  contactBoxClub: Header_Text.p1 + " w-[30vw] ",
+  contactBoxOther: Header_Text.p1 + " w-[45vw] ",
   textBox: ` w-full ${BoxImgMargin} flex flex-col border `, //set h = img
 };
 
@@ -71,25 +75,19 @@ type NameDataType = {
   img: string; //add initial value = null
   thaiName: string;
   engName: string;
-  member: number;
-  contact: {
-    IG: string;
-    FB: string;
-    other: string;
-  };
 };
 
 type NameSectionProps = {
-  receivedData?: NameDataType;
+  receivedData: NameDataType;
 };
 
 const NameSection = ({ receivedData }: NameSectionProps) => {
   if (!receivedData) return null;
 
-  if (receivedData.type === "club") {
-    const { values, setFieldValue } = useFormikContext<any>();
+  if (receivedData.type === "clubs") {
+    const { values, setFieldValue } = useFormikContext<dataType>();
     const fileInputRef = useRef<HTMLInputElement>(null);
-    const [preview, setPreview] = useState(values.img);
+    const [preview, setPreview] = useState(values.logo);
     const handleImgOnclick = () => {
       fileInputRef.current?.click();
     };
@@ -99,7 +97,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
         const reader = new FileReader();
         reader.onloadend = () => {
           setPreview(reader.result as string); // update preview
-          setFieldValue(`img`, reader.result); // update Formik value
+          setFieldValue(`logo`, reader.result); // update Formik value
         };
         reader.readAsDataURL(file);
       }
@@ -135,8 +133,8 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
               <p className={Header_Text.h3}>
                 สมาชิก
                 <Field
-                  type="number"
-                  name="member"
+                  type="text"
+                  name="members"
                   placeholder="0"
                   className={
                     Header_Text.h3 +
@@ -153,9 +151,9 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 <p className={Header_Text.p1}>IG : </p>
                 <Field
                   type="text"
-                  name="contact.IG"
+                  name="ig"
                   placeholder="xxxxxxxx"
-                  className={Header_Text.p1}
+                  className={Containter.contactBoxClub}
                   maxLength={limit.contact}
                 />
                 <PencilWhite className={Header_Text.icon} />
@@ -164,9 +162,9 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 <p className={Header_Text.p1}>FB : </p>
                 <Field
                   type="text"
-                  name="contact.FB"
+                  name="fb"
                   placeholder="xxxxxxxx"
-                  className={Header_Text.p1}
+                  className={Containter.contactBoxClub}
                   maxLength={limit.contact}
                 />
                 <PencilWhite className={Header_Text.icon} />
@@ -175,25 +173,13 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 <p className={Header_Text.p1}>อื่นๆ : </p>
                 <Field
                   type="text"
-                  name="contact.other"
+                  name="others"
                   placeholder="xxxxxxxx"
-                  className={Header_Text.p1}
+                  className={Containter.contactBoxClub}
                   maxLength={limit.contact}
                 />
                 <PencilWhite className={Header_Text.icon} />
               </div>
-
-              {/*<p className={Header_Text.p1}>
-                IG : {receivedData.contact.IG}
-                <PencilWhite className={Header_Text.icon} />
-              </p> <p className={Header_Text.p1}>
-                FB : {receivedData.contact.FaceBook}
-                <PencilWhite className={Header_Text.icon} />
-              </p>
-              <p className={Header_Text.p1}>
-                อื่นๆ : {receivedData.contact.other}
-                <PencilWhite className={Header_Text.icon} />
-              </p>*/}
             </div>
           </div>
         </div>
@@ -213,7 +199,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 สมาชิก
                 <Field
                   type="number"
-                  name="member"
+                  name="members"
                   placeholder="0"
                   className={
                     Header_Text.h3 +
@@ -230,9 +216,9 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 <p className={Header_Text.p1}>IG : </p>
                 <Field
                   type="text"
-                  name="contact.IG"
+                  name="ig"
                   placeholder="XXXXXXXXXXXXX"
-                  className={Header_Text.p1 + "w-[200px]"}
+                  className={Containter.contactBoxOther}
                   maxLength={limit.contact}
                 />
                 <PencilWhite className={Header_Text.icon} />
@@ -241,9 +227,9 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 <p className={Header_Text.p1}>FB : </p>
                 <Field
                   type="text"
-                  name="contact.FB"
+                  name="fb"
                   placeholder="XXXXXXXXXXXXX"
-                  className={Header_Text.p1 + "w-[200px]"}
+                  className={Containter.contactBoxOther}
                   maxLength={limit.contact}
                 />
                 <PencilWhite className={Header_Text.icon} />
@@ -252,25 +238,13 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 <p className={Header_Text.p1}>อื่นๆ : </p>
                 <Field
                   type="text"
-                  name="contact.other"
+                  name="others"
                   placeholder="XXXXXXXXXXXXX"
-                  className={Header_Text.p1 + "w-[200px]"}
+                  className={Containter.contactBoxOther}
                   maxLength={limit.contact}
                 />
                 <PencilWhite className={Header_Text.icon} />
               </div>
-              {/*<p className={Header_Text.h3 + " text-center "}>
-                IG : {receivedData.contact.IG}
-                <PencilWhite className={Header_Text.icon} />
-              </p>
-              <p className={Header_Text.h3 + " text-center "}>
-                FB : {receivedData.contact.FB}
-                <PencilWhite className={Header_Text.icon} />
-              </p>
-              <p className={Header_Text.h3 + " text-center "}>
-                อื่นๆ : {receivedData.contact.other}
-                <PencilWhite className={Header_Text.icon} />
-              </p> */}
             </div>
           </div>
         </div>

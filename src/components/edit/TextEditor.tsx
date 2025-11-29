@@ -65,9 +65,7 @@ export default function TextEditor({
   };
 
   return (
-    <div
-      className={`bg-white border  w-full rounded shadow relative ${className} `}
-    >
+    <div className={`bg-white w-full rounded shadow relative ${className} `}>
       <ReactQuill
         // @ts-expect-error - react-quill-new uses legacy ref pattern
         ref={(el: ReactQuillType) => {

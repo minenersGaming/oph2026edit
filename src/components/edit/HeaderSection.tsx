@@ -21,7 +21,7 @@ const Text = {
 };
 
 const HeaderSection = ({ data }: HeaderSectionProps) => {
-  if (data.type === "club") {
+  if (data.type === "clubs") {
     if (data.section === 0) {
       return (
         <div className="hidden md:flex md:flex-col">
@@ -56,7 +56,7 @@ const HeaderSection = ({ data }: HeaderSectionProps) => {
     }
   }
 
-  if (data.type === "program") {
+  if (data.type === "programs") {
     if (data.section === 0) {
       return (
         <div className="hidden md:flex md:flex-col ">
@@ -100,13 +100,14 @@ const HeaderSection = ({ data }: HeaderSectionProps) => {
   if (data.type === "gifted") {
     if (data.section === 0) {
       return (
-        <div className="flex">
-          <p className="font-inter md:text-[20px] lg:text-[25px] not-italic font-bold gradient-text-blue">
-            และ
+        <div className="hidden md:flex md:flex-col ">
+          <p className={"md:-mb-3 lg:mb-[-0.7vw] text-center " + Text.h1}>
+            การรับสมัคร
           </p>
-          <p className="text-right font-inter md:text-[30px] lg:text-[40px] not-italic font-bold gradient-text-blue">
-            การสอบเข้า
-          </p>
+          <div className="flex">
+            <p className={Text.h2 + "lg:mt-[-0.7vw]"}>และ</p>
+            <p className={"text-right lg:mt-[-0.7vw]" + Text.h1}>การสอบเข้า</p>
+          </div>
         </div>
       );
     }
@@ -140,7 +141,7 @@ const HeaderSection = ({ data }: HeaderSectionProps) => {
       );
     }
   }
-  if (data.type === "organization") {
+  if (data.type === "organizations") {
     if (data.section === 0) {
       return (
         <div className="hidden md:flex md:flex-col">

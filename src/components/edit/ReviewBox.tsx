@@ -1,4 +1,4 @@
-import type { ReviewItem } from "@/constant/type";
+import type { review, dataType } from "@/constant/type";
 import Delete from "@/vectors/club_edit/delete";
 import { p1 } from "@/constant/textclass";
 import { useRef, useState, useEffect } from "react";
@@ -34,22 +34,22 @@ const item = {
     " lg:text-[1.5vw] ",
   p: " text-[#354FB0] w-full " + p1,
   delete:
-    " mx-auto hover:scale-110 border " +
+    " mx-auto transition-all hover:scale-110 " +
     " w-[35px] mt-1 mb-3 " +
-    " md:w-[35vw] md:mt-[2vw] md:mb-[6vw] " +
-    " lg:h-[4.5vw] lg:mt-[2vw] lg:mb-[6vw] ",
+    " md:w-[35vw] md:mt-[1vw] md:mb-[3vw] " +
+    " lg:h-[4.5vw] lg:mt-[2vw] lg:mb-[4vw] ",
 };
 
 type ReviewBoxProps = {
-  data: ReviewItem;
+  data: review;
   i: number;
   formik: any; // pass Formik instance
 };
 
 export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
-  const { values, setFieldValue } = useFormikContext<any>();
+  const { values, setFieldValue } = useFormikContext<dataType>();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [preview, setPreview] = useState(values.review[i].img);
+  const [preview, setPreview] = useState(values.reviews[i].profile);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const handleImgClick = () => {
@@ -61,7 +61,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result as string);
-        setFieldValue(`review[${i}].img`, reader.result);
+        setFieldValue(`reviews[${i}].profile`, reader.result);
       };
       reader.readAsDataURL(file);
     }
@@ -70,7 +70,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
   const handleDelete = () => {
     const newReviews = [...formik.values.review];
     newReviews.splice(i, 1); // remove this review
-    formik.setFieldValue("review", newReviews);
+    formik.setFieldValue("reviews", newReviews);
   };
 
   const adjustHeight = () => {
@@ -85,8 +85,8 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
   }, [values]);
 
   useEffect(() => {
-    setPreview(values.review[i]?.img || "");
-  }, [i, values.review]);
+    setPreview(values.reviews[i]?.profile || "");
+  }, [i, values.reviews]);
 
   return (
     <div className="flex flex-col w-full border">
@@ -108,7 +108,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
 
             <Field
               type="text"
-              name={`review[${i}].name`}
+              name={`reviews[${i}].nick`}
               placeholder="ชื่อ"
               className={item.h1 + (i === 1 ? " text-end " : " ")}
               maxLength={limit.review.Name}
@@ -120,8 +120,8 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
                 เตรียมอุดมรุ่นที่{" "}
               </p>
               <Field
-                type="number"
-                name={`review[${i}].tu`}
+                type="text"
+                name={`reviews[${i}].gen`}
                 placeholder="0"
                 className={
                   item.h2 +
@@ -133,7 +133,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
 
             <Field
               type="text"
-              name={`review[${i}].contact`}
+              name={`reviews[${i}].contact`}
               placeholder="ช่องทางการติดตาม"
               className={item.h2 + (i === 1 ? " text-end " : " ")}
               maxLength={limit.review.contact}
@@ -144,9 +144,9 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
         <div className={container.CommentBox}>
           <div className="w-full">
             <TextEditor
-              value={values.review[i].text}
+              value={values.reviews[i].content}
               onChange={(content) =>
-                setFieldValue(`review[${i}].text`, content)
+                setFieldValue(`reviews[${i}].content`, content)
               }
               className=""
             />
@@ -156,8 +156,8 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
 
       <Delete
         className={
-          item.delete &&
-          (formik.values.review.length === 1 ? " hidden " : " mx-auto ")
+          item.delete +
+          (formik.values.reviews.length === 1 ? " hidden " : " mx-auto ")
         }
         onClick={handleDelete}
       />

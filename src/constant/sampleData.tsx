@@ -1,174 +1,184 @@
-import type { Groups, Status, dataType } from "./type";
+import type {
+  Groups,
+  Status,
+  gifted,
+  club,
+  organization,
+  program,
+} from "./type";
 
-//pull old data
-
-export const sampleClub = {
-  name: "คอมพิวเตอร์ไฟไหม้",
-  englishName: "Computer on Fire",
-  member: "10",
-};
-
-//preview_button -> save_data(ส่งการแก้ไข) -> preview
-
-export const exampleClub: dataType = {
-  type: "club",
-  status: "pending" as Status,
-  id: "ก1111111",
-  img: "https://static.vecteezy.com/system/resources/thumbnails/050/766/421/small/a-laptop-computer-on-fire-on-a-desk-video.jpg",
-  thaiName: "ชมรมคอมพิวเตอร์ไฟไหม้",
-  engName: "computer on fire club",
-  member: 40,
-  contact: {
-    IG: "xxxxxxxxxxxxxxxxxxx",
-    FB: "xxxxxxxxxxxxxxxxxxx",
-    other: "xxxxxxxxxxxxxxxxxxx",
-  },
-  section: [
+export const test_gifted: gifted = {
+  key: "gifted-thai",
+  status: "",
+  tag: "gifted",
+  name: "",
+  thainame: "โครงการพัฒนาความสามารถพิเศษด้านภาษาไทย",
+  members: "75",
+  ig: "triamudom_gifted_thai",
+  fb: "โครงการพัฒนาความสามารถพิเศษด้านภาษาไทย โรงเรียนเตรียมอุดมศึกษา ปี 2567",
+  others: "",
+  admissions:
+    "<p>การรับสมัครและการสอบเข้า โครงการพัฒนาความสามารถพิเศษด้านภาษาไทย มีหลักเกณฑ์ในการรับสมัคร ดังนี้&nbsp;</p><p>1. ผู้สมัครจะต้องเป็นผู้สอบผ่านการคัดเลือกเป็น                        นนักเรียนเตรียมอุดมศึกษา โดยไม่จำกัดแผนการเรียน</p><p>2. มีระดับคะแนนเฉลี่ยสะสมชั้นมัธยมศึกษาตอนต้น 3.50 ขึ้นไป</p><p>3. มีระดับคะแนนเฉลี่ยสะสมวิชาภาษาไทย 3.50 ขึ้นไป</p><p>                         >4. มีผลงานที่แสดงให้เห็นถึงความสามารถพิเศษด้านภาษาไทย (ถ้ามี)</p><p>5. จะต้องไม่เป็นผู้สมัครเข้าโครงการพัฒนาความสามารถพิเศษด้านวิทยาศาสตร์ ภาษาอังกฤษ หรือคณิตศาสตร์&nbsp;</                         /p><p><br></p><p>โดยการสอบเข้าจะมีการสอบคัดกรองด้วยกันทั้งหมด 2 รอบ โดยส่งใบสมัครทาง google forms และเข้ารับการสอบข้อเขียนและการสัมภาษณ์ และสามารถติดตามรายละเอียดการรับสมัคร                  รได้ทางช่องทางการประชาสัมพันธ์ของโรงเรียนเตรียมอุดมศึกษา และของโครงการฯ</p>",
+  courses:
+    '<p>โครงการพัฒนาความสามารถพิเศษด้านภาษาไทย เป็นโครงการที่มีจุดประสงค์เพื่อพัฒนาผู้เรียนที่มีความสามารถพิเศษด้านภาษาไทย มีการเรียนการสอนโดยใช้หลักสูตร <strong>"ภา                        าษาไทยเพิ่มพูนประสบการณ์"</strong> ซึ่งมีความยากและลึกซึ้งกว่าหลักสูตรปกติ โดยมุ่งเน้นที่การเรียนการสอนทางวิชาการ เช่น ภาษาศาสตร์ วรรณคดีและวรรณกรรม รวมไปถึงคติชนวิทยา ซึ่งจ                            จะทำให้นักเรียนได้รับความรู้นอกเหนือจากการเรียนในคาบเรียนปกติ และจะมีการเรียนการสอนในคาบที่ 9 และ 10 ของวันพุธ&nbsp;</p><p><br></p><p>โดยในช่วงแรกของการเปิดปีการศึกษาจะมีการ                     รเชิญวิทยากรผู้ทรงคุณวุฒิจากมหาวิทยาลัยต่าง ๆ มาบรรยายให้ความรู้แก่นักเรียนในโครงการฯ เพื่อให้นักเรียนมีองค์ความรู้ในการเขียนบทความ ก่อนจะมีการตีพิมพ์เป็นวารสารปิ่นจุฑา ซึ่ง                                    งรวบรวมบทความต่าง ๆ จากนักเรียนภายในโครงการฯ และการทำโครงงานภาษาไทย ซึ่งมีรูปแบบการดำเนินงานคล้ายการวิจัยในระดับอุดมศึกษา และจะมีการประมวลบทความโครงงานลงในวารสารภาษาไทยปริทร               รรศน์</p><p><br></p><p>นอกจากการเรียนการสอนด้านวิชาการ โครงการฯ ก็มีการจัดกิจกรรมเพื่อเสริมสร้างทักษะในด้านต่าง ๆ ทั้งการจัดงานวันภาษาไทยแห่งชาติ การทัศนศึกษายังแหล่งเรียนรู                          นอกสถานที่ การจัดกิจกรรมค่ายวิชาการ และการนำเสนอโครงการฯ ในงานนิทรรศการวิชาการเตรียมอุดมศึกษา (Triamudom Open House) ซึ่งจัดขึ้นเป็นประจำทุกปี</p>',
+  interests:
+    "<p>ความน่าสนใจของโครงการฯ อยู่ที่ผลงานทางด้านวิชาการที่โดดเด่นและกิจกรรมที่น่าสนใจ ซึ่งสามารถพัฒนาทักษะในด้านวิชาการ การทำงาน สังคม และด้านอื่น ๆ ของนักเรียนภ                         ภายในโครงการฯ ได้เป็นอย่างดี สำหรับผลงานด้านวิชาการ โครงการฯ ได้มีการเรียนการสอนที่เข้มข้น เพื่อพัฒนาองค์ความรู้ของนักเรียนอยู่ตลอด โดยไม่ใช่การเรียนอย่างเดียว แต่นักเรียนใน                               นโครงการฯ ทุกคนจะต้องมีผลงานที่สามารถ<strong>จับต้องได้</strong> คือ หลังจากการบรรยายทางวิชาการที่กล่าวไปข้างต้น นักเรียนทุกคนจะต้องเขียน<em>บทความ</em>ตามหัวข้อที่นักเรียนส                          สนใจตามองค์ความรู้ที่ได้รับ และจะมีการคัดเลือกบทความที่นักเรียนเขียน จนตีพิมพ์เป็น<em>วารสารปิ่นจุฑา</em> ซึ่งวารสารเล่มหนึ่ง ไม่ใช่ว่ามีแค่บทความจะเกิดขึ้นได้ จะต้องมีทั้งก                                       กองบรรณาธิการ สาราณียกร และตำแหน่งต่าง ๆ ซึ่งนักเรียนในโครงการฯ ก็จะเป็นผู้รับผิดชอบและจัดทำทั้งหมด โดยมีคุณครูประจำโครงการฯ ช่วยเหลือดูแล</p><p><br></p><p>นอกจากวารสารปิ่นจ                        จุฑา นักเรียนในโครงการฯ ยังนำองค์ความรู้ที่ได้จากการอบรมไปพัฒนาต่อเป็น<em>โครงงานภาษาไทย</em> ซึ่งหัวข้อโครงงานก็จะเป็นหัวข้อที่เกี่ยวข้องกับการศึกษาภาษาไทย เช่น ภาษาศาสตร์                               วรรณคดีและวรรณกรรม และคติชนวิทยา ซึ่งนักเรียนในโครงการฯ มีอิสระในการเลือกสิ่งที่ตัวเองสนใจมาพัฒนาต่อเป็นโครงงานของตัวเอง และในระดับชั้นมัธยมศึกษาปีที่ 6 ก็จะมีการตีพิมพ์<em                               m>วารสารภาษาไทยปริทรรศน์</em> เป็นการรวบรวมบทความที่ได้จากโครงงานที่นักเรียนทำในชั้นมัธยมศึกษาปีที่ 5&nbsp;</p><p><br></p><p>และกิจกรรมที่น่าสนใจ เช่น กิจกรรม<em>วันภาษาไทยแ                       แห่งชาติ</em> ซึ่งโครงการฯ เป็นผู้รับหน้าที่ในการจัดเป็นประจำทุกปี โดยในงานก็จะมีตำแหน่งหน้าที่ต่าง ๆ เช่น พิธีกร สุนทรพจน์ ฉ่อย ละคร หรือทีมงานในเบื้องหลัง และนักเรียนก็ได้                                    เริ่มทำงานตั้งแต่การวางแผนการดำเนินงาน การเตรียมงาน และรับผิดชอบการจัดกิจกรรมทั้งหมด ซึ่งทำให้นักเรียนได้ฝึกทักษะการวางแผน การบริหารจัดการ และฝึกความสามัคคี ในทุกภาคเรียนจะ                           ะมีกิจกรรม<em>ทัศนศึกษา</em>ยังแหล่งเรียนรู้นอกสถานที่ ซึ่งจะเป็นการเดินทางระยะสั้นภายในกรุงเทพหรือปริมณทล ให้นักเรียนได้รับความรู้ สร้างแรงบันดาลใจในการสร้างผลงานของตัวเอง                                ในช่วงระหว่างปิดภาคเรียนที่ 1 ก็จะมีกิจกรรม<em>ค่ายวิชาการ</em> ซึ่งเป็นกิจกรรมที่จะนำนักเรียนในโครงการฯ ออกไปเข้าค่ายจำนวน 3 วัน 2 คืน โดยจะมีการเชิญวิทยากรมาเพื่อให้ความร                            รู้แก่นักเรียนตามหัวข้อของแต่ละปี และจะมีการจัดกิจกรรมต่าง ๆ เช่น กิจกรรมสันทนาการ กิจกรรมบายเนียร์ให้กับรุ่นพี่ ม.6 ที่กำลังจะจบการศึกษา กิจกรรมผูกข้อมือ เป็นต้น เพื่อเป็นก                                     การสร้างสายสัมพันธ์อันดีระหว่างรุ่นพี่-รุ่นน้อง และคุณครูในโครงการ&nbsp;</p><p><br></p><p>และกิจกรรม<em>นิทรรศการวิชาการ (Triamudom Open House) </em>นี้ ก็จะเป็นการนำเสนอโคร                      รงการฯ และผลงานโครงงานต่อบุคคลภายนอกที่มีความสนใจ ซึ่งการจัดกิจกรรมต่าง ๆ ทั้งหมด ก็จะมีคณะครูในโครงการคอยดูแลและให้ความช่วยเหลืออยู่เสมอ</p>",
+  captureimg1: "https://i.imgur.com/74mqHEV.jpeg",
+  descimg1: "กิจกรรมค่ายวิชาการ ปีการศึกษา 2567",
+  captureimg2: "https://i.imgur.com/uqwTAHO.jpeg",
+  descimg2: "กิจกรรมบรรยายวิชาการ ปีการศึกษา 2567",
+  captureimg3: "https://i.imgur.com/RJVHPET.jpeg",
+  descimg3: "กิจกรรมวันภาษาไทยแห่งชาติ ปีการศึกษา 2567",
+  reviews: [
     {
-      img: "data:image/jpeg;base64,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",
-      description: "คำอธิบายรูปภาพ",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
+      count: "1",
+      profile: "https://i.imgur.com/wKh9Umm.jpeg",
+      nick: "กันสัก",
+      gen: "85",
+      contact: "IG : win.nie.the____",
+      content:
+        "<p>สวัสดีน้อง ๆ ว่าที่ TU88+ ทุกคนนะคับ พี่ชื่อพี่กันสักนะ เป็นประธานกิฟต์ไทยรุ่นที่ 20 จากสายการเรียนวิทย์-คณิต วันแรกที่พี่เข้ามาในโครงการ พี่รู้สึกได้ถึง                                       งบรรยากาศของคำว่าครอบครัว คำว่าบ้านที่อบอุ่น กิฟต์ไทยเป็นที่ที่ไม่ได้เน้นแค่วิชาการ แต่เป็นสถานที่ที่ทำให้เราได้ฝึกและเรียนรู้ผ่านกิจกรรมต่าง ๆ ตั้งแต่ตอน ม.4 ที่เราเข้ามาเป                                        ป็นน้องใหม่ คอยดูรุ่นพี่ทำงานเป็นเฮด ส่วนเราก็ต้องทำหน้าที่คอยจำและคอยดูว่ารุ่นพี่ทำอะไรกันบ้าง เพื่อที่ปีต่อไปเราจะต้องขึ้นมาคอยเป็นคนดูแลจัดการ แอบกระซิบว่าตอนนั้นเราทำหน้                                       าที่เป็นพิธีกรวันภาษาไทยด้วยนะ เป็นประสบการณ์ที่สนุกมาก ๆ แบบไม่มีวันลืมเลย เราผ่านกิจกรรมมากมาย จนช่วงปลาย ม.4 เราได้มีโอกาสได้รับเลือกเป็นประธานกิฟต์ เป็นอะไรที่กดดันมาก                                ๆ ที่เราก็บอกกับตัวเองว่าจะทำให้ดีที่สุด ขึ้น ม.5 มา ก็เจอกับงานแรก วันภาษาไทยแห่งชาติ ที่นักเรียนในโครงการร่วมกันจัดทำขึ้นมา โดยมีครูในโครงการคอยช่วยเหลืออยู่ตลอด เราได้เป                                 ป็นเหมือนหัวเรือในการทำงานให้ออกมาสำเร็จ รู้สึกดีมาก ๆ สนิทกับเพื่อน ๆ พี่ ๆ น้อง ๆ ทุกคนมากขึ้น วันภาษาไทยของเราไม่ได้มีแค่พิธีกรที่เราบอกไปตอนแรก แต่ยังมีการแสดงละครเวที่ก                                 การแสดงฉ่อย แล้วก็การกล่าวสุนทรพจน์ด้วย นอกจากนี้ในโครงการยังมีการเข้าค่ายนอกสถานที่และการไปทัศนศึกษาในทุก ๆ ปีอีกด้วย พูดถึงกิจกรรมในโครงการไปมากพอสมควรแล้ว สำหรับความรู้ด้                            านวิชาการ โครงการของเราก็ไม่ได้น้อยหน้าใครเลย โครงการจะมีการเชิญอาจารย์ผู้ทรงคุณวุฒิจากมหาวิทยาลัยต่าง ๆ มาให้การบรรยายแก่นักเรียน ก่อนที่จะนำความรู้ที่ได้ไปต่อยอดเป็นเนื้อ                                องานที่จับต้องได้ เช่น วารสารปิ่นจุฑา รวมไปถึงจุดเด่นของโครงการของเรา คือ โครงงานภาษาไทย ซึ่งเป็นโครงงานที่ทำกันยาวนานมาก ๆ ทำตามระเบียบวิจัยเลย พวกเราทุกคนภูมิใจในงานชิ้นนี                           ของเรามาก ๆ และที่สำคัญ ยังมีการจัดการตีพิมพ์บทความวิชาการที่ในชื่อหนังสือว่า วารสารภาษาไทยปริทรรศน์อีกด้วย เราอยากฝากพวกแกทุกคน ที่มีความสนใจในโครงการ อย่าลืมเข้ามาเยี่ยม                              มชมซุ้มกิฟต์ไทยของพวกเรา แล้วก็มาร่วมเป็นครอบครัวเดียวกันเยอะ ๆ น้า</p>",
     },
     {
-      img: "https://cdn.shopify.com/s/files/1/1186/5476/files/LIFESTYLE_2000x2000_48e752d7-2561-4472-831d-f164a3ea7405_1024x1024.jpg?v=1565717897",
-      description: "คำอธิบายรูปภาพ",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
+      count: "2",
+      profile: "https://i.imgur.com/AdnWkvB.jpeg",
+      nick: "อุ๊บอิ๊บ",
+      gen: "86",
+      contact: "IG : theananyod",
+      content:
+        "<p>สวัสดีครับทุกคน เราอุ๊บอิ๊บ เตรียมอุดมฯ รุ่น 86 สายศิลป์ฝรั่งเศส กิฟต์ไทยรุ่น 21 ครับ</p><p><br></p><p>เราต้องยอมรับเลยว่าก่อนที่จะเข้าโรงเรียนนี้เรา “ไม                              ม่รู้จัก” โครงการกิฟต์ไทยมาก่อนเลยครับ แต่เมื่อมางานโอเพนเฮาส์ (ของเราคือเมื่อ 2 ปีก่อน) ทำให้เราเห็นว่า นี่มันสิ่งที่เราตามหาชัด ๆ เพราะเราก็เป็นคนที่ชอบภาษาไทยมาเป็นทุนเดิ                                  มอยู่แล้ว และด้วยโครงการนี้อีก ทำให้เราตั้งใจว่าเมื่อสอบติดเตรียมฯ แล้ว เราจะสมัครโครงการกิฟต์ไทยเลยครับ</p><p><br></p><p>พอเราเข้ามาในโครงการแล้ว เราก็ได้รู้เลยครับว่าโครง                           งการนี้ ทั้งรุ่นพี่ รุ่นน้อง คุณครู ทุกคนต่างอยู่ด้วยกันแบบอบอุ่น กลมเกลียวกันเป็นครอบครัวเลยล่ะครับ เพื่อน ๆ พี่ ๆ น้อง ๆ ต่างก็เป็นผู้ที่ชื่นชอบภาษาไทย พูดคุยกันถูกคอกันได                                             ด้ไม่ยากเลยครับ ที่สำคัญคือเราจะมีเพื่อนจากทุก ๆ สายการเรียน เพราะกิฟต์ไทยเปิดรับนักเรียนจากทุกสายการเรียนเลยครับ</p><p><br></p><p>กิจกรรมในกิฟต์ไทยของเรามีหลากหลายมากจริง ๆ                         ๆ ครับ เมื่อเข้ามาแล้วเราจะได้ฟังบรรยายทั้ง 3 คลาส 3 หัวข้ออันประกอบไปด้วย ภาษาศาสตร์ วรรณคดีและวรรณกรรม และคติชนวิทยาครับ เรียกได้ว่าเป็นการเปิดโลกให้เราเลยครับ ว่าภาษาไทย                           มันมีอะไรมากมายกว่าที่เราเรียนกันในห้องไปไกลมาก ๆ เลยครับ</p><p><br></p><p>ต่อมาไม่นานครับ จะเป็น “งานวันภาษาไทยแห่งชาติ” เรียกได้ว่าเป็นงานใหญ่ของพวกเราเลยครับ ในงานนี้พวก                       กเราจะได้แสดงความสามารถออกมาหลายด้านมาก ๆ ครับ เพราะงานนี้เป็นการแสดงนั่นเอง จะมีทั้งการแสดงละครเวที การแสดงฉ่อย และการกล่าวสุนทรพจน์ ที่จัดบนหอประชุมใหญ่ครับ โดยนักเรียนกิฟ                        ฟต์ไทยจะเป็นผู้ดำเนินงานเองทั้งหมดครับ ตั้งแต่การวางแผน เขียนบท ซักซ้อม ลองเวที ประสานงาน ทำประชาสัมพันธ์ ควบคุมคิว ควบคุมไฟ ทำซาวด์ คอสตูม ฯลฯ โดยมีคุณครูควบคุมดูแลอยู่ เรี                              ยกได้ว่า เป็นงานของนักเรียนกิฟต์ไทยโดยแท้เลยครับ</p><p><br></p><p>หลังจากงานวันภาษาไทย กิฟต์ไทยจะพาไปทัศนศึกษาทริปเล็ก ๆ ครับ เป็นสถานที่ที่เราจะได้เรียนรู้ถึงศิลปวัฒนธรรมต                             ต่าง ๆ ซึ่งเรียกได้ว่าเด็กกิฟต์ไทยอย่างพวกเราเนี่ย เอ็นจอยและมีความสุขมาก ๆ เลยล่ะครับ ซึ่งหลังจากจบงานนี้ พวกเราจะได้เขียนงานเชิงสร้างสรรค์ แอบกระซิบว่า ในปีต่อไปทุกท่านจะไ                                ได้อ่านงานของพวกเราในวารสารปิ่นจุฑาปีหน้าด้วยนะครับ</p><p><br></p><p>ต่อมาจะเป็นกิจกรรมค่ายวิชาการครับ โดยพวกเราจะได้เดินทางไปนอกสถานที่เป็นเวลา 3 วัน 2 คืน ซึ่งจะมีหัวข้อที                           แตกต่างกันไปในทุก ๆ ปี พวกเราจะได้รับทั้งความรู้ ความสนุกสนาน และความสนิทสนมกันมากขึ้นครับ </p><p><br></p><p>หลังจากนั้นเราจะได้เริ่มทำงานชิ้นใหญ่ที่สุดของกิฟต์ไทยแล้วครับ                                บ นั่นคือ “โครงงาน” นั่นเอง ซึ่งไม่ใช่โครงงานทั่ว ๆ ไปนะครับ แต่เราทำโครงงานในลักษณะของงานวิจัยทางวิชาการ เรียกได้ว่าเป็นงานวิจัยขนาดย่อม ๆ เลยล่ะครับ ซึ่งหัวข้อต่าง ๆ ก็ได้                                บูรณาการการศึกษาภาษาไทยเข้ากับศาสตร์ด้านต่าง ๆ ครับ เช่น นิเทศศาสตร์ นิติศาสตร์ รัฐศาสตร์ และอื่น ๆ อีกมากมายเลยครับ บอกได้เลยว่าโครงงานเนี่ยมีหัวข้อที่น่าสนใจเยอะแยะมากมาย                             ยเลยครับ</p><p><br></p><p>เมื่อจบปีการศึกษา พวกเราจะได้ทำ “วารสารปิ่นจุฑา” ซึ่งเป็นวารสารรวบรวมบทความและงานเขียนของนักเรียนกิฟต์ไทยครับ โดยวารสารปิ่นจุฑาก็เป็นงานของนักเรียน                        นตั้งแต่ต้นจนจบ ตั้งแต่การทำกราฟิก รวมบทความ รวมเล่ม โดยมีคุณครูช่วยดูแลอยู่นั่นเองครับ ซึ่งเนื้อหาในวารสารปิ่นจุฑาจะมีทั้งความรู้ เกร็ดความรู้ทางภาษาต่าง ๆ ที่น่าสนใจ มีเกม                                      มสนุก ๆ ให้ลองเล่น และมีข้อมูลเกี่ยวกับพวกเรานักเรียนกิฟต์ไทยด้วยครับ</p><p><br></p><p>อ่านมาถึงตรงนี้ น้อง ๆ คนใดที่สนใจ ชื่นชอบ หลงใหลในภาษาไทย เราก็อยากชวนมาเป็นส่วนหนึ่ง                            งของกิฟต์ไทยในปีการศึกษาหน้านะครับ  !</p>",
     },
     {
-      img: "data:image/png;base64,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",
-      description: "คำอธิบายรูปภาพ",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
-    },
-  ],
-  review: [
-    {
-      img: "https://hot-thai-kitchen.com/wp-content/uploads/2021/10/Untitled-design-5.jpg",
-      name: "comment 1",
-      tu: 100,
-      contact: "IG : iron chef",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
-    },
-    {
-      img: "https://static.vecteezy.com/system/resources/thumbnails/050/766/421/small/a-laptop-computer-on-fire-on-a-desk-video.jpg",
-      name: "comment 2",
-      tu: 100,
-      contact: "IG : iron chef",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
-    },
-  ],
-};
-
-export const exampleProgram: dataType = {
-  type: "program",
-  status: "pending" as Status,
-  id: "ภาษาลู",
-  img: "",
-  thaiName: "สายการเรียน ภาษาลู",
-  engName: "",
-  member: 4500,
-  contact: {
-    IG: "xxxxxxxxxxxxxx",
-    FB: "xxxxxxxxxxxxxxxxxxx",
-    other: "xxxxxxxxxxxxxxxxxx",
-  },
-  section: [
-    {
-      img: "https://png.pngtree.com/png-vector/20230912/ourmid/pngtree-illustration-of-a-fire-png-image_10023811.png",
-      description: "คำอธิบายรูปภาพ",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
-    },
-    {
-      img: "https://cdn.shopify.com/s/files/1/1186/5476/files/LIFESTYLE_2000x2000_48e752d7-2561-4472-831d-f164a3ea7405_1024x1024.jpg?v=1565717897",
-      description: "คำอธิบายรูปภาพ",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
-    },
-    {
-      img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAR8AAACwCAMAAAABtJrwAAAAh1BMVEX///8AAACenp74+PikpKTZ2dnf39/IyMibm5v19fXo6OjMzMyOjo7i4uL8/Pyzs7NycnLw8PBpaWmVlZXS0tK6urpdXV1/f39tbW2KiorDw8NjY2Pr6+tAQEBPT0+tra1HR0c1NTUWFhaBgYFXV1cfHx8oKCg4ODhDQ0MhISErKysMDAwYGBizSNw9AAAS9klEQVR4nO1d12LqMAxlzzBC2FBGgdKW/v/3XYg1HYfVUjC354k4A/tEliVZdjKZP/zhD0+N5rRWq4XVar5575o8GsJybjD7yjK+luvBvPvH0x61+XCXTcHLqPx/c1QMNmncIGbz6r1reSeElZPkGPTH967qHVDvn0eOQeU/E6Le2yXsHNCe3rvOv4fx56XsHDD4T2SosXC1ftsJCuNuo1Yr1Xvz0frLdU1076r/BlaJZn+Oxo3EZfluoZO48qN7hwr/KrqvVpM7vSPdphgtrctXv1fVe8ASnkXrpP03jTSjX8XfqOd9UNN6eVg677bxi7qtcNtK3g9jzU7t/Du7SqUPb1fFeyJSasfNTjOf4r3Xpegt87es550wEQ3c2kqkWZyP+ksY1DeLdm6c4K8g7n99PmNxJpo316e6kVYwKGKtUF02lVdd0Dm9gFAgS/XyS0l7SMiZdt4rT0vQOzdsJMvnyyPsxGjLQa4rToSZ54GQHhmrKCTYcGEmlFWV1fTueUJnIpQhusX8LHYOmExdz9r+fkNuA9Ywn6xOih9n07NHwE8bUuGT2EEtatALFw6SHLy9L9YxZo7h7KPkuPUpLOkSNeedy+zwxbqgfY18t2JHQZiMNpWd6aA8MprkXn5SmaV5Jj2nqg2twW1CZ9ZYtLt9/W8NMps3RIK2eKIjA3VxKK/8pCdssah928rfHj1qHY1B0tE4qUJq8uoNUlmlovrtqv4b4IZQ5G8tGrw6w4Ypil62Q4LIUHy9UcV/CfT2c1gi6FmeqV6FW7FDz52CAV7HpOvYijWWiO4yOnanQpFnoJdYRlLl86zGh90IoZovmRRtsv+Go1iD+ugP1/kXQeN4DwrYVNxd6H+zW4E9NcACfx1VbMEMjtlU/Lw4AsgjPWot7wWI9CrKSlKLXACSoA8oIGH0NdpqK2LyC96uCk2QV4bOKsY6Kj9T3d8GaR9ggwazKzVGnu4HeUTb01Mb6Mt6vTRIXztJXMQHoLWAT/TSiCZxAfEhiy53/L4jCCyGc3DoZSAILUHQFuRpLL7xTLSnYECkHvfNqt4DxAcom4F1DFeNK8P1+/u6E5XVKFScB53+etKujNXl5HaBAOGg72ECHo6+YO+G2DIRKc305KRYdo1WZFdFNRZzMdqh99Yxh2U49DDMgS0B3TlKdoVuIj3ztZxxpk9xEIQsTHBYvO1gTV1zOuSpUznZR+i453xmdBfSDpShpHmX9IK5GmD8Y2/jgOixadMkFngb9igI9aMJ5F2kHtUxKNKF3Y7zpgYZNISjzWM6GKq1/i8379tA49AcTbPqUEQnzkYL7kQbCJQ55gn/cvO+CyQEXju6GjTOSB38tdk4s1U3OrEORjE0ogfmEOXUs3QF1Avw1lGromdBnkK2A5q1Rrax4bVrzKEia3EMpMIhhACQec9cDBzOIW8X24inKXNXuGLVJdNT5mIOHYIAtdUhMt3KeAWMRZgjNHsxkkV+gQrQ81yHMofpYhARlJiausmzAQxqDXZLwWo3Nqqjb0LJ+NDFeDcIFZJdV//kVwwIh12IjOkukfrSUddMdDHazMAuqn4YwECJ+zXNg+8YtMLSHC3wdFWfRqCgDHQxEoLSp8mFnhxkfALGfkD9Zq02ID89fRdqFmtiLG9drXvU2nnPgwOHd61DiQ4ssMIS6ITYfcXND7Dd95EflATjBOAYTIN5Cj/Iqq1rLX6+FCPAj1+TPKhJzBH2NhrNkZ+yvivN2YRi1FY7Fz9+yQ8Ghs0R+vLkAyA/ltF7Jj+6F/ZVb/MEOFKbI9QrxA8O/9ZEBvJ4Hj/QCxeKLU+g+dEWb+Zafub6ZrjqTbHlCc7kx4r6lTURBF2M2r6nTl4/aXQPnOAHLT6Ln7omgqCLUUsZ4cPArV/+F+pn41Bgi2j8mtoFBufxg6EBM/FT09LkCZAfY/+gXiFxwUZZ/KBXkqJ/tEMBsol90q/4D9o/5h1b3sb3+EFvA+bgc+5HPTi0xrEccObH0j9FRQRDFVtGNkba/MoB0hoHzUHSKxidv4aftb4XjOm3mzXlJsAeBQ4EHJEPcB0/8RCOogfqBw89m2C2osKwHICy6q7jJ+5ROK1ozTt6Fn7GHgVeEcYPMcs3hR/UUyn8HFwImkgDfYxJib6tZ4aoJ6xoQnWNRsp1/BzIxoQPmF7GwcyKWD8+8L2aI+w4qCVO8JNiHwYiBw2GQuxefkU3MtwQHWDF+a8UfrA4lR+aQ0RNtnQ/6PGBZq1lpcBrT+EHByNb2ULxgPcDAmuZpmFv2pZbABUDTIBZyWQp9uEJfhg4AWSlOPoElHxj19IcqBnBvsnPK8yjUTKZZ8kJB6CqgB6F+tqE+VLiG9bMH8FeCY4pm9jf1hn/gL4mDFm09U98lMIPhs3sbFS54lBIC+UQ+eW7AxQhZBAZJwHNxxR+7M3aeGHCHh+U8Iu0fWZ8BNrM0Fkony7WHSbGNbDvMWo8mSsnchU5pQGHSB+TnzPcozD1FFtjHKfGvBI52lWKooqruRjl6YuIPiYi+ik+TAioi5x1fBnyrdVgpPZLIpnyUvtkOE6MvQjb8zPbrtBKAx8Hrxg0vIDXTjsF/IQ1x2vBfPPcGehro/NI6/9+oEdQ/qtf84IKNMBAbJhX5357xTGt1LxmIevDAHO3UQPRGpXr1p8yeCfF5L62HqFlt4I2D3s5et8p8NoEv2ZNE7CW+3FwXSzIuRxMj3erLiyQ14UeeesHCOLO5atlyKB9jDAyz3uHba/UQby5lscbSyAowEfiwisqX68xpPNiYYtfU8pu0Num/K4tN/DynIsy33z1KvqHAq2rJKOwKTYqHl7Yx9rPRo9r/7G8/PTFJSKkttf2bsYiDTTpsEMd3ZTbP76c29CiWtbsYcQ5BdzD2BdQO9itz2Goq1bKv/u8p5YNXivIVrNeLLg41ctaW3W9X7nyJ8H2Lm8wqkLKewxSffrmuG1d62c89Qi4gSxB4cxqdbY/Txg0zW4lcdnaf6swAVat4ssDLbvlBwEbRPPe+IBeIRguHVf4lad6Jpo8pIsvD1QdexyfwOh59gxXqIo2CsOucdE30rLtJ+xagKlopgzalM5nqP08No8DoWipWrY8DVIZEdg9/Qf2QrHbz047T2V7BE+ITjnloc8E5VbYU8v1Udon9z5H/wM5MdS2WYmBOhxHa70jyeskGj+vSnZAbRm1dZrM1XBa2qMWhs+ucFzoKvl4fzpP4duoan9hU/gfpeQo7I21Or7mX9wKtYTLOfjPv9Jto2cTlM3Oct2/nsZw7n24W68q83G9uB+9ptNpGP7PQpU/Z/vDnXfLKn4Q4TkM+bUrwg8j7+xlGveu450xPhXeuHcF7458L/mVboZ3695ugnrg/CJ89kmjzVeh1BpN7E+ff3m26vbmaIa17njcmrfmvXG59Gcw/uEPf/jDH/7whz/cEfkT0aj8AY8XsSqVW5VoNQgK5eTsfPMHa2zmNtMzAEzu6IOt1euqBJmPSC2VM2s9EkuAr4RJ0EldVgNJlpO08/dAOTkjLRMTTdrj9/aVmg9m79vt8vMDV9qk7ULZeTx+Jgl2DuD1YGYqsnPkCacgciQzmFzhXs2Jaf2Pw09o7zmBoNk0w883VkDJWRb6HIyzh1EK88PwI7OJLGDqjHn71y+jKsmH0vYPzhV5lHfxbX4Gu81mY2+LfTk4XW9WKIbNTH5aj+jrjzDIGH4WV/+H2vSD+XH0MF40821+TCLUt9MSMJNoLTOCcZMz6AKm1lev38U+M4xye/C3N0UON4JpfBB+cAWhFV4MVbHh5+oANmT94wtgfhI9TCS/PQY/uIo1scIJTmziA8PPLnH3mRhr8RP8WMsW5UqAx+Cn45SeAyA3JF7wAlrh2j8xvZX2wpD8aJ0vTiT52VvwaX+QDx0pYIYfp35u7q8/q+bQjZwjtzFTYitO8ZM/ko12+ONkK3Lp/Kj99cCEf03yUxzAqprNpGI5JiEtm1jksGK9IAgio1iHQQxhjOIk2KatZKs1qhTMqoxqfV7Y4/AbZl2dvlDE1I2Jn7IZfz86haQ31h3AyDTL0dspFgoVmHHaRHFNWzB+oeLjF4m9a2zzU19KRvWSo4HjVD6bAHVutRJj07Mf1OTvpB5045Y5SKBZKxW79VDUPFOXlqTVJ4tq3RS2IcraGAI/XdgBYkH/h8811hJb64nkAu6U0511Kl6oXLNvYFvU9hQm1r+02BSpkO1zUocBPyP9bJURkiDCeCcju3jvxRl+ymgHYQ9rY+PNcEf8OFaW4At1CMph9fs0WQr8LBMnqNcn3kJAeuXkftj2CjOA2O/FkUBScjeO+cEEU70xemjxU048IUucunLhJ06PYBFf75panqW1IMCB5fTWCSn88Kp55xdGqyf4wZNx3al3ZSx+ltiOVRCMhtif4lMoJ9v9qaCNfb+h1r3Tv2bESsv+KlhRR8ql8NNF6T/9RXPBz6azWlFVMIZF2zctB/uKon9+eDPJ9L8K84M97KDJJnyP4gc4WKOMw4gSD9uga1HJwq5jhzynZqNUM0+cN0qlqUmfQzphYVce3515NGuCYFwsTWPXp00PPJMfXCGNowAMPiC3W5AnJKVsatowf72sQU2/6CT2sCo9sGrzU+dyA/Pec8wVuz1DopgbJ+wf4INt9hG+McmPjOL0rRtO8bOgkgK/efIf+CwMIC/qYtKEzA9WuY8C2OLHQT0TwVbDZDw+5qy/bal/TdjPWUXfASaS+SH5UU6Uee/2Fsjp/Ah/2yiCkaiJeMdIH0TYcqrekh9tKwINip98bjQaRcJAMzI3YD7YrG8WDteiUrT5AUUvU8ThATXBj8oCWlwmPzLA2hGNyHKVsaamKOfkZyP40Ysk5Cfg0rTilKsCcjtz+wo2P4HFZobsg5gT4EeZvbMz+ekmuR3wC4fol7KiJkIejvGjBjiwOF38TMuFXLT3AFrdmnhVeON67ojV2vwYZbJQ1yzjslgBG/o26rRpxelt64Af6eQbuuMADqhj5aQU5MvK8bUHfEh+hE+KSibBTxgkIsBD+S8HfHXsJe02P0bZLAo5QBSMwBMTg//M8YjTWygAP7IC5nGxzgXTuZJjFEAlNU/zwz0M9ZfNT9IGJ+1kuQsDWUNTBZZ5x1MAE26QjhqYlp2eiYM2SAkxty65Ik6Egp8F3vqm+KEeRi3Rs0lV52JIHIVtt6bPuuh8fvrMj56jgZ5xLj9SDxrbI/4UzZGk2ekZ/MAYxm9O8dPcOB9M7Qht6aIdWgw/7EWn13LCTGt+wE45ubkW8CP9NNPmr8PPoes/Dc6RH3g6DxwlyQ8J5/ugUihE6BbIdpQHKhkVu+lV/Fijpnl1KQZ0cdwqFOI+BQOpPGlU40Y1IYmq4IdUn+kwwg4Z6UPJD3roARlXRW4So9ZbUTdEO8NUi407uGA7GQ7b7cEeq9UoCKKokhun8jNINtxioH+Unw9s3qFBMeCPR/Ef56R+Tudnb4fJWInkBywvEWsKuVoaU1Rkih82XpTJkYRRGNYcMXQcpwVkZCse/B38zJkfmAxKj+ha/CwT/OSVBEt+jIX7mTgb8xNVKquVoA4qAurC5ic6IguZFH5wW1dH28D2jm2eVH7exNn0/PycfnNLfrATkh8jptICEfvGm/8Vo6opAJNnwO83Rl2djdEst+atXkNU0uYHWEhO/TV3gpNSGj+folrq0b35/o9RBV/Ij3FWjRopiN/ybsGPeJB6UYafyD4rm1oR7Lv5QQFa2OUwThj6U/kxfwYDmNj/t6ZuEJqMW5i+U5rkx7y/Vz4Jyi5+2KdFHijzurxSiB5EwNiLLMk2Ftz84I5mb2p34yZG15rn8ANaTOy0bBxfjGhY/Gwv4Ac6BQ5XNVzDFT8M3gvuod6EMBQMdUY4PssNHPowPtYHOwUt96KoZNIrpqAjG+ch7f8PourgpyUZgIp94BOg4jgoFVQbgZ90o0vyQ+kuw1wht1rikeGHgpOdaG8aoZmK44Da4jF+Ghnb/SiXC2jaTFbSETVg83fXCSq5qMMbVOHVpsZqflnFoii++rKq5CrkkqPmnF/Gj8rmSzGujDB+uU6hPmrKQtOp3l3XNyQ/rhy5VPuOeoRpv/L9zbtbKAYs0LcDzFnq2i+yWqn8gOKoup6MVSs6zrAlJWPfpt3Nt+T1aECm88Of09Dgaw0/6rufY8VPxrExE1tiRtZIdE/lryp+EhyMP5gfx8SKNDTFW8O2JDIJyXxKWhKMhmtiSNgzhh9lBBjlxuGShASJntzTBaZ/pX9LwsqWbcjZmlnN6AMkf6q/t/SpN9jgOV3687Hy1SZs+Bl+0mJhdeu7Tjq71PCj5smKFj+Zmn6CtBbHuoqF0d4HOTJpUj2kUclP43QPU0Zfy5fJ6KC0avu7R2w1N6LJ8mCrfS37QdKmarRywd7hCUR1eu319vVrl31dBLKPd0er/XPTpTpstV+MQfE6W1lZIWFcYxXHb0Z7V2ukikpBZ2bQblm376s4wir+A4oa7eO1hPzvAAAAAElFTkSuQmCC",
-      description: "คำอธิบายรูปภาพ",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
-    },
-  ],
-  review: [
-    {
-      img: "https://hot-thai-kitchen.com/wp-content/uploads/2021/10/Untitled-design-5.jpg",
-      name: "ชื่อ",
-      tu: 100,
-      contact: "IG : iron chef",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
+      count: "3",
+      profile: "https://i.imgur.com/ytNDJUj.jpeg",
+      nick: "แม้ก",
+      gen: "87",
+      contact: "IG : 2_na_mx",
+      content:
+        "<p>สวัสดีค้าบบ เราแม้กน้า tu87 gth22</p><p>กิฟต์ไทย ในมุมมองของเราคือแหล่งรวมรวบผู้คนที่มีความชอบคล้าย ๆ กัน มาทำกิจกรรมร่วมกัน มาร่วมทุกข์ร่วมสุขด้วยกัน นึ                           กอะไรไม่ออก อยากเม้า หรืออยากปรึกษาอะไร หนึ่งในกลุ่มคนที่เราอยากจะมาคลุกคลีด้วยก็คือสังคมกิฟต์นี่แหละครับ</p><p><br></p><p>แรกเริ่มที่ได้มาเรียน ก็มีการบรรยายความรู้เรื่องภ                                ภาษาศาสตร์-วรรณคดี-คติชนวิทยา และบรรยายการทำวิจัยโครงงาน เพื่อเป็นแนวทางการศึกษาการหาข้อมูลมาทำโครงงานตามที่เราสนใจ พัฒนา ปรับปรุง จนได้ผลงานที่สมบูรณ์แบบ พร้อมนำเสนอในงานโอ                      อเพ่นเฮาส์ โดยเนื้อหาโครงงานก็จะเกี่ยวข้องกับหนึ่งในสามของศาสตร์ความรู้ที่เราได้เรียนมานั่นเอง</p><p><br></p><p>กิฟต์ไทยใช่ว่าจะมีแค่วิชาการน้า เราก็มีมุมกิจกรรมเหมือนกัน กิ                                  จกรรมหนึ่งเลยที่โดดเด่นของกิฟต์ไทยคืองานวันภาษาไทยแห่งชาติ งานนี้มีทั้งงานเบื้องหน้าอย่างการแสดง เช่น สุนทรพจน์ ฉ่อย ละคร หรืองานเบื้องหลัง เช่น คุมไฟ คุมเสียง คุมฉาก ซึ่งเ                                  เป็นงานที่มอบประสบการณ์ มิตรภาพ และความภาคภูมิใจให้กับกิฟต์ไทยหลาย ๆ คนมาแล้วครับ</p><p><br></p><p>ที่พิเศษสุดคือกิฟต์ไทยรับทุกสายการเรียนเลยยย ขอเพียงแค่มีความสนใจในภาษาไทย                         ย นั่นจึงเป็นสิ่งที่ทำให้กิฟต์ไทยมีความ ‘ม่วนจอย’ และหลากหลายมาก เพราะทุกคนมีความสนใจคล้าย ๆ กัน ชอบใช้เวลาส่วนมากอยู่ด้วยกัน และมี empathy ต่อกันมาก กิฟต์ไทยจึงเป็นอีกหนึ่ง                                งสังคมในเตรียมอุดมที่โดยเฉพาะคนที่หลงใหลและสนใจในศาสตร์ภาษาไทยต้องหลงรัก มีอยู่ประโยคหนึ่งที่เราชอบมาก ซึ่งก็มาจากกิฟต์ไทยนี้เองที่ว่า กิฟต์ไทยเป็นเหมือนครอบครัว</p><p><br><                               </p><p>แล้วมาเป็นส่วนหนึ่งของครอบครัวกิฟต์ไทยด้วยกันน้าา เจอกันในรั้วเตรียมฯครับบ</p>",
     },
   ],
 };
 
-export const exampleEMPTY: dataType = {
-  type: "program",
-  status: "failed" as Status,
-  id: "ภาษาลู",
-  img: "",
-  thaiName: "สายการเรียน ภาษาลู",
-  engName: "",
-  member: 0, //edit
-  contact: {
-    IG: "",
-    FB: "",
-    other: "", //edit
-  },
-  section: [
+export const test_club: club = {
+  key: "ก30901",
+  tag: "clubs",
+  status: "",
+  clubKey: "ก30901",
+  name: "",
+  thainame: "คณิตศาสตร์",
+  members: "680",
+  ig: "",
+  fb: "ชมรมคณิตศาสตร์โรงเรียนเตรียมอุดมศึกษา",
+  others: "",
+  activities:
+    '<p><span style="color: rgb(74, 85, 104);">ชมรมคณิตศาสตร์ (Mathematics Club) เป็นชมรมที่เหมาะสำหรับผู้เรียนที่มีความกระตือรือร้นและสนใจในการเรียนรู้คณิตศาสตร์ เพื่อเปิดมุมมองในวิชาคณิตศาสตร์ในแบบของตัวเอง และพัฒนาทักษะทางคณิตศาสตร์ให้รู้จักกระบวนการคิดอย่างมีระบบและใช้เหตุผลในการแก้ปัญหา รวมทั้งสามารถใช้วิชาคณิตศาสตร์ให้เป็นพื้นฐานของวิชาอื่น ๆ ได้ ในชมรมคณิตศาสตร์นี้มีกิจกรรมที่หลากหลายตามความสนใจของสมาชิกแต่ละคนในชมรม อาทิเช่น กิจกรรมการเรียนการสอนวิชาคณิตศาสตร์เพื่อเพิ่มคะแนนวิชาคณิตศาสตร์ทั้งในการสอบกลางภาคและในการสอบปลายภาค กิจกรรมการพับกระดาษเป็นรูปทรงเรขาคณิตในคาบเรียนชมรมแต่ละสัปดาห์ กิจกรรมการแข่งขันคณิตศาสตร์ และกิจกรรมการประกวดโครงงานคณิตศาสตร์ทั้งภายในและภายนอกโรงเรียน เป็นต้น นอกจากนี้ชมรมคณิตศาสตร์ยังสร้างเสริมสัมพันธภาพที่ดีระหว่างสมาชิกในชมรมอีกด้วย</span></p>',
+  benefits:
+    "<p>พวกเราส่งเสริมความสนใจและความหลงใหลในการเรียนคณิตศาสตร์ของสมาชิก นอกจากการเรียนในห้องเรียน ชมรมนี้จะช่วยเสริมสร้างพื้นที่ที่นักเรียนสามารถแลกเปลี่ยนความรู้ และเล่าประสบการณ์ทางคณิตศาสตร์กับผู้เรียนร่วมหลายๆคนที่มีแนวคิดแตกต่างกัน นอกจากนี้ชมรมคณิตศาสตร์ยังช่วยพัฒนาทักษะสมมติฐานและการทำงานร่วมกับผู้อื่น ซึ่งการเรียนคณิตศาสตร์มีประโยชน์มากมายในการพัฒนาทักษะการคิดของและช่วยให้วิเคราะห์และแก้ปัญหาอย่างเป็นระบบ ซึ่งเป็นทักษะที่สำคัญในชีวิตประจำวันและการทำงาน ทั้งยังเป็นพื้นฐานที่สำคัญในวิทยาศาสตร์และวิศวกรรม เน้นการทบทวนและสร้างความเข้าใจที่เน้นทางตรรกะ โดยสมาชิกจะได้เรียนรู้เนื้อหาและโจทย์หลากหลายจากพี่ๆและเพื่อน บรรยากาศเป็นกันเองและได้พบเจอคนใหม่ๆที่มีความสนใจตรงกัน อีกทั้งยังเปิดโอกาสให้นักเรียนในชมรมได้เข้าร่วมกิจกรรมการแข่งขันต่างๆอย่างเปิดกว้าง</p>",
+  working: "",
+  captureimg1: "",
+  descimg1: "",
+  captureimg2: "",
+  descimg2: "",
+  captureimg3: "",
+  descimg3: "",
+  logo: "https://i.imgur.com/FkY4Rmi.jpg",
+  reviews: [
     {
-      img: "",
-      description: "",
-      text: "",
-    },
-    {
-      img: "",
-      description: "",
-      text: "",
-    },
-    {
-      img: "",
-      description: "",
-      text: "",
+      count: "1",
+      profile: "https://i.imgur.com/EMmfiZd.jpg",
+      nick: "เอม",
+      gen: "82",
+      contact: "IG : aimwj",
+      content:
+        "เอาจริง ๆ ไม่ได้อยากเข้าคือชมรมเลข ม.4 เค้าบังคับกิฟต์เลขทุกคนให้เข้าชมรมเลขแต่พอเข้ามาแล้วก็ดีมาก ๆ เลย อาจารย์ใจดีมาก เจอเพื่อน ๆ / น้องต่างห้องเยอะมาก บางคนเจอแต่ในไอจีก็ได้มาตัวจริงเพราะชมรมเลข คือชมรมเลขมันจะแบ่งเป็นพับกระดาษกับฝั่งติว / เรียน เราอยู่ฝั่งพับกระดาษ คือมันไม่ได้เครียดเลย ก็ทำโอริกามิน่ารัก ๆ ส่งทุกสัปดาห์เป็นรูปนกเอยไรเลย ทำไม่ได้ก็มีคนสอน ทำที่ห้องแอร์เย็น ๆ คุยกับเพื่อนไปทำไป เสร็จแล้วก็ส่ง กลับบ้านได้เลย รู้สึกชิวมาก แต่ฝั่งติว / เรียนก็บอกว่าไม่เครียดนะ เพราะคนสอนใจดีกันมาก ไม่เข้าใจอะไรก็ถามได้ด้วย",
     },
   ],
-  review: [],
 };
 
-export const exampleOrganization: dataType = {
-  type: "organization",
-  id: "TUAC",
-  status: "pending" as Status,
-  thaiName: "TUAC",
-  engName: "",
-  img: "",
-  member: 4500,
-  contact: {
-    IG: "xxxxxxxxxxxxxx",
-    FB: "xxxxxxxxxxxxxxxxxxx",
-    other: "xxxxxxxxxxxxxxxxxx",
-  },
-  section: [
+export const test_organization: organization = {
+  key: "TUCMC",
+  tag: "organizations",
+  status: "",
+  name: "",
+  thainame: "คณะกรรมการงานกิจกรรมพัฒนาผู้เรียน (กช.)",
+  members: "22",
+  ig: "tucmcIG",
+  fb: "tucmcFB",
+  others: "tucmcOther",
+  activities:
+    "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc,</p>",
+  position:
+    "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc,</p>",
+  working:
+    "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc,</p>",
+  captureimg1: "https://i.imgur.com/ULuHEdH.jpeg",
+  descimg1: "testtest",
+  captureimg2: "https://i.imgur.com/KuxBCeH.jpeg",
+  descimg2: "testdesc2",
+  captureimg3: "https://i.imgur.com/Kw59vJ8.png",
+  descimg3: "Testdesc1",
+  reviews: [
     {
-      img: "https://png.pngtree.com/png-vector/20230912/ourmid/pngtree-illustration-of-a-fire-png-image_10023811.png",
-      description: "คำอธิบายรูปภาพ",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
-    },
-    {
-      img: "https://cdn.shopify.com/s/files/1/1186/5476/files/LIFESTYLE_2000x2000_48e752d7-2561-4472-831d-f164a3ea7405_1024x1024.jpg?v=1565717897",
-      description: "คำอธิบายรูปภาพ",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
-    },
-    {
-      img: "data:image/png;base64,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",
-      description: "คำอธิบายรูปภาพ",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
+      count: "1",
+      profile: "https://i.imgur.com/uEfaK6W.png",
+      nick: "testname1",
+      gen: "test1",
+      contact: "testcontact1",
+      content: "",
     },
   ],
-  review: [
+};
+
+export const test_program: program = {
+  key: "arts-german",
+  tag: "programs",
+  status: "",
+  name: "",
+  thainame: "สายการเรียนภาษา-ภาษาเยอรมัน",
+  members: "80",
+  ig: "artdeutsch.tu",
+  fb: "",
+  others: "",
+  admissions:
+    '<p><span style="background-color: white; color: black;">อ้างอิงจากการรับสมัครของปีการศึกษา 2567&nbsp;&nbsp;และจากปฏิทินโรงเรียนเตรียมอุดมศึกษา รายละเอียดอาจมีการเปลี่ยนแปลงโปรดติดตามข่าวสารจาก FB: งานประชาสัมพันธ์ โรงเรียนเตรียมอุดมศึกษา* การรับสมัคร สำหรับแผนการเรียนภาษา-ภาษาเยอรมัน รับสมัครนักเรียนทั้งหมดสามประเภท ได้แก่ 1. ประเภทโควตาจังหวัด เปิดรับสมัครในเดือนธันวาคม พ.ศ.2567 ถึงเดือนมกราคม พ.ศ.2568&nbsp;&nbsp;2.ประเภทความสามารถพิเศษและที่มีเงื่อนไขพิเศษ (ถ้ามี) 3.ประเภทสอบคัดเลือกทั่วไป เปิดรับสมัครในเดือนกุมภาพันธ์ โดยรับนักเรียนจากการสอบคัดเลือกทั่วไป 55 คน จากประเภทโควตาจังหวัดและประเภทความสามารถพิเศษและที่มีเงื่อนไขพิเศษ 25 คน รวมทั้งหมด 80 คน สามารถดูรายละเอียดคุณสมบัติ เกณฑ์การพิจารณา และเอกสารที่ต้องใช้ได้จาก http://admission.triamudom.ac.th การสอบเข้า การสอบคัดเลือกนักเรียนชั้นมัธยมศึกษาปีที่ 4 ปีการศึกษา 2568 จะจัดขึ้นในเดือน มีนาคม พ.ศ.2568 ณ อิมแพ็ค อารีน่า เมืองทองธานี สายภาษา-ภาษาเยอรมันจะมีการสอบทั้งหมด 3 วิชา ได้แก่ วิชาภาษาอังกฤษฉบับ 1 และ 2 วิชาภาษาไทยฉบับ 1 และ 2 และวิชาสังคม รวมทั้งหมด 5 ฉบับ โดยแบ่งเป็นภาคเช้า (วิชาภาษาอังกฤษฉบับที่ 2, วิชาภาษาไทยฉบับที่ 1 และวิชาสังคม) และภาคบ่าย (วิชาภาษาอังกฤษฉบับที่ 1 และ วิชาภาษาไทยฉบับที่ 2) *ไม่มีการสอบภาษาเยอรมันหรือภาษาที่ 3 อื่น ๆ ดังนั้นผู้เข้าสอบไม่จำเป็นที่จะต้องมีพื้นฐานมาก่อน</span></p>',
+  courses:
+    "<p>ในแผนการเรียนภาษา-ภาษาเยอรมัน จะมีวิชาที่เพิ่มเติมจากสายภาษาอื่น ๆ ทั้งหมด 2 วิชา ได้แก่ วิชาภาษาเยอรมันหลัก และภาษาเยอรมันฟังพูด โดยในหนึ่งสัปดาห์เราจะได้เรียนภาษาเยอรมันทั้งหมด 8 คาบ เพื่อเน้นการเรียนรู้ภาษาเยอรมัน ซึ่งเราจะได้เรียนตั้งแต่ การเขียนและอ่านออกเสียงตัวอักษร การสะกดคำ หลักไวยากรณ์ต่าง ๆ รวมถึงสถานการณ์และบทสนทนาในชีวิตประจำวัน โดยภายในคาบเรียน คุณครูจะเน้นให้เราได้มีส่วนร่วมและมีปฏิสัมพันธ์ภายในห้อง ซึ่งเป็นวิธีที่จะช่วยให้เราพัฒนาภาษาในเร็วขึ้นนั่นเอง และวิชาภาษาเยอรมันฟังพูดมีการเรียนการสอนทั้งหมด 2 คาบต่อสัปดาห์ ซึ่งภายในคาบเรียนนี้ เราจะได้ฝึกสนทนาภาษาเยอรมันมากขึ้น เริ่มตั้งแต่การออกเสียงคำศัพท์ให้ถูกต้อง ประโยคเบื้องต้นในชีวิตประจำวัน ฟังคำสั่ง คำขอร้อง คำแนะนำง่าย ๆ รวมทั้งสื่อสารอย่างต่อเนื่องและการเลือกใช้ภาษากริยาท่าทางอย่างเหมาะสมกับระดับบุคคลตามมารยาททางสังคม โดยคุณครูจะเน้นให้เราได้ทำกิจกรรมเพื่อสนทนากับเพื่อน ซึ่งจะช่วยให้เราจำศัพท์และรูปประโยคได้มากขึ้น</p>",
+  interests:
+    "<p>ถ้าได้มีโอกาสศึกษาเกี่ยวกับภาษาเยอรมันก็จะได้เรียนรู้ประวัติศาสตร์ ศิลปะและวัฒนธรรมใหม่ๆ ถือเป็นการเพิ่มโอกาสในการทำงานหรือศึกษาในสถานที่ ที่ใช้ภาษาเยอรมัน (ซึ่งภาษาเยอรมันเรียกได้ว่าเป็นภาษาที่ขึ้นชื่อว่ายากเเละน้อยคนที่สามารถใช้ได้คล่อง) อีกทั้งภาษาเยอรมันยังใช้กันแพร่หลายในยุโรป โดยประเทศที่ใช้ภาษาเยอรมัน ได้แก่ ประเทศเยอรมนี, ออสเตรีย และส่วนมากของสวิตเซอร์แลนด์ ฯลฯ แถมที่ประเทศเยอรมนียังผลักดันด้านอุตสาหกรรมและการศึกษา จึงมีทุนการศึกษามากมายในระดับอุดมศึกษา โดยด้านที่เด่นๆก็คงไม่พ้นด้านอุตสาหกรรม, ศิลปะ หรือทางการแพทย์ หากพูดถึงความน่าสนใจของสายภาษาเยอรมันของโรงเรียนเตรียมอุดมศึกษา คงจะหนีไม่พ้นบรรยากาศของความสนุก อบอุ่น และความสุขในการเข้ามาเรียนสายนี้ ไม่ว่าจะเป็นคุณครู เพื่อน ๆ และรุ่นพี่รุ่นน้อง ที่คอยช่วยเหลือ ให้กำลังใจ รวมถึงสร้างความทรงจำดี ๆ ร่วมกันอีกด้วย</p>",
+  captureimg1: "https://i.imgur.com/mNXlsVy.jpeg",
+  descimg1: "รับน้อง ปี 2567",
+  captureimg2: "https://i.imgur.com/R2nS61K.jpeg",
+  descimg2: "บูมสายการเรียนภาษา-เยอรมัน",
+  captureimg3: "https://i.imgur.com/h7qfy1O.jpeg",
+  descimg3: "บูมสายการเรียนภาษา-เยอรมัน กับ ภาษา-ฝรั่งเศส",
+  reviews: [
     {
-      img: "https://hot-thai-kitchen.com/wp-content/uploads/2021/10/Untitled-design-5.jpg",
-      name: "ชื่อ",
-      tu: 100,
-      contact: "IG : iron chef",
-      text: "มาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลยมาบอกสูตรเด็ดของอาหารคลีนกันอีกแล้วจ้าอาหารคลีนไม่มีวันเอาท์แน่นอนสำหรับสาวๆที่รักสุขภาพต้องการห่างไกลจากเมนูที่ทำร้ายร่างกายแต่อะไรที่ไม่ดีต่อสุขภาพมักจะอร่อยอยู่เสมอๆอย่างเมนูผัดกะเพราที่ต้องเจอทุกมื้อกลางวันแต่สาวกอาหารคลีนไม่ต้องห่วงว่าจะอดกินกะเพราวันนี้มาแนะนำเมนูกะเพราไก่ไข่ดาวแบบฉบับอาหารคลีนเตรียมตัวเข้าครัวกันได้เลย",
+      count: "1",
+      profile: "https://i.imgur.com/gLTCtdc.jpeg",
+      nick: "น.ส.ปวริศา วีระอำไพพงศ์",
+      gen: "85",
+      contact: "IG : pavarisa_vee_",
+      content:
+        "<p>หวัดดีน้าา เราชื่อมินTu85 ศิลเยอรมันรุ่นที่67 ค่าอิอิ เอาจริงๆที่เราเลือกเรียนภาษาเยอรมันเพราะไม่ชอบเลขไม่ชอบวิทย์ไม่ชอบภาษาจีน เห็นว่าภาษาเยอรมันถ้าพูดได้ก็น่าจะเท่ดีก็เลยสอบเข้าศิลป์เยอรมัน เคยได้ยินมาว่าภาษาเยอรมันเป็นภาษาที่ยากเอาเรื่องพอได้มาเรียนก็รู้ได้ว่าภาษาเยอรมันยากจริงๆ มีเพศให้ต้องจำเต็มไปหมด เเต่สำหรับเราเรียนภาษาเยอรมันก็ยังสนุกกว่าเรียนเลขอยุ่ดี</p><p>ศิลป์เยอรมันมีกิจกรรมเจ๋งๆเยอะเลย ที่ชอบที่สุดคือโครงการแลกเปลี่ยนระยะสั้นของโรงเรียนช่วงปิดเทอมม.5 ได้ไป 3 ประเทศเลยนะ ออสเตรีย เช็ก เเละ เยอรมัน น่าตื่นเต้นมากๆสำหรับเราเพราะเราไม่เคยไปยุโรปมาก่อน คุณครูพาไปเที่ยวหลายเมืองเลย พาไปสถานที่ดังๆหลายเเห่ง  ได้ไปดูกำเเพงเบอลินด้วยนะ เเละเราก็ได้ไปอยุ่บ้านครอบครัวนักเรียนเยอรมัน 2 อาทิตย์ ครอบครัวคนเยอรมันดูเเลเราดีสุดๆๆ ได้ไปโรงเรียนที่นั้นด้วยย ทำให้ได้รู้การใช้ชีวิตของคนเยอรมัน ได้ชิมอาหารเยอรมัน ได้ใช้ภาษาเยอรมันสื่อสารกับเจ้าของภาษา สนุกมากเปิดโลกสุดๆ หลังจากเรากลับจากเยอรมันเเล้ว นักเรียนเยอรมันก็จะมาเเลกเปลี่ยนที่ไทยมานั่งเรียนที่เตรียมกับเราด้วย เราได้เพื่อนคนเยอรมันจากโครงการนี้ด้วยนะ ส่วนเพื่อนๆของเราในสายเยอรมันก็ติดตลกเเละน่ารักมาก อบอุ่นเวอร์ๆ ซัพพอร์ตกันสุดๆ เเถมทุกคนก็เรียนเก่งกันมากอยากจะบอกว่าในเตรียมอุดมกิจกรรมมีเยอะมากกๆมีชมรมเยอะมากเช่นกัน ทำให้ได้รู้จักเพื่อนใหม่หลากหลายจากต่างสายเเละได้ลองทำในสิ่งที่ไม่เคยทำมาก่อน เเต่ละกิจกรรมม่วนจอยสุดๆ สำหรับน้องๆที่กำลังจะสอบเข้าในปีนี้ ขอให้พวกเเกตั้งใจอ่านหนังสือนะเว่ยย พอติดเข้ามาเเล้วจะรู้เลยว่าคุ้มค่ากับการเหนื่อยอ่านหนังสือ ชีวิตในเตรียมมันสนุกมากจริงๆ เราเป็นกำลังใจให้ Kopf hoch! ว่าที่TU เเกทำได้</p>",
+    },
+    {
+      count: "2",
+      profile: "https://i.imgur.com/Q8acXGk.jpeg",
+      nick: "นายเนติวัฒน์ ธันยบูรณ์ธีรเดช",
+      gen: "86",
+      contact: "IG : _bmysmild",
+      content:
+        '<p><span style="color: rgb(0, 0, 0);">Guten Tag! สำหรับสินเยอ อย่างแรก เราว่าบรรยากาศภายในสายการเรียนมันเฟรนด์ลี่มาก ๆ ทุกคนน่ารัก พร้อมที่จะทำความรู้จักกันตลอด ถ้าเข้ามาแล้ว เรื่องเพื่อนเลยไม่น่ากังวลเลยจริง ๆ ส่วนเรื่องการเรียน เรามองว่าภาษาเยอรมันมีความยากตรงที่มันมีกฎเกณฑ์ค่อนข้างมากในตัวภาษา แต่ไม่ต้องกลัวเลย เพราะคุณครูเริ่มให้ตั้งแต่ 0 เท่ากันหมดทุกคน เพราะฉะนั้น ถ้าเราชอบภาษานี้หรือสนใจจริง ๆ ก็ไม่ต้องลังเลเลย แถมยังมีการไปแลกเปลี่ยนระยะเวลาสั้น ๆ ประมาณ 3 อาทิตย์ที่ประเทศเยอรมัน ออสเตรีย และก็ประเทศใกล้ ๆ เป็นประสบการณ์ที่ดีมาก ๆ นอกจากนี้ ภายในเตรียมอุดม เรามีกิจกรรมเยอะมาก ๆ ให้ทุกคนได้พัฒนาความสามารถและสกิลต่าง ๆ ในสาขาที่เราสนใจ ไม่ว่าจะเป็นทั้งการแสดง การพูด หรือ ด้านวิชาการต่าง ๆ เช่น เราก็เคยเป็นพิธีกร Open House ปีที่แล้ว และก็เป็น Gifted English มันเลยทำให้เราได้รู้จักคนเยอะมากขึ้น ได้รู้จักเพื่อนเยอะเลย&nbsp;</span></p><p><br></p><p><span style="color: rgb(0, 0, 0);">สุดท้ายก็ขอฝากสายการเรียนภาษา-ภาษาเยอรมันไว้ด้วยน้า การที่เราได้เข้ามาในโรงเรียนนี้ มันทำให้เราโตขึ้นมากจริง ๆ เตรียมอุดมสอนเรื่อง Soft Skill ผ่านการทำกิจกรรมต่าง ๆ ภายในโรงเรียน เลยทำให้เราสามารถจัดการเวลาต่าง ๆ ได้เป็นระบบและมีความเป็นผู้ใหญ่มากขึ้น เราไม่เคยเสียใจเลยที่เลือกเข้ามาเรียนในสายการเรียนนี้ และ โรงเรียนนี้ แล้วเจอกันนะครับ!</span></p>',
+    },
+    {
+      count: "3",
+      profile: "https://i.imgur.com/CGWf1O8.jpeg",
+      nick: "น.ส.เรไร สุวีรานนท์",
+      gen: "87",
+      contact: "IG:onliuuuuuu",
+      content:
+        '<p><span style="color: rgb(0, 0, 0);">สวัสดีค่ะ เราต้นหลิวจากศิลป์ภาษาเยอรมัน ช่วงแรกของการปรับตัวกับเพื่อนใหม่สังคมใหม่ในเตรียมฯ ค่อนข้างยากเพราะเรามาจากโรงเรียนเล็ก ๆ&nbsp;&nbsp;แถมเป็นคนอินโทรเวิร์ต แต่ด้วยเอนเนอจี้เพื่อน ๆ และกิจกรรมต่าง ๆ มีชวนกันไปเที่ยว กินข้าว เล่นกีฬา ทำให้ทุกคนสนิทกันง่ายขึ้นในเวลาไม่นาน</span></p><p><br></p><p><span style="color: rgb(0, 0, 0);">เรื่องการเรียนภาษาเยอรมันที่หลายคนอาจเป็นกังวล เรารู้สึกว่าเยอรมันเป็นภาษาที่เรียนแล้วสนุก แม้ว่าเรื่องไวยากรณ์ เช่น เพศของคำนามจะดูวุ่นวายรายละเอียดยุบยิบใครที่ไม่เคยเรียนไม่ต้องกังวล เพราะครูสอนเริ่มตั้งแต่เบสิกเลย และยิ่งเป็นวิชาหลักของสายก็มีเรียนจุก ๆ 8 คาบต่อสัปดาห์&nbsp;&nbsp;ส่วนตัวได้เรียนมาบ้างก่อนเข้าเตรียมฯ ยังรู้สึกว่าตัวเองมีโอกาสพูดเยอรมันเยอะกว่าแต่ก่อนอีกเพราะมีเพื่อน ๆ ให้คอยพูดด้วย แถมในคาบครูก็ให้ฝึกพูด สอบพูดฉ่ำเลย&nbsp;</span></p><p><br></p><p><span style="color: rgb(0, 0, 0);">สายเรามีโครงการแลกเปลี่ยนระยะสั้นด้วย จะได้ไปเรียนที่เมือง Celle ประเทศเยอรมนีช่วงปิดเทอม อยู่บ้านกับโฮส ดูการเรียนการสอน ทำโปรเจค ร่วมกับเพื่อนคนเยอรมัน ไปเที่ยวตามที่ต่าง ๆ เปิดประสบการณ์มาก</span></p><p><br></p><p><span style="color: rgb(0, 0, 0);">สายสัมพันธ์ศิลป์เยอรมันของเราเรียกได้ว่ามีสีสันสุด ๆ เพราะทั้งรุ่นพี่รุ่นน้องเฟรนลี่มากกกกก พี่ ๆ รอต้อนรับน้องทุกคนอยู่นะคะ</span></p>',
     },
   ],
 };

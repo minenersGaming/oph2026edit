@@ -1,6 +1,12 @@
 "use client";
 
-import type { dataType } from "@/constant/type";
+import type {
+  gifted,
+  program,
+  club,
+  organization,
+  dataType,
+} from "@/constant/type";
 import NameSection from "@/components/edit/NameSection";
 import SectionBlock from "@/components/edit/SectionBox";
 import TopSection from "@/components/edit/TopSection";
@@ -32,40 +38,82 @@ const item = {
 //small fix size??? or w-full?
 
 type GetPageProps = {
-  receivedData: dataType;
+  receivedData: gifted | program | club | organization;
 };
 
 //react quill
 
 export default function GetPage({ receivedData }: GetPageProps) {
-  const check_empty = (values: any): boolean => {
-    if (values.member === "") {
+  const getInitialValues = (data: gifted | club | organization | program) => {
+    const initialdata: dataType = {
+      key: data.key,
+      logo: ("logo" in data && data.logo) || "",
+      status: data.status,
+      tag: data.tag,
+      name: data.name,
+      thainame: data.thainame,
+      members: data.members,
+      ig: data.ig,
+      fb: data.fb,
+      others: data.others,
+      section: [
+        {
+          text:
+            ("activities" in data && data.activities) ||
+            ("admissions" in data && data.admissions) ||
+            "",
+          captureimg: data.captureimg1,
+          descimg: data.descimg1,
+        },
+        {
+          text:
+            ("benefits" in data && data.benefits) ||
+            ("position" in data && data.position) ||
+            ("courses" in data && data.courses) ||
+            "",
+          captureimg: data.captureimg2,
+          descimg: data.descimg2,
+        },
+        {
+          text:
+            ("working" in data && data.working) ||
+            ("interests" in data && data.interests) ||
+            "",
+          captureimg: data.captureimg3,
+          descimg: data.descimg3,
+        },
+      ],
+      reviews: data.reviews,
+    };
+    return initialdata;
+  };
+
+  const check_empty = (values: dataType): boolean => {
+    if (values.members === "") {
       toast.error("กรุณากรอกจำนวนสมาชิกให้ครบถ้วน");
       return true;
     }
     for (let i = 0; i < 3; i++) {
       if (
-        values.section[i].img === "" ||
-        values.section[i].description === "" ||
+        values.section[i].captureimg === "" ||
+        values.section[i].descimg === "" ||
         values.section[i].text === ""
       ) {
         toast.error("กรุณากรอกข้อมูลsectionให้ครบถ้วน");
         return true;
       }
     }
-    if (values.review.length < 1) {
+    if (values.reviews.length < 1) {
       toast.error("กรุณาใส่reviewอย่างน้อย1คน");
       return true;
     }
 
-    for (let i = 0; i < values.review.length; i++) {
+    for (let i = 0; i < values.reviews.length; i++) {
       if (
-        values.review[i].img === "" ||
-        values.review[i].name === "" ||
-        values.review[i].tu === "" ||
-        values.review[i].tu === 0 ||
-        values.review[i].contact === "" ||
-        values.review[i].text === ""
+        values.reviews[i].profile === "" ||
+        values.reviews[i].nick === "" ||
+        values.reviews[i].gen === "" ||
+        values.reviews[i].content === ""
       ) {
         toast.error("กรุณากรอกข้อมูลreview ให้ครบถ้วน");
         return true;
@@ -76,38 +124,7 @@ export default function GetPage({ receivedData }: GetPageProps) {
   };
 
   const formik = useFormik({
-    initialValues: {
-      type: receivedData.type,
-      status: receivedData.status,
-      id: receivedData.id,
-      img: receivedData.img,
-      thaiName: receivedData.thaiName,
-      engName: receivedData.engName,
-      member: receivedData.member,
-      contact: {
-        IG: receivedData.contact.IG,
-        FB: receivedData.contact.FB,
-        other: receivedData.contact.other,
-      },
-      section: [
-        {
-          img: receivedData.section[0].img,
-          description: receivedData.section[0].description,
-          text: receivedData.section[0].text,
-        },
-        {
-          img: receivedData.section[1].img,
-          description: receivedData.section[1].description,
-          text: receivedData.section[1].text,
-        },
-        {
-          img: receivedData.section[2].img,
-          description: receivedData.section[2].description,
-          text: receivedData.section[2].text,
-        },
-      ],
-      review: receivedData.review, //array
-    },
+    initialValues: getInitialValues(receivedData),
     enableReinitialize: true,
     onSubmit: (values) => {
       const hasEmptyFields = check_empty(values);
@@ -119,6 +136,7 @@ export default function GetPage({ receivedData }: GetPageProps) {
       }
     },
   });
+
   return (
     <>
       <div className={container.OuterBox}>
@@ -138,43 +156,25 @@ export default function GetPage({ receivedData }: GetPageProps) {
 
               <NameSection
                 receivedData={{
-                  type: receivedData.type,
+                  type: receivedData.tag,
                   status: receivedData.status,
-                  id: receivedData.id,
-                  img: receivedData.img,
-                  thaiName: receivedData.thaiName,
-                  engName: receivedData.engName,
-                  member: receivedData.member,
-                  contact: {
-                    IG: receivedData.contact.IG,
-                    FB: receivedData.contact.FB,
-                    other: receivedData.contact.other,
-                  },
+                  id: receivedData.key,
+                  img: ("logo" in receivedData && receivedData.logo) || "",
+                  thaiName: receivedData.thainame,
+                  engName: receivedData.name,
                 }}
               />
 
               {/* section 2 ชมรมนี้ทำอะไรฝการรับสมัคร */}
-              <SectionBlock
-                index={0}
-                type={receivedData.type}
-                formik={formik}
-              />
+              <SectionBlock index={0} type={receivedData.tag} />
 
               {/*section 3 ประโยชน์/วิชา */}
-              <SectionBlock
-                index={1}
-                type={receivedData.type}
-                formik={formik}
-              />
+              <SectionBlock index={1} type={receivedData.tag} />
               {/* section 4 ผลงาน */}
-              <SectionBlock
-                index={2}
-                type={receivedData.type}
-                formik={formik}
-              />
+              <SectionBlock index={2} type={receivedData.tag} />
             </div>
             {/* section รีวิว จากรุ่นพี่ */}
-            <ReviewSection review={receivedData.review} formik={formik} />
+            <ReviewSection review={receivedData.reviews} formik={formik} />
           </form>
         </FormikProvider>
       </div>

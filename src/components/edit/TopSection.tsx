@@ -5,6 +5,7 @@ const statusDisplay: Record<Status, { text: string; color: string }> = {
   passed: { text: "ผ่านการตรวจสอบ", color: "#19C57C" },
   failed: { text: "ไม่ผ่านการตรวจสอบ", color: "#E80808" },
   pending: { text: "อยู่ระหว่างการตรวจสอบ", color: "#F8B043" },
+  "": { text: "ยังไม่ได้ทำการส่ง", color: "#E80808" },
 };
 
 type InputDataType = {

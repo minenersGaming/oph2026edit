@@ -1,0 +1,85 @@
+model Gifted {
+    key         String @id @map("_id") // Use your key as the ID
+    tag         String
+    name        String
+    thainame    String
+    members     String
+    ig          String
+    fb          String
+    others      String
+    admissions  String
+    courses     String
+    interests   String
+    captureimg1 String
+    descimg1    String
+    captureimg2 String
+    descimg2    String
+    captureimg3 String
+    descimg3    String
+    reviews     Json? // Store reviews as JSON
+}
+
+model Club {
+    key         String  @id @map("_id") // Use your key as the ID
+    tag         String
+    clubKey     String
+    name        String?
+    thainame    String
+    members     String?
+    ig          String?
+    fb          String?
+    others      String?
+    activities  String?
+    benefits    String?
+    working     String?
+    captureimg1 String?
+    descimg1    String?
+    captureimg2 String?
+    descimg2    String?
+    captureimg3 String?
+    descimg3    String?
+    logo        String?
+    reviews     Json?
+}
+
+model Organization {
+    key         String @id @map("_id") // Use your key as the ID
+    tag         String
+    name        String
+    thainame    String
+    members     String
+    ig          String
+    fb          String
+    others      String
+    activities  String
+    position    String
+    working     String
+    captureimg1 String
+    descimg1    String
+    captureimg2 String
+    descimg2    String
+    captureimg3 String
+    descimg3    String
+    reviews     Json? // Store reviews as JSON
+}
+
+model Program {
+    key         String @id @map("_id") // Use your key as the ID
+    tag         String
+    name        String
+    thainame    String
+    members     String
+    ig          String
+    fb          String
+    others      String
+    admissions  String
+    courses     String
+    interests   String
+    captureimg1 String
+    descimg1    String
+    captureimg2 String
+    descimg2    String
+    captureimg3 String
+    descimg3    String
+    reviews     Json? // Store reviews as JSON
+}
