@@ -49,12 +49,12 @@ export default function GetPage({ receivedData }: GetPageProps) {
         values.section[i].description === "" ||
         values.section[i].text === ""
       ) {
-        toast.error("กรุณากรอกข้อมูลsectionให้ครบถ้วน");
+        toast.error("กรุณากรอกข้อมูล section ให้ครบถ้วน");
         return true;
       }
     }
     if (values.review.length < 1) {
-      toast.error("กรุณาใส่reviewอย่างน้อย1คน");
+      toast.error("กรุณาใส่ review อย่างน้อย 1 คน");
       return true;
     }
 
@@ -67,7 +67,7 @@ export default function GetPage({ receivedData }: GetPageProps) {
         values.review[i].contact === "" ||
         values.review[i].text === ""
       ) {
-        toast.error("กรุณากรอกข้อมูลreview ให้ครบถ้วน");
+        toast.error("กรุณากรอกข้อมูล review ให้ครบถ้วน");
         return true;
       }
     }

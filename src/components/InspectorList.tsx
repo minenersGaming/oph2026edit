@@ -30,30 +30,22 @@ const container = {
     " lg:my-15 lg:mx-auto lg:w-[70%] ",
 };
 
-const InspectorList = ({
-  icon,
-  text,
-  receivedData,
-}: {
-  icon?: string;
-  text?: string;
-  link?: string;
-  receivedData: dataType;
-}) => {
+const InspectorList = ({ receivedData }: { receivedData: dataType }) => {
   const [Toggle, setToggle] = useState(false);
   let IconComponent;
+  const icon = receivedData.type;
   if (icon === "program") {
     IconComponent = <ProgrammeIcon className="w-6" />;
-  } else if (icon === "clubs") {
+  } else if (icon === "club") {
     IconComponent = <ClubsIcon className="w-6" />;
   }
   return (
-    <div className="w-screen flex flex-col items-center mb-5">
+    <div className="w-screen flex flex-col items-center mb-2">
       <div className="border-[#D9D9D9] border rounded-[20px] flex flex-row justify-between px-4 py-5 w-[80vw] md:w-[75vw] items-center">
         <div className="flex flex-row w-[50%] items-center">
           <div className="mx-3">{IconComponent}</div>
           <p className="text-[#395FBC] font-semibold text-sm md:text-lg">
-            {text}
+            {receivedData.thaiName}
           </p>
         </div>
         <div
@@ -62,7 +54,9 @@ const InspectorList = ({
           }}
           className="gradient-blue px-6 py-2 rounded-[20px] flex justify-center items-center text-white text-xs md:text-lg text-center hover:scale-105 transition-all cursor-pointer overflow-visible"
         >
-          ดูข้อมูลหน่วยงาน
+          <p className="cursor-pointer">
+            {Toggle ? "ปิดข้อมูลหน่วยงาน" : "ดูข้อมูลหน่วยงาน"}
+          </p>
         </div>
       </div>
       {Toggle && (
@@ -74,7 +68,9 @@ const InspectorList = ({
                 color="white"
                 className="w-5"
               />
-              <p className="m-2 text-white">{text}</p>
+              <p className="m-2 text-white text-clip">
+                {receivedData.thaiName}
+              </p>
             </div>
             <div className="flex flex-row justify-end m-5 items-center">
               <div className="aspect-square w-6 lg:w-8 bg-[#19C57C] rounded flex items-center justify-center cursor-pointer transition-all hover:scale-110 m-2">
@@ -85,8 +81,12 @@ const InspectorList = ({
               </div>
             </div>
           </div>
-          <div className="p-3">
-            <InspectorDisplay />
+          <div
+            className={`overflow-hidden transition-all duration-500 ${
+              Toggle ? "max-h-[20000px] p-3" : "max-h-0 p-0"
+            }`}
+          >
+            <InspectorDisplay data={receivedData} />
           </div>
         </div>
       )}

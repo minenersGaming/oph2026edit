@@ -1,5 +1,11 @@
 import MenuIcon from "@/vectors/MenuIcon";
 import InspectorList from "@/components/InspectorList";
+import {
+  exampleClub,
+  exampleProgram,
+  exampleOrganization,
+  exampleEMPTY,
+} from "@/constant/sampleData";
 const TUCMC = () => {
   return (
     <div className="flex flex-col w-screen justify-center">
@@ -21,8 +27,11 @@ const TUCMC = () => {
           <div className="bg-black h-0.5 w-[80vw] sm:w-[75vw] m-5"></div>
         </div>
         <div>
-          <div className="flex w-screen justify-center mb-10 ">
-            <InspectorList icon="clubs" text="ชมรมคอมพิวเตอร์" />
+          <div className="flex flex-col w-screen justify-center mb-10 ">
+            <InspectorList receivedData={exampleClub} />
+            <InspectorList receivedData={exampleProgram} />
+            <InspectorList receivedData={exampleOrganization} />
+            <InspectorList receivedData={exampleEMPTY} />
           </div>
         </div>
       </div>
