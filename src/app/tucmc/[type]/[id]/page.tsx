@@ -1,10 +1,48 @@
 "use client";
 import { useParams } from "next/navigation";
-import { sampleClub } from "@/constant/sampleData"; //dummy data
 import MenuIcon from "@/vectors/MenuIcon";
+import { useQuery } from "@tanstack/react-query";
+import StatusNameTag from "@/components/tucmcPage/StatusNameTag";
+import ProgrammeIcon from "@/vectors/editPage/ProgrammeIcon";
+import ClubsIcon from "@/vectors/ClubsIcon";
+import type {
+  Groups,
+  club,
+  organization,
+  program,
+  gifted,
+} from "@/constant/type";
+
+const getData = async (
+  type: Groups,
+  id: string
+): Promise<club | organization | program | gifted> => {
+  const res = await fetch(
+    `http://localhost:3000/api/doc/getDocument?type=${type}&key=${id}`
+  );
+  const json = await res.json();
+  if (!json.ok) throw new Error(json.reason);
+  return json.data; // <-- return the actual document
+};
 
 const TucmcCheck = () => {
-  const { id } = useParams();
+  const params: { type: Groups; id: string } = useParams() as {
+    type: Groups;
+    id: string;
+  };
+  const { type, id } = params;
+
+  const { isPending, error, data } = useQuery<
+    club | organization | program | gifted
+  >({
+    queryKey: ["getData", type, id],
+    queryFn: async () => await getData(type, id),
+  });
+
+  if (isPending) return "Loading...";
+
+  if (error) return "An error has occurred: " + error.message;
+
   return (
     <div className="flex flex-col w-screen justify-center">
       <p className="font-bold text-md md:text-xl text-center transition-all my-10">
@@ -24,6 +62,7 @@ const TucmcCheck = () => {
           {/**Black bar */}
           <div className="bg-black h-0.5 w-[80vw] sm:w-[75vw] m-5"></div>
         </div>
+        <StatusNameTag itemKey={id} type={type} text={data.thainame} />
         <div>
           <div className="flex flex-col w-screen justify-start items-center mb-10 ">
             <div className="flex flex-col justify-start items-center w-[95vw]  md:w-[75vw]  rounded-[20px] my-5 border-2 border-[#354FB0]">
@@ -32,6 +71,7 @@ const TucmcCheck = () => {
                   <div className="flex w-full lg:w-[50%] items-center">
                     <div className="flex flex-row items-center justify-between">
                       <p className="m-2">W</p>
+                      {/**need to change color dsajlfksdaj;sl;dfklsa */}
                       <p className="text-white text-lg md:text-md">
                         ชมรมคอมพิวเตอร์ไฟไหม้
                       </p>

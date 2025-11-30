@@ -5,7 +5,6 @@ const statusDisplay: Record<Status, { text: string; color: string }> = {
   passed: { text: "ผ่านการตรวจสอบ", color: "#19C57C" },
   failed: { text: "ไม่ผ่านการตรวจสอบ", color: "#E80808" },
   pending: { text: "อยู่ระหว่างการตรวจสอบ", color: "#F8B043" },
-  "": { text: "ยังไม่ได้ทำการส่ง", color: "#E80808" },
 };
 
 type InputDataType = {
@@ -24,11 +23,14 @@ const item = {
 };
 
 const TopSection = ({ status }: InputDataType) => {
+  const handlePreview = () => {
+    alert("Previewยังไม่พร้อมใช้งาน");
+  };
   const display = statusDisplay[status];
   return (
     <>
       {/*top box*/}
-      <div className="border border-blue-800 flex w-full">
+      <div className=" flex w-full">
         {/* status box */}
         <div className="flex justify-start items-center flex-1 ">
           <p className={"pr-1 md:pr-2.5 text-[#354FB0] " + item.h2}>
@@ -53,6 +55,7 @@ const TopSection = ({ status }: InputDataType) => {
             buttonweight +
             "mr-4 md:mx-6"
           }
+          onClick={handlePreview}
         >
           <div
             className={

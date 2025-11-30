@@ -16,34 +16,29 @@ export async function GET(req: NextRequest) {
         { status: 400 }
       );
     }
-
     let typeVar: club | program | gifted | organization;
     let document;
 
     switch (type) {
-      case "club":
+      case "clubs":
         document = await prisma.club.findUnique({
           where: { key },
         });
-        typeVar = document as club;
         break;
-      case "program":
+      case "programs":
         document = await prisma.program.findUnique({
           where: { key },
         });
-        typeVar = document as program;
         break;
       case "gifted":
         document = await prisma.gifted.findUnique({
           where: { key },
         });
-        typeVar = document as gifted;
         break;
-      case "organization":
+      case "organizations":
         document = await prisma.organization.findUnique({
           where: { key },
         });
-        typeVar = document as organization;
         break;
       default:
         return NextResponse.json({ ok:false, reason:"Invilid type", data:null }, { status: 400 });
@@ -52,9 +47,12 @@ export async function GET(req: NextRequest) {
     if (!document) {
       return NextResponse.json({ ok:false, reason:"Document not found", data:null }, { status: 404 });
     }
-    console.log(typeVar);
+    const { id, ...cleaned } = document;
+  // Convert to unknown FIRST (fixes the union narrowing issue)
+    const typeData: club | program | gifted | organization = cleaned as unknown as club | program | gifted | organization;
+    console.log(typeData);
     return NextResponse.json(
-      { ok:true, reason:"found data", data:typeVar },
+      { ok:true, reason:"found data", data:typeData },
       { status: 200 }
     );
   } catch (error) {

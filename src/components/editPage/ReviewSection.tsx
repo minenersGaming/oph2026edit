@@ -1,5 +1,5 @@
 import type { review, dataType } from "@/constant/type";
-import ReviewAddButton from "@/vectors/club_edit/reviewAddButton";
+import ReviewAddButton from "@/vectors/editPage/reviewAddButton";
 import ReviewBox from "./ReviewBox";
 import { h1 } from "@/constant/textclass";
 import type { FormikProps } from "formik";
@@ -13,10 +13,7 @@ type DataType = {
 
 const container = {
   section:
-    " flex flex-col mx-auto border " +
-    " w-[90%] " +
-    " md:w-full " +
-    " lg:w-full ",
+    " flex flex-col mx-auto  " + " w-[90%] " + " md:w-full " + " lg:w-full ",
 };
 
 const item = {

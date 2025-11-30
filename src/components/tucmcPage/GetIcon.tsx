@@ -1,4 +1,4 @@
-import ProgrammeIcon from "@/vectors/club_edit/ProgrammeIcon";
+import ProgrammeIcon from "@/vectors/editPage/ProgrammeIcon";
 import ClubsIcon from "@/vectors/ClubsIcon";
 
 const ClubsIconAny = ClubsIcon as any;

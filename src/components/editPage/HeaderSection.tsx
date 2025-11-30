@@ -38,7 +38,7 @@ const HeaderSection = ({ data }: HeaderSectionProps) => {
       return (
         <div className="hidden  md:flex md:flex-col items-start">
           <p className={" text-left " + Text.h1}>ประโยชน์</p>
-          <div className=" md:w-[17vw] border lg:w-[20vw] ">
+          <div className=" md:w-[17vw]  lg:w-[20vw] ">
             <p className={" text-left " + Text.h2}>ที่ได้รับจากการเข้าชมรม</p>
           </div>
         </div>
@@ -74,11 +74,7 @@ const HeaderSection = ({ data }: HeaderSectionProps) => {
       return (
         <div className="hidden  md:flex md:flex-col items-start">
           <p className={Text.h1}>วิชา/</p>
-          <p
-            className={
-              Text.h2 + " md:w-[18vw] lg:w-[14vw] border leading-[120%]"
-            }
-          >
+          <p className={Text.h2 + " md:w-[18vw] lg:w-[14vw]  leading-[120%]"}>
             หลักสูตรเพิ่มเติมที่เรียน
           </p>
         </div>
@@ -114,27 +110,19 @@ const HeaderSection = ({ data }: HeaderSectionProps) => {
     if (data.section === 1) {
       return (
         <div className="hidden  md:flex md:flex-col items-start">
-          <p className="text-center font-inter md:mb-[-15px] lg:-mb-2.5 md:text-[30px] lg:text-[40px] not-italic font-bold leading-18 gradient-text-blue  p-0">
-            วิชา/
+          <p className={Text.h1}>วิชา/</p>
+          <p className={Text.h2 + " md:w-[18vw] lg:w-[14vw]  leading-[120%]"}>
+            หลักสูตรเพิ่มเติมที่เรียน
           </p>
-          <div className="md:w-40 lg:w-50">
-            <p className="font-inter md:text-[20px] lg:text-[25px] not-italic font-semibold leading-[0.9523] gradient-text-blue">
-              หลักสูตรเพิ่มเติมที่เรียน
-            </p>
-          </div>
         </div>
       );
     }
     if (data.section === 2) {
       return (
-        <div className=" hidden md:flex md:flex-col  lg:w-[220px]">
-          <p className="text-right font-inter md:mb-[-18px] md:text-[30px] lg:text-[40px] not-italic font-bold leading-18 gradient-text-blue">
-            ความ
-          </p>
-          <p className="text-right font-inter md:mt-[-18px] md:text-[30px] lg:text-[40px] not-italic font-bold leading-18 gradient-text-blue">
-            น่าสนใจ
-          </p>
-          <p className="text-right md:mt-[-15px] font-inter md:text-[20px] lg:text-[25px] not-italic font-semibold leading-[0.85023] gradient-text-blue">
+        <div className=" hidden md:flex md:flex-col">
+          <p className={"text-right md:mb-[-1vw]" + Text.h1}>ความ</p>
+          <p className={"text-right md:mt-[-1vw] " + Text.h1}>น่าสนใจ</p>
+          <p className={"text-right md:mt-[-1vw] w-[25vw]  " + Text.h2}>
             ของสายการเรียน
           </p>
         </div>
@@ -158,7 +146,7 @@ const HeaderSection = ({ data }: HeaderSectionProps) => {
       return (
         <div className="hidden  md:flex md:flex-col items-start">
           <p className={"text-left" + Text.h1}>ตำแหน่ง</p>
-          <p className={Text.h2 + " leading-[120%] w-[20vw]  border"}>
+          <p className={Text.h2 + " leading-[120%] w-[20vw]  "}>
             และหน้าที่ในแต่ละตำแหน่ง
           </p>
         </div>

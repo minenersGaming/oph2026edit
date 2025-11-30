@@ -1,41 +1,49 @@
+import type { Status } from "@/constant/type";
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function PUT(
-  req: NextRequest,
-  { params }: { params: { type: string; key: string } }
-) {
-  const { type, key } = params;
-
+//PUT http://localhost:3000/api/doc/updateDocument?type=organizations&key=TUCMC
+export async function PUT(req: NextRequest) {
   try {
+    const { searchParams } = new URL(req.url);
+    const type = searchParams.get("type");
+    const key = searchParams.get("key");
+
+    if (!type || !key) {
+      return NextResponse.json(
+        { ok:false, reason:"Missing type or key"},
+        { status: 400 }
+      );
+    }
     const data = await req.json(); // JSON body with fields to update
+    data.status = "pending" as Status;
     let updated;
 
     switch (type) {
       case "gifted":
-        updated = await prisma.gifted.updateMany({
-          where: { key },
+        updated = await prisma.gifted.update({
+          where: {  key: key },
           data,
         });
         break;
 
-      case "club":
-        updated = await prisma.club.updateMany({
-          where: { key },
+      case "clubs":
+        updated = await prisma.club.update({
+          where: {  key: key },
           data,
         });
         break;
 
-      case "organization":
-        updated = await prisma.organization.updateMany({
-          where: { key },
+      case "organizations":
+        updated = await prisma.organization.update({
+          where: {  key: key },
           data,
         });
         break;
 
-      case "program":
-        updated = await prisma.program.updateMany({
-          where: { key },
+      case "programs":
+        updated = await prisma.program.update({
+          where: {  key: key },
           data,
         });
         break;
@@ -47,7 +55,7 @@ export async function PUT(
         );
     }
 
-    if (updated.count === 0) {
+    if (!updated) {
       return NextResponse.json(
         { ok:false, reason: "No document found with this key" },
         { status: 404 }
@@ -55,7 +63,7 @@ export async function PUT(
     }
 
     return NextResponse.json(
-      { ok:true, reason: `Document updated successfully update count: ${updated.count}`},
+      { ok:true, reason: `Document updated successfully update`},
       { status: 200 }
     );
   } catch (error) {

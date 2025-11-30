@@ -20,8 +20,8 @@ export default function GiftedEdit() {
   const id = params?.id;
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ["document", "program", id],
-    queryFn: () => fetchDocument("program", id as string),
+    queryKey: ["document", "programs", id],
+    queryFn: () => fetchDocument("programs", id as string),
   });
 
   if (isLoading) return <div>Loading...</div>;

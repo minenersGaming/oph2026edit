@@ -7,24 +7,31 @@ import type {
   organization,
   dataType,
 } from "@/constant/type";
-import NameSection from "@/components/edit/NameSection";
-import SectionBlock from "@/components/edit/SectionBox";
-import TopSection from "@/components/edit/TopSection";
-import ReviewSection from "@/components/edit/ReviewSection";
+import NameSection from "@/components/editPage/NameSection";
+import SectionBlock from "@/components/editPage/SectionBox";
+import TopSection from "@/components/editPage/TopSection";
+import ReviewSection from "@/components/editPage/ReviewSection";
 import BackArrow from "@/vectors/BackArrow";
 import { useFormik, FormikProvider } from "formik";
 import { toast } from "react-toastify";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+
+/**
+ * refreash when submit
+ *
+ */
 
 //format (default)+sm+md+lg
 const container = {
   OuterBox:
-    " flex flex-col border items-center " +
-    " w-full " +
+    " flex flex-col items-center " +
+    " my-2  mx-auto w-[98%] " +
     " md:my-20 md:mx-auto md:w-[90%] " +
     " lg:my-20 lg:mx-auto lg:w-[90%] ",
   //edit weight sm,md,lg
   InnerBox:
-    " flex flex-col border " +
+    " flex flex-col  " +
     " my-7 w-[90%] mx-auto " +
     " md:my-15 md:mx-auto md:w-[80%] " +
     " lg:my-15 lg:mx-auto lg:w-[70%] ",
@@ -41,9 +48,18 @@ type GetPageProps = {
   receivedData: gifted | program | club | organization;
 };
 
-//react quill
+const fetchDocument = async (type: string, key: string) => {
+  const res = await fetch(`/api/doc/getDocument?type=${type}&key=${key}`);
+  if (!res.ok) {
+    throw new Error("Failed to fetch document");
+  }
+  const json = await res.json();
+  return json.data as organization;
+};
 
 export default function GetPage({ receivedData }: GetPageProps) {
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const getInitialValues = (data: gifted | club | organization | program) => {
     const initialdata: dataType = {
       key: data.key,
@@ -109,6 +125,8 @@ export default function GetPage({ receivedData }: GetPageProps) {
     }
 
     for (let i = 0; i < values.reviews.length; i++) {
+      console.log(i);
+
       if (
         values.reviews[i].profile === "" ||
         values.reviews[i].nick === "" ||
@@ -119,30 +137,167 @@ export default function GetPage({ receivedData }: GetPageProps) {
         return true;
       }
     }
+    console.log(values);
 
     return false;
   };
+
+  const changeDataType = (data: dataType) => {
+    switch (data.tag) {
+      case "clubs":
+        const clubData: club = {
+          key: data.key,
+          tag: data.tag,
+          status: data.status,
+          clubKey: data.key,
+          name: data.name,
+          thainame: data.thainame,
+          members: data.members,
+          ig: data.ig,
+          fb: data.fb,
+          others: data.others,
+          activities: data.section[0].text,
+          benefits: data.section[1].text,
+          working: data.section[2].text,
+          captureimg1: data.section[0].captureimg,
+          descimg1: data.section[0].descimg,
+          captureimg2: data.section[1].captureimg,
+          descimg2: data.section[1].descimg,
+          captureimg3: data.section[2].captureimg,
+          descimg3: data.section[2].descimg,
+          logo: data.logo,
+          reviews: data.reviews,
+        };
+        return clubData;
+      case "programs":
+        const programData: program = {
+          key: data.key,
+          tag: data.tag,
+          status: data.status,
+          name: data.name,
+          thainame: data.thainame,
+          members: data.members,
+          ig: data.ig,
+          fb: data.fb,
+          others: data.others,
+          admissions: data.section[0].text,
+          courses: data.section[1].text,
+          interests: data.section[2].text,
+          captureimg1: data.section[0].captureimg,
+          descimg1: data.section[0].descimg,
+          captureimg2: data.section[1].captureimg,
+          descimg2: data.section[1].descimg,
+          captureimg3: data.section[2].captureimg,
+          descimg3: data.section[2].descimg,
+          reviews: data.reviews,
+        };
+        return programData;
+      case "gifted":
+        const giftedData: gifted = {
+          key: data.key,
+          tag: data.tag,
+          status: data.status,
+          name: data.name,
+          thainame: data.thainame,
+          members: data.members,
+          ig: data.ig,
+          fb: data.fb,
+          others: data.others,
+          admissions: data.section[0].text,
+          courses: data.section[1].text,
+          interests: data.section[2].text,
+          captureimg1: data.section[0].captureimg,
+          descimg1: data.section[0].descimg,
+          captureimg2: data.section[1].captureimg,
+          descimg2: data.section[1].descimg,
+          captureimg3: data.section[2].captureimg,
+          descimg3: data.section[2].descimg,
+          reviews: data.reviews,
+        };
+        return giftedData;
+      case "organizations":
+        const organizationData: organization = {
+          key: data.key,
+          tag: data.tag,
+          status: data.status,
+          name: data.name,
+          thainame: data.thainame,
+          members: data.members,
+          ig: data.ig,
+          fb: data.fb,
+          others: data.others,
+          activities: data.section[0].text,
+          position: data.section[1].text,
+          working: data.section[2].text,
+          captureimg1: data.section[0].captureimg,
+          descimg1: data.section[0].descimg,
+          captureimg2: data.section[1].captureimg,
+          descimg2: data.section[1].descimg,
+          captureimg3: data.section[2].captureimg,
+          descimg3: data.section[2].descimg,
+          reviews: data.reviews,
+        };
+        return organizationData;
+    }
+  };
+  //need more edit
+  const updateProgram = async (data: dataType) => {
+    const sendData: club | program | organization | gifted =
+      changeDataType(data);
+    const res = await fetch(
+      `/api/doc/updateDocument?type=${sendData.tag}&key=${sendData.key}`,
+      {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sendData),
+      }
+    );
+    const result = await res.json();
+    if (!res.ok) {
+      console.log(result.reason);
+
+      throw new Error(result.reason || "Update failed");
+    }
+
+    return result;
+  };
+
+  const submitMutation = useMutation({
+    mutationFn: updateProgram,
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({
+        queryKey: ["document", receivedData.tag, receivedData.key],
+      });
+      toast.success(data.reason);
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
 
   const formik = useFormik({
     initialValues: getInitialValues(receivedData),
     enableReinitialize: true,
     onSubmit: (values) => {
       const hasEmptyFields = check_empty(values);
-
-      if (!hasEmptyFields) {
-        // add api
-        toast.success("บันทึกข้อมูลสำเร็จ!");
-        console.log("submit:", values);
-      }
+      if (hasEmptyFields) return;
+      submitMutation.mutate(values);
     },
   });
+
+  const handleBack = () => {
+    router.push("/");
+  };
 
   return (
     <>
       <div className={container.OuterBox}>
         {/* ย้อนหลับ button */}
-        <div className="border flex w-full justify-start items-center">
-          <div className=" flex transition-all hover:scale-110 border">
+        <div className=" flex w-full justify-start items-center">
+          <div
+            onClick={handleBack}
+            className=" flex transition-all hover:scale-110 "
+          >
             <BackArrow className={item.Arrow} />
             <p className={item.h1 + " w-fit "}>ย้อนกลับ</p>
           </div>

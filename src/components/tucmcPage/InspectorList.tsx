@@ -1,4 +1,6 @@
-"use client";
+//เราไม้รู้ว่าอันนี้ไว้ทำไรอะ? เราcoppy เฉพาะส่วนชื่อไปใส่ไว้ในStatusNameTagแล้ว
+/**
+ * "use client";
 
 import ProgrammeIcon from "@/vectors/club_edit/ProgrammeIcon";
 import ClubsIcon from "@/vectors/ClubsIcon";
@@ -37,7 +39,7 @@ const InspectorList = ({
   icon?: string;
   text?: string;
   link?: string;
-  receivedData: dataType;
+  receivedData: GetPageProps;
 }) => {
   let IconComponent;
   if (icon === "program") {
@@ -77,9 +79,42 @@ const InspectorList = ({
             </div>
           </div>
         </div>
+        <div className={container.InnerBox}>
+
+          <SectionBlock
+            data={{
+              type: receivedData.type,
+              section: 0,
+              img: receivedData.section[0].img,
+              description: receivedData.section[0].description,
+              text: receivedData.section[0].text,
+            }}
+          />
+          <SectionBlock
+            data={{
+              type: receivedData.type,
+              section: 1,
+              img: receivedData.section[1].img,
+              description: receivedData.section[1].description,
+              text: receivedData.section[1].text,
+            }}
+          />
+          <SectionBlock
+            data={{
+              type: receivedData.type,
+              section: 2,
+              img: receivedData.section[2].img,
+              description: receivedData.section[2].description,
+              text: receivedData.section[2].text,
+            }}
+          />
+        </div>
+        <ReviewSection review={receivedData.review} />
       </div>
+      </div> 
     </div>
   );
 };
 
 export default InspectorList;
+ */

@@ -1,7 +1,7 @@
 "use client";
 import LightRegister from "@/vectors/LightRegister";
 import { useFormik } from "formik";
-import ListedOptions from "@/components/ListedOptions";
+import ListedOptions from "@/components/registerPage/ListedOptions";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
 import { toast } from "react-toastify";

@@ -1,7 +1,7 @@
 "use client";
 import { signIn, useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
-import GoogleIcon from "@/vectors/GoogleIcon";
+import GoogleIcon from "@/vectors/landingPage/GoogleIcon";
 import { toast } from "react-toastify";
 
 export default function GoogleButton() {

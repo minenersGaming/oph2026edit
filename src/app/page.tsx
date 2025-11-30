@@ -1,15 +1,15 @@
-import Topline from "@/vectors/Topline";
-import Windows from "@/vectors/Windows";
-import LightBeams from "@/vectors/LightBeams";
-import StarL from "@/vectors/StarL";
-import StarR from "@/vectors/StarR";
-import StarLLg from "@/vectors/StarLLg";
-import StarRLg from "@/vectors/StarRLg";
-import GoogleIcon from "@/vectors/GoogleIcon";
-import MobileBrick from "@/vectors/MobileBrick";
-import ToplineLg from "@/vectors/ToplineLg";
-import LgBrick from "@/vectors/LgBrick";
+import Topline from "@/vectors/landingPage/Topline";
+import Windows from "@/vectors/landingPage/Windows";
+import LightBeams from "@/vectors/landingPage/LightBeams";
+import StarL from "@/vectors/landingPage/StarL";
+import StarR from "@/vectors/landingPage/StarR";
+import StarLLg from "@/vectors/landingPage/StarLLg";
+import StarRLg from "@/vectors/landingPage/StarRLg";
+import MobileBrick from "@/vectors/landingPage/MobileBrick";
+import ToplineLg from "@/vectors/landingPage/ToplineLg";
+import LgBrick from "@/vectors/landingPage/LgBrick";
 import GoogleButton from "@/components/landingPage/googleButton";
+import Pillar from "@/vectors/landingPage/Pillar";
 
 export default function Home() {
   return (
@@ -21,6 +21,10 @@ export default function Home() {
       {/*TopLine lg*/}
       <div className="hidden lg:block absolute w-full h-auto -top-5 -right-3/5 z-5">
         <ToplineLg className="h-[50vh] block" />
+      </div>
+      {/**pillar */}
+      <div className="hidden lg:block absolute h-full right-0 top-0 z-25">
+        <Pillar className="h-screen block" />
       </div>
       {/*mobile brick*/}
       <div className="absolute flex items-center justify-center w-screen h-screen left-0 z-0 lg:hidden">

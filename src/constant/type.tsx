@@ -1,4 +1,4 @@
-export type Status = "passed" | "failed" | "pending" | "";
+export type Status = "passed" | "failed" | "pending";
 export type Groups = "clubs" | "programs" | "gifted" | "organizations";
 
 export type review = {

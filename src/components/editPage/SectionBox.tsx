@@ -1,4 +1,4 @@
-import Pencil from "@/vectors/club_edit/pencil";
+import Pencil from "@/vectors/editPage/pencil";
 import type { Groups } from "@/constant/type";
 import HeaderSection from "./HeaderSection";
 import { p1, h2 } from "@/constant/textclass";
@@ -7,7 +7,7 @@ import type { FormikProps } from "formik";
 import { useRef, useState, useEffect } from "react";
 import TextEditor from "./TextEditor";
 import type { dataType } from "@/constant/type";
-import UserBlue from "@/vectors/club_edit/user";
+import UserBlue from "@/vectors/editPage/user";
 import { limit } from "@/constant/limit";
 // x img delete icon
 
@@ -23,18 +23,18 @@ const ReactQuillNew = dynamic(() => import("react-quill-new"), {
 const sectionClass = {
   section: " flex flex-col " + " mb-10 " + " ",
   imgHeaderContainer:
-    " flex border " +
+    " flex  " +
     " flex-col mt-5 " +
     " md:items-center md:justify-end md:gap-[5.7vw] " +
     " lg:gap-[3vw] ",
   header: " block md:hidden " + h2,
   img:
-    " aspect-[509/307] flex-shrink-0 w-full rounded-md bg-gray-300 shadow-sm border border-white cursor-pointer " +
-    " md:w-[70%] md:rounded-[23px] md:shadow-md " +
-    " lg:w-[70%] lg:rounded-[23px] ",
+    " aspect-[509/307] flex-shrink-0 w-full rounded-md bg-gray-300 shadow-sm  -white cursor-pointer " +
+    " md:w-full md:rounded-[23px] md:shadow-md " +
+    " lg:w-full lg:rounded-[23px] ",
   descriptionContainer: " flex w-full " + " mt-1 mb-3 ",
   description:
-    " text-center text-[#354FB0] border" +
+    " text-center text-[#354FB0] " +
     " text-[11px] w-full " +
     " md:text-[1.6vw] md:w-[70%] " +
     " lg:text-[1.3vw] w-[70%] ",
@@ -102,7 +102,7 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
   useEffect(() => {
     adjustHeight();
   }, [values]);
-
+  const descriptionRef = useRef<HTMLInputElement>(null);
   return (
     <>
       <section className={sectionClass.section}>
@@ -115,7 +115,7 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
           <p className={sectionClass.header}>
             {SmHeaderText[type]?.[index] ?? ""}
           </p>
-          <div className="hidden md:block md:border">
+          <div className="hidden md:block md:">
             <HeaderSection data={{ type, section: index }} />
           </div>
 
@@ -127,11 +127,30 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
             onChange={handleFileChange}
           />
           {values.section[index].captureimg ? (
-            <img
-              src={preview}
-              className={sectionClass.img}
-              onClick={handleImgOnclick}
-            />
+            <div className=" border md:w-[70%] relative ">
+              <img
+                src={preview}
+                className={sectionClass.img}
+                onClick={handleImgOnclick}
+              />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="white"
+                className=" z-10 absolute inset-0 m-auto w-[6vw] h-[6vw] "
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+              <p className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[200%] z-10 text-white text-md">
+                คลิกเพื่ออัปโหลด
+              </p>
+            </div>
           ) : (
             <div
               className={`flex flex-col justify-center items-center text-gray-600 text-center ${sectionClass.img}`}
@@ -161,14 +180,19 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
             (index === 1 ? " md:justify-start " : " md:justify-end ")
           }
         >
-          <div className="w-full md:w-[70%] border flex justify-center items-center">
+          <div className="w-full md:w-[70%]  flex justify-center items-center">
             <Field
               type="text"
               placeholder="ภาพบรรยากาศในชมรม"
               name={`section[${index}].descimg`}
               className={sectionClass.description}
+              innerRef={descriptionRef}
             />
-            <Pencil />
+            <Pencil
+              onClick={() => {
+                descriptionRef.current?.focus();
+              }}
+            />
           </div>
         </div>
 

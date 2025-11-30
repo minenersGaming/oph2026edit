@@ -1,9 +1,8 @@
 import type { Groups, Status } from "@/constant/type";
-import MemberIcon from "@/vectors/club_edit/member_icon";
-import PencilWhite from "@/vectors/club_edit/pencil_white";
+import MemberIcon from "@/vectors/editPage/member_icon";
+import PencilWhite from "@/vectors/editPage/pencil_white";
 import { Field, useFormikContext } from "formik";
 import { limit } from "@/constant/limit";
-import type { FormikProps } from "formik";
 import type { dataType } from "@/constant/type";
 import { useRef, useState } from "react";
 
@@ -32,16 +31,13 @@ const Header_Text = {
     " md:text-[1.2vw] " +
     " lg:text-[1.2vw] ",
   p1:
-    " text-white shrink-0 font-light border leading-[120%] " +
+    " text-white shrink-0 font-light  leading-[120%] " +
     " text-[3vw] " +
     " md:text-[1.3vw] " +
     " lg:text-[1.3vw] ",
   MemberIcon: " h-[4vw] w-auto mr-1 " + " md:h-[30px] md:mr-2 ",
   icon:
-    " inline-block h-auto border " +
-    " w-[1.3vw]" +
-    " md:w-[1.8vw] " +
-    " lg:w-[1.4vw] ",
+    " inline-block h-auto  " + " w-[3vw]" + " md:w-[1.8vw] " + " lg:w-[1.5vw] ",
 };
 
 const Containter = {
@@ -54,7 +50,7 @@ const Containter = {
     BoxImgRounded,
   contactBoxClub: Header_Text.p1 + " w-[30vw] ",
   contactBoxOther: Header_Text.p1 + " w-[45vw] ",
-  textBox: ` w-full ${BoxImgMargin} flex flex-col border `, //set h = img
+  textBox: ` w-full ${BoxImgMargin} flex flex-col  `, //set h = img
 };
 
 const Object = {
@@ -84,6 +80,10 @@ type NameSectionProps = {
 const NameSection = ({ receivedData }: NameSectionProps) => {
   if (!receivedData) return null;
 
+  const memberInputRef = useRef<HTMLInputElement>(null);
+  const igInputRef = useRef<HTMLInputElement>(null);
+  const fbInputRef = useRef<HTMLInputElement>(null);
+  const otherInputRef = useRef<HTMLInputElement>(null);
   if (receivedData.type === "clubs") {
     const { values, setFieldValue } = useFormikContext<dataType>();
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -138,11 +138,15 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   placeholder="0"
                   className={
                     Header_Text.h3 +
-                    "mr-3 text-end w-[2.2vw] border appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield]"
+                    "text-end w-[3vw]  appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield]"
                   }
                   maxLength={limit.member}
+                  innerRef={memberInputRef}
                 />
-                <PencilWhite className={Header_Text.icon} />
+                <PencilWhite
+                  onClick={() => memberInputRef.current?.focus()}
+                  className={Header_Text.icon + " mx-2 "}
+                />
                 คน
               </p>
             </div>
@@ -155,8 +159,14 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   placeholder="xxxxxxxx"
                   className={Containter.contactBoxClub}
                   maxLength={limit.contact}
+                  innerRef={igInputRef}
                 />
-                <PencilWhite className={Header_Text.icon} />
+                <PencilWhite
+                  className={Header_Text.icon}
+                  onClick={() => {
+                    igInputRef.current?.focus();
+                  }}
+                />
               </div>
               <div className="flex">
                 <p className={Header_Text.p1}>FB : </p>
@@ -166,8 +176,14 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   placeholder="xxxxxxxx"
                   className={Containter.contactBoxClub}
                   maxLength={limit.contact}
+                  innerRef={fbInputRef}
                 />
-                <PencilWhite className={Header_Text.icon} />
+                <PencilWhite
+                  className={Header_Text.icon}
+                  onClick={() => {
+                    fbInputRef.current?.focus();
+                  }}
+                />
               </div>
               <div className="flex">
                 <p className={Header_Text.p1}>อื่นๆ : </p>
@@ -195,7 +211,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
             </p>
             <div className="flex my-1 md:my-3 justify-center items-center">
               <MemberIcon className={Header_Text.MemberIcon} />
-              <p className={Header_Text.h3}>
+              <p className={Header_Text.h3 + " flex "}>
                 สมาชิก
                 <Field
                   type="number"
@@ -203,47 +219,69 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   placeholder="0"
                   className={
                     Header_Text.h3 +
-                    " w-[2.2vw] border appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield] text-end"
+                    " w-[3vw]  appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield] text-end"
                   }
+                  innerRef={memberInputRef}
                   maxLength={limit.member}
                 />
-                <PencilWhite className={Header_Text.icon + " ml-2 "} />
+                <PencilWhite
+                  className={Header_Text.icon + " mx-2 "}
+                  onClick={() => memberInputRef.current?.focus()}
+                />
                 คน
               </p>
             </div>
-            <div className="flex flex-col">
-              <div className="flex  justify-center border">
-                <p className={Header_Text.p1}>IG : </p>
+            <div className="flex flex-col gap-[1vw]">
+              <div className="flex  justify-center">
+                <p className={Header_Text.p1 + " mr-4 "}>IG : </p>
                 <Field
                   type="text"
                   name="ig"
                   placeholder="XXXXXXXXXXXXX"
                   className={Containter.contactBoxOther}
                   maxLength={limit.contact}
+                  innerRef={igInputRef}
                 />
-                <PencilWhite className={Header_Text.icon} />
+                <PencilWhite
+                  className={Header_Text.icon}
+                  onClick={() => {
+                    igInputRef.current?.focus();
+                  }}
+                />
               </div>
               <div className="flex justify-center">
-                <p className={Header_Text.p1}>FB : </p>
+                <p className={Header_Text.p1 + " mr-4 "}>FB : </p>
                 <Field
                   type="text"
                   name="fb"
                   placeholder="XXXXXXXXXXXXX"
                   className={Containter.contactBoxOther}
                   maxLength={limit.contact}
+                  innerRef={fbInputRef}
                 />
-                <PencilWhite className={Header_Text.icon} />
+                <PencilWhite
+                  className={Header_Text.icon}
+                  onClick={() => {
+                    fbInputRef.current?.focus();
+                  }}
+                />
               </div>
               <div className="flex justify-center">
-                <p className={Header_Text.p1}>อื่นๆ : </p>
+                <p className={Header_Text.p1 + " mr-4 "}>อื่นๆ : </p>
                 <Field
                   type="text"
                   name="others"
                   placeholder="XXXXXXXXXXXXX"
                   className={Containter.contactBoxOther}
                   maxLength={limit.contact}
+                  innerRef={otherInputRef}
                 />
-                <PencilWhite className={Header_Text.icon} />
+                <PencilWhite
+                  className={Header_Text.icon}
+                  onClick={() => {
+                    otherInputRef.current?.focus();
+                  }}
+                />
               </div>
             </div>
           </div>

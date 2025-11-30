@@ -67,7 +67,7 @@ const uploadClub = async() => {
         descimg2: data.descimg2,
         captureimg3: data.captureimg3,
         descimg3: data.descimg3,
-        logo: data.string,
+        logo: data.logo,
         reviews: data.reviews, // Prisma should store this as JSON
       },
     });
@@ -146,8 +146,8 @@ const uploadProgram = async() => {
 }
 export async function POST(req: NextRequest) {
   try {
-    await uploadProgram();
-    return NextResponse.json({ message: "Club data uploaded successfully"});
+    await uploadOrganization();
+    return NextResponse.json({ message: "Organization data uploaded successfully"});
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Failed to upload gifted data" }, { status: 500 });

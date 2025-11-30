@@ -1,17 +1,18 @@
 import type { review, dataType } from "@/constant/type";
-import Delete from "@/vectors/club_edit/delete";
+import Delete from "@/vectors/editPage/delete";
 import { p1 } from "@/constant/textclass";
 import { useRef, useState, useEffect } from "react";
 import { useFormikContext, Field } from "formik";
 import { limit } from "@/constant/limit";
+import Pencil from "@/vectors/editPage/pencil";
 import TextEditor from "./TextEditor";
 
 const container = {
   ImgHeaderBox:
-    " flex flex-col border" + " w-[90px] " + " md:w-[55%] " + " lg:w-[45%] ",
+    " flex flex-col " + " w-[90px] " + " md:w-[55%] " + " lg:w-[45%] ",
   CommentBox:
     " border border-[#354FB0] " +
-    " p-5 w-[70%] rounded-xl " +
+    " p-2 w-[65%] rounded-xl " +
     "md:w-[65%] md:p-[5vw] md:rounded-3xl " +
     " lg:w-[65%] lg:p-8 lg:rounded-4xl ",
 };
@@ -23,16 +24,16 @@ const item = {
     " md:rounded-2xl " +
     " lg:rounded-3xl ",
   h1:
-    " text-[#042284] w-full not-italic font-bold " +
-    " mt-2 text-sm " +
+    " text-[#042284] not-italic font-bold " +
+    " text-sm " +
     " md:text-[20px] " +
     " lg:text-[2vw] ",
   h2:
-    " text-[#042284] w-full whitespace-nowrap overflow-visible " +
+    " text-[#042284] whitespace-nowrap overflow-visible " +
     " text-[11px] " +
-    " md:text-[20px] " +
+    " md:text-[2vw] " +
     " lg:text-[1.5vw] ",
-  p: " text-[#354FB0] w-full " + p1,
+  p: " text-[#354FB0] " + p1,
   delete:
     " mx-auto transition-all hover:scale-110 " +
     " w-[35px] mt-1 mb-3 " +
@@ -68,7 +69,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
   };
   //still err delete review idx 1 ค่า idx2 จะหายแทน
   const handleDelete = () => {
-    const newReviews = [...formik.values.review];
+    const newReviews = [...formik.values.reviews];
     newReviews.splice(i, 1); // remove this review
     formik.setFieldValue("reviews", newReviews);
   };
@@ -88,14 +89,17 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
     setPreview(values.reviews[i]?.profile || "");
   }, [i, values.reviews]);
 
+  const nameRef = useRef<HTMLInputElement>(null);
+  const tuRef = useRef<HTMLInputElement>(null);
+  const contactRef = useRef<HTMLInputElement>(null);
   return (
-    <div className="flex flex-col w-full border">
+    <div className="flex flex-col w-full ">
       <div
         className={
           " flex w-full " + (i == 1 ? " flex-row-reverse " : " flex-row ")
         }
       >
-        <div className="flex-1 flex justify-center items-center">
+        <div className="flex-1 flex overflow-visible justify-center items-center">
           <div className={container.ImgHeaderBox}>
             <input
               type="file"
@@ -105,19 +109,42 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
               onChange={handleFileChange}
             />
             <img src={preview} className={item.img} onClick={handleImgClick} />
-
-            <Field
-              type="text"
-              name={`reviews[${i}].nick`}
-              placeholder="ชื่อ"
-              className={item.h1 + (i === 1 ? " text-end " : " ")}
-              maxLength={limit.review.Name}
-            />
+            <div
+              className={
+                " mt-2 flex items-center " + (i === 1 ? " justify-end " : " ")
+              }
+            >
+              <Field
+                type="text"
+                name={`reviews[${i}].nick`}
+                placeholder="ชื่อ"
+                className={
+                  item.h1 +
+                  " w-full  shrink-0 " +
+                  (i === 1 ? " text-end " : " ")
+                }
+                maxLength={limit.review.Name}
+                innerRef={nameRef}
+              />
+              <Pencil
+                className=" h-auto shrink-0 w-[3vw]  "
+                onClick={() => {
+                  nameRef.current?.focus();
+                }}
+                color="#042284"
+              />
+            </div>
 
             {/* err text-not overflow */}
-            <div className="flex">
-              <p className={item.h2 + (i === 1 ? " text-end " : " ")}>
-                เตรียมอุดมรุ่นที่{" "}
+            <div className={"flex " + (i === 1 ? " justify-end " : " ")}>
+              <p
+                className={
+                  item.h2 +
+                  " flex items-center w-[83%]" +
+                  (i === 1 ? " text-end " : " shrink-0 ")
+                }
+              >
+                เตรียมอุดมรุ่นที่
               </p>
               <Field
                 type="text"
@@ -125,19 +152,41 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
                 placeholder="0"
                 className={
                   item.h2 +
-                  "mr-5 appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield] text-end"
+                  " w-[17%] appearance-none shrink-0 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield] text-end"
                 }
                 maxLength={limit.review.tu}
+                innerRef={tuRef}
+              />
+              <Pencil
+                className=" h-auto shrink-0 w-[2vw]  "
+                onClick={() => {
+                  tuRef.current?.focus();
+                }}
+                color="#042284"
               />
             </div>
 
-            <Field
-              type="text"
-              name={`reviews[${i}].contact`}
-              placeholder="ช่องทางการติดตาม"
-              className={item.h2 + (i === 1 ? " text-end " : " ")}
-              maxLength={limit.review.contact}
-            />
+            <div className={"flex w-full " + (i === 1 ? " justify-end " : " ")}>
+              <Field
+                type="text"
+                name={`reviews[${i}].contact`}
+                placeholder="ช่องทางการติดตาม"
+                className={
+                  item.h2 +
+                  "  w-full shrink-0 " +
+                  (i === 1 ? " text-end " : " ")
+                }
+                maxLength={limit.review.contact}
+                innerRef={contactRef}
+              />
+              <Pencil
+                className=" h-auto shrink-0 w-[2vw]  "
+                onClick={() => {
+                  contactRef.current?.focus();
+                }}
+                color="#042284"
+              />
+            </div>
           </div>
         </div>
 
