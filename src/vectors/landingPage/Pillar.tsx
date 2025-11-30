@@ -1,5 +1,9 @@
+import React from "react";
 import type { FC } from "react";
-const Pillar: FC<{ className?: string }> = ({ className }) => {
+
+const Pillar: FC<{
+  className?: string;
+}> = ({ className }) => {
   return (
     <svg
       width="184"
@@ -7,7 +11,6 @@ const Pillar: FC<{ className?: string }> = ({ className }) => {
       viewBox="0 0 184 982"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
     >
       <path
         d="M91.2902 140.855H187.349V97.1264H74.5352L91.2902 140.855Z"
@@ -287,4 +290,15 @@ const Pillar: FC<{ className?: string }> = ({ className }) => {
     </svg>
   );
 };
+
 export default Pillar;
+
+/*
+
+style={{ maskType: 'alpha' }}
+
+<g style={{ mixBlendMode: 'soft-light' }}>
+
+className={`${className}`}
+
+ */

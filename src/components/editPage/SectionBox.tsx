@@ -29,7 +29,7 @@ const sectionClass = {
     " lg:gap-[3vw] ",
   header: " block md:hidden " + h2,
   img:
-    " aspect-[509/307] flex-shrink-0 w-full rounded-md bg-gray-300 shadow-sm  -white cursor-pointer " +
+    " aspect-[509/307] shrink-0 w-full rounded-md bg-gray-300 shadow-sm  -white cursor-pointer " +
     " md:w-full md:rounded-[23px] md:shadow-md " +
     " lg:w-full lg:rounded-[23px] ",
   descriptionContainer: " flex w-full " + " mt-1 mb-3 ",
@@ -127,7 +127,7 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
             onChange={handleFileChange}
           />
           {values.section[index].captureimg ? (
-            <div className=" border md:w-[70%] relative ">
+            <div className=" md:w-[70%] shrink-0 relative ">
               <img
                 src={preview}
                 className={sectionClass.img}
@@ -180,7 +180,7 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
             (index === 1 ? " md:justify-start " : " md:justify-end ")
           }
         >
-          <div className="w-full md:w-[70%]  flex justify-center items-center">
+          <div className="w-full md:w-[70%] flex justify-center items-center">
             <Field
               type="text"
               placeholder="ภาพบรรยากาศในชมรม"

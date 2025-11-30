@@ -1,5 +1,5 @@
-import ProgrammeIcon from "@/vectors/editPage/ProgrammeIcon";
-import ClubsIcon from "@/vectors/ClubsIcon";
+import ProgrammeIcon from "@/vectors/tucmcPage/ProgrammeIcon";
+import ClubsIcon from "@/vectors/tucmcPage/ClubsIcon";
 
 const ClubsIconAny = ClubsIcon as any;
 

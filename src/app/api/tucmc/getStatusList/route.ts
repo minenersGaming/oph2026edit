@@ -15,30 +15,19 @@ export async function GET(req: NextRequest) {
       );
     }
     const [clubs, programs, gifted, organizations] = await Promise.all([
-        prisma.club.findMany({
-            where: { status },
-            select: { thainame: true, key:true }
-        }),
-        prisma.program.findMany({
-            where: { status },
-            select: { thainame: true, key:true }
-        }),
-        prisma.gifted.findMany({
-            where: { status },
-            select: { thainame: true, key:true }
-        }),
-        prisma.organization.findMany({
-            where: { status },
-            select: { thainame: true, key:true }
-        }),
+        prisma.club.findMany({where: { status }}),
+        prisma.program.findMany({where: { status }}),
+        prisma.gifted.findMany({where: { status }}),
+        prisma.organization.findMany({where: { status }}),
     ]);
 
     const results = [
-        ...clubs.map(item => ({ thainame: item.thainame, key: item.key, type: "clubs" })),
-        ...programs.map(item => ({ thainame: item.thainame, key: item.key, type: "programs" })),
-        ...gifted.map(item => ({ thainame: item.thainame, key: item.key, type: "gifted" })),
-        ...organizations.map(item => ({ thainame: item.thainame, key: item.key, type: "organizations" })),
+      ...clubs.map(item => ({ ...item, type: "clubs" })),
+      ...programs.map(item => ({ ...item, type: "programs" })),
+      ...gifted.map(item => ({ ...item, type: "gifted" })),
+      ...organizations.map(item => ({ ...item, type: "organizations" })),
     ];
+    
      return NextResponse.json(
         { ok:true, reason:"finish!", data:results },
         { status: 200 }

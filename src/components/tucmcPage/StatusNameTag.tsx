@@ -2,7 +2,7 @@
 
 import ProgrammeIcon from "@/vectors/editPage/ProgrammeIcon";
 import { useRouter } from "next/navigation";
-import ClubsIcon from "@/vectors/ClubsIcon";
+import ClubsIcon from "@/vectors/tucmcPage/ClubsIcon";
 import { type dataType } from "@/constant/type";
 
 type GetPageProps = {

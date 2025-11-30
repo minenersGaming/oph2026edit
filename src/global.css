@@ -22,7 +22,7 @@ body {
 }
 
 .ql-editor {
-  color: #354fb0; /* text-[#354FB0] */
+  color: black; /* text-[#354FB0] */
   font-family: "Bai", sans-serif; /* font-bai */
   font-size: 12px; /* text-[12px] */
 }

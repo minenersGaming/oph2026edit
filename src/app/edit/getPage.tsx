@@ -266,7 +266,7 @@ export default function GetPage({ receivedData }: GetPageProps) {
     mutationFn: updateProgram,
     onSuccess: (data) => {
       queryClient.invalidateQueries({
-        queryKey: ["document", receivedData.tag, receivedData.key],
+        queryKey: ["getData", receivedData.tag, receivedData.key],
       });
       toast.success(data.reason);
     },

@@ -30,7 +30,7 @@ const getData = async (
   return json.data; // <-- return the actual document
 };
 
-const page = () => {
+const Page = () => {
   const router = useRouter();
   const params: { type: Groups; id: string } = useParams() as {
     type: Groups;
@@ -49,8 +49,17 @@ const page = () => {
   if (error) return "An error has occurred: " + error.message;
 
   const handleOnclick = () => {
-    router.push(`/tucmc/${type}/${id}`);
+    const routeMap = {
+      clubs: `/edit/club/${id}`,
+      programs: `/edit/program/${id}`,
+      gifted: `/edit/gifted/${id}`,
+      organizations: `/edit/organization/${id}`,
+    } as const;
+
+    const route = routeMap[type as keyof typeof routeMap];
+    if (route) router.push(route as any);
   };
+
   return (
     <div className="flex flex-col items-center justify-center h-screen">
       <p className="">ข้อมูลหน่วยงาน</p>
@@ -85,5 +94,4 @@ const page = () => {
     </div>
   );
 };
-
-export default page;
+export default Page;

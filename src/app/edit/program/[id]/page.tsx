@@ -20,7 +20,7 @@ export default function GiftedEdit() {
   const id = params?.id;
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ["document", "programs", id],
+    queryKey: ["getData", "programs", id],
     queryFn: () => fetchDocument("programs", id as string),
   });
 
@@ -28,3 +28,7 @@ export default function GiftedEdit() {
   if (error) return <div>Error fetching data</div>;
   return <>{data && <GetPage receivedData={data} />}</>;
 }
+//รูปภาพ
+//lock email กับ ชมรมมั้ย??? lock ว่า 1 ชมรม 1 เมลและ  triamudom.ac.th
+//build
+//tucmc

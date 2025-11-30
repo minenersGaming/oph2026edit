@@ -1,10 +1,23 @@
 "use client";
-
 import MenuIcon from "@/vectors/MenuIcon";
-import StatusNameTag from "@/components/tucmcPage/StatusNameTag";
-import { useQuery } from "@tanstack/react-query";
+import InspectorList from "@/components/tucmcPage/InspectorList";
+import type {
+  Status,
+  Groups,
+  club,
+  organization,
+  program,
+  gifted,
+} from "@/constant/type";
 import { useState } from "react";
-import type { Status, Groups } from "@/constant/type";
+import { useQuery } from "@tanstack/react-query";
+
+const statuses: Status[] = ["failed", "pending", "passed"];
+const statusDisplay: Record<Status, { text: string; color: string }> = {
+  passed: { text: "ผ่านการตรวจสอบ", color: "#19C57C" },
+  failed: { text: "ไม่ผ่านการตรวจสอบ", color: "#E80808" },
+  pending: { text: "อยู่ระหว่างการตรวจสอบ", color: "#F8B043" },
+};
 
 const getStatusList = async (status: Status) => {
   const res = await fetch(`api/tucmc/getStatusList?status=${status}`);
@@ -13,12 +26,7 @@ const getStatusList = async (status: Status) => {
   if (!json.ok) throw new Error(json.reason);
   return json.data;
 };
-const statuses: Status[] = ["failed", "pending", "passed"];
-const statusDisplay: Record<Status, { text: string; color: string }> = {
-  passed: { text: "ผ่านการตรวจสอบ", color: "#19C57C" },
-  failed: { text: "ไม่ผ่านการตรวจสอบ", color: "#E80808" },
-  pending: { text: "อยู่ระหว่างการตรวจสอบ", color: "#F8B043" },
-};
+
 const TUCMC = () => {
   const [status, setStatus] = useState<Status>("failed");
   const [showDropdown, setShowDropdown] = useState(false);
@@ -30,6 +38,7 @@ const TUCMC = () => {
   });
   if (isPending) return "Loading...";
   if (error) return "An error has occurred: " + error.message;
+
   const display = statusDisplay[status];
   return (
     <div className="flex flex-col w-screen justify-center">
@@ -72,16 +81,10 @@ const TUCMC = () => {
           <div className="bg-black h-0.5 w-[80vw] sm:w-[75vw] m-5"></div>
         </div>
         <div>
-          <div className="flex flex-col w-screen justify-center gap-10 ">
-            {data?.map(
-              (item: { key: string; thainame: string; type: Groups }) => (
-                <StatusNameTag
-                  itemKey={item.key}
-                  type={item.type}
-                  text={item.thainame}
-                />
-              )
-            )}
+          <div className="flex flex-col w-screen justify-center mb-10 ">
+            {data?.map((item: club | organization | program | gifted) => (
+              <InspectorList receivedData={item} />
+            ))}
           </div>
         </div>
       </div>

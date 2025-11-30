@@ -13,12 +13,16 @@ interface RegisterFormValues {
 }
 
 const RegisterPage = () => {
-  const { data: session, isPending } = useSession();
+  const { data: session, isPending, error } = useSession();
   const router = useRouter();
+
+  if (isPending) return <p>Loading...</p>;
+  if (error) return <p>error...</p>;
+  if (!session) return <p>Session not found</p>;
 
   const formik = useFormik<RegisterFormValues>({
     initialValues: {
-      email: session?.user?.email || "",
+      email: session.user.email,
       type: "",
       subtype: "", //start val
     },
@@ -35,7 +39,7 @@ const RegisterPage = () => {
     onSubmit: async (values) => {
       //api?
       toast.success("ส่งข้อมูลสำเร็จ!");
-      router.push(`/edit/${values.type}/${values.subtype}` as any);
+      router.push(`/account/${values.type}/${values.subtype}` as any);
       console.log("Form submitted:", values);
     },
   });
@@ -54,13 +58,11 @@ const RegisterPage = () => {
   };
 
   const typeOptions = [
-    { value: "program", label: "สายการเรียน" },
-    { value: "club", label: "ชมรม" },
+    { value: "programs", label: "สายการเรียน" },
+    { value: "clubs", label: "ชมรม" },
     { value: "gifted", label: "โครงการพัฒนาความสามารถพิเศษ" },
-    { value: "organization", label: "องค์กรนักเรียน" },
+    { value: "organizations", label: "องค์กรนักเรียน" },
   ];
-
-  if (isPending) return <p>Loading...</p>;
 
   return (
     <div className="w-screen h-screen register-gradient-blue relative overflow-visible">
@@ -75,14 +77,9 @@ const RegisterPage = () => {
           <div>
             <form onSubmit={handleSubmit}>
               <div className="relative w-full">
-                <input
-                  type="text"
-                  name="email"
-                  placeholder="clubs@triamudom.ac.th"
-                  value={formik.values.email}
-                  onChange={formik.handleChange}
-                  className="border-2 border-gray-300 rounded px-3 pt-2 pb-2 w-[90%] block relative left-1/2 -translate-x-1/2"
-                />
+                <p className="border-2 border-gray-300 rounded px-3 pt-2 pb-2 w-[90%] block relative left-1/2 -translate-x-1/2">
+                  {formik.values.email}
+                </p>
                 <label className="absolute top-0 -translate-y-1/2 left-[10%] text-gray-400 text-sm bg-white p-1">
                   Email
                 </label>
@@ -118,7 +115,7 @@ const RegisterPage = () => {
                     </select>
                   </div>
                 )}
-                {formik.values.type === "program" && (
+                {formik.values.type === "programs" && (
                   <div className="flex flex-col gap-2 mb-4 w-[60%]">
                     <select
                       name="subtype"
@@ -133,7 +130,7 @@ const RegisterPage = () => {
                     </select>
                   </div>
                 )}
-                {formik.values.type === "club" && (
+                {formik.values.type === "clubs" && (
                   <div className="flex flex-col gap-2 mb-4 w-[60%]">
                     <select
                       name="subtype"
@@ -165,7 +162,7 @@ const RegisterPage = () => {
                     </select>
                   </div>
                 )}
-                {formik.values.type === "organization" && (
+                {formik.values.type === "organizations" && (
                   <div className="flex flex-col gap-2 mb-4 w-[60%]">
                     <select
                       name="subtype"
