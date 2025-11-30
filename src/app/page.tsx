@@ -10,6 +10,7 @@ import MobileBrick from "@/vectors/MobileBrick";
 import ToplineLg from "@/vectors/ToplineLg";
 import LgBrick from "@/vectors/LgBrick";
 import GoogleButton from "@/components/landingPage/googleButton";
+import Pillar from "@/vectors/Pillar";
 
 export default function Home() {
   return (
@@ -21,6 +22,10 @@ export default function Home() {
       {/*TopLine lg*/}
       <div className="hidden lg:block absolute w-full h-auto -top-5 -right-3/5 z-5">
         <ToplineLg className="h-[50vh] block" />
+      </div>
+      {/**pillar */}
+      <div className="hidden lg:block absolute h-full right-0 top-0 z-25">
+        <Pillar className="h-screen block" />
       </div>
       {/*mobile brick*/}
       <div className="absolute flex items-center justify-center w-screen h-screen left-0 z-0 lg:hidden">

@@ -10,6 +10,7 @@ import NameSection from "@/components/edit/NameSection";
 import SectionBlock from "@/components/edit/SectionBox";
 import ReviewSection from "@/components/edit/ReviewSection";
 import { type dataType } from "@/constant/type";
+import InspectorDisplay from "./InspectorDisplay";
 
 type GetPageProps = {
   receivedData: dataType;
@@ -39,6 +40,7 @@ const InspectorList = ({
   link?: string;
   receivedData: dataType;
 }) => {
+  const [Toggle, setToggle] = useState(false);
   let IconComponent;
   if (icon === "program") {
     IconComponent = <ProgrammeIcon className="w-6" />;
@@ -54,30 +56,40 @@ const InspectorList = ({
             {text}
           </p>
         </div>
-        <div className="gradient-blue px-6 py-2 rounded-[20px] flex justify-center items-center text-white text-xs md:text-lg text-center hover:scale-105 transition-all cursor-pointer overflow-visible">
+        <div
+          onClick={function () {
+            setToggle(!Toggle);
+          }}
+          className="gradient-blue px-6 py-2 rounded-[20px] flex justify-center items-center text-white text-xs md:text-lg text-center hover:scale-105 transition-all cursor-pointer overflow-visible"
+        >
           ดูข้อมูลหน่วยงาน
         </div>
       </div>
-      <div className="w-[80vw] border border-[#354FB0] flex flex-col m-5 rounded-t-2xl overflow-hidden">
-        <div className="bg-[#354FB0] h-15 flex flex-row w-full">
-          <div className="flex flex-row justify-start w-full m-5 items-center">
-            <GetIcon
-              category={icon ?? "program"}
-              color="white"
-              className="w-5"
-            />
-            <p className="m-2 text-white">{text}</p>
+      {Toggle && (
+        <div className="w-[80vw] border border-[#354FB0] flex flex-col m-5 rounded-2xl overflow-hidden">
+          <div className="bg-[#354FB0] h-15 flex flex-row w-full">
+            <div className="flex flex-row justify-start w-full m-5 items-center">
+              <GetIcon
+                category={icon ?? "program"}
+                color="white"
+                className="w-5"
+              />
+              <p className="m-2 text-white">{text}</p>
+            </div>
+            <div className="flex flex-row justify-end m-5 items-center">
+              <div className="aspect-square w-6 lg:w-8 bg-[#19C57C] rounded flex items-center justify-center cursor-pointer transition-all hover:scale-110 m-2">
+                <TickIcon className="w-4 lg:w-6 " />
+              </div>
+              <div className="aspect-square w-6 lg:w-8 bg-[#F83E3E] rounded flex items-center justify-center cursor-pointer transition-all hover:scale-110 m-2">
+                <CrossIcon className="w-4  lg:w-5" />
+              </div>
+            </div>
           </div>
-          <div className="flex flex-row justify-end m-5 items-center">
-            <div className="aspect-square w-6 lg:w-8 bg-[#19C57C] rounded flex items-center justify-center cursor-pointer transition-all hover:scale-110 m-2">
-              <TickIcon className="w-4 lg:w-6 " />
-            </div>
-            <div className="aspect-square w-6 lg:w-8 bg-[#F83E3E] rounded flex items-center justify-center cursor-pointer transition-all hover:scale-110 m-2">
-              <CrossIcon className="w-4  lg:w-5" />
-            </div>
+          <div className="p-3">
+            <InspectorDisplay />
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
