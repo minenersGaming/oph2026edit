@@ -5,6 +5,7 @@ import ListedOptions from "@/components/registerPage/ListedOptions";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
 import { toast } from "react-toastify";
+import { useEffect } from "react";
 
 interface RegisterFormValues {
   email: string;
@@ -16,13 +17,9 @@ const RegisterPage = () => {
   const { data: session, isPending, error } = useSession();
   const router = useRouter();
 
-  if (isPending) return <p>Loading...</p>;
-  if (error) return <p>error...</p>;
-  if (!session) return <p>Session not found</p>;
-
   const formik = useFormik<RegisterFormValues>({
     initialValues: {
-      email: session.user.email,
+      email: "",
       type: "",
       subtype: "", //start val
     },
@@ -43,6 +40,17 @@ const RegisterPage = () => {
       console.log("Form submitted:", values);
     },
   });
+
+  // Update email when session is loaded
+  useEffect(() => {
+    if (session?.user?.email) {
+      formik.setFieldValue("email", session.user.email);
+    }
+  }, [session]);
+
+  if (isPending) return <p>Loading...</p>;
+  if (error) return <p>error...</p>;
+  if (!session) return <p>Session not found</p>;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

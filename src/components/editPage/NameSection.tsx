@@ -112,11 +112,60 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
             accept="image/*"
             onChange={handleFileChange}
           />
-          <img
-            className={Object.img}
-            src={preview}
-            onClick={handleImgOnclick}
-          ></img>
+          {preview ? (
+            <div className={Object.img + "relative overflow-hidden "}>
+              <img
+                className="w-full h-auto aspect-square "
+                src={preview}
+                onClick={handleImgOnclick}
+              ></img>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="white"
+                className="absolute top-1/2 left-1/2 w-[6vw] h-[6vw] -translate-x-1/2 -translate-y-11"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+              <p className="absolute whitespace-nowrap top-1/2 left-1/2 text-white text-md -translate-x-1/2 translate-y-13 text-center">
+                คลิกเพื่ออัปโหลด
+              </p>
+            </div>
+          ) : (
+            <div
+              className={
+                Object.img +
+                " bg-gray-400 relative flex items-center justify-center"
+              }
+            >
+              {/* Centered SVG */}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="white"
+                className="w-[6vw] h-[6vw]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+
+              {/* Text below SVG */}
+              <p className="absolute top-[70%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-white text-md text-center">
+                คลิกเพื่ออัปโหลด
+              </p>
+            </div>
+          )}
           <div className={Object.whiteLine} />
 
           <div className={`${Containter.textBox} flex-1`}>

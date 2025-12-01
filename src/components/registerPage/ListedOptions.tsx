@@ -1,7 +1,7 @@
 import { AllData } from "@/lib/data";
 
 const ListedOptions = ({ Category }: { Category: string }) => {
-  let slicedData = {};
+  let slicedData: Record<string, string> = {};
   if (Category == "Programs") {
     slicedData = AllData.Programs;
   } else if (Category == "Clubs") {

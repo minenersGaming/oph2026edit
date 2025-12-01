@@ -152,17 +152,15 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
               </p>
             </div>
           ) : (
-            <div
-              className={`flex flex-col justify-center items-center text-gray-600 text-center ${sectionClass.img}`}
-            >
-              {/* Replace this with your icon if you want */}
+            <div className=" md:w-[70%] shrink-0 relative ">
+              <div className={` text-gray-600 ${sectionClass.img}`} />
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={2}
-                stroke="currentColor"
-                className="w-[6vw] h-[6vw] m-[2vw]"
+                stroke="white"
+                className=" z-10 absolute inset-0 m-auto w-[6vw] h-[6vw] "
               >
                 <path
                   strokeLinecap="round"
@@ -170,7 +168,9 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
                   d="M12 4v16m8-8H4"
                 />
               </svg>
-              <p className="text-md">คลิกเพื่ออัปโหลด</p>
+              <p className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[200%] z-10 text-white text-md">
+                คลิกเพื่ออัปโหลด
+              </p>
             </div>
           )}
         </div>

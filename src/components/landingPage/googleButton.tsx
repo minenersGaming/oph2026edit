@@ -13,12 +13,10 @@ export default function GoogleButton() {
       provider: "google",
       callbackURL: "/register",
     });
-    toast.success("Logged in successfully!");
   };
 
   const navigates = () => {
     router.push("/register");
-    toast.success("Logged in successfully!");
   };
   if (isPending) return <p>Loading...</p>;
 
