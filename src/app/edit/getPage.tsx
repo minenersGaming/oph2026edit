@@ -17,6 +17,7 @@ import { toast } from "react-toastify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { uploadAllImg } from "@/components/editPage/UpLoadAllImg";
 /**
  * refreash when submit
  *
@@ -31,7 +32,7 @@ const container = {
     " lg:my-20 lg:mx-auto lg:w-[90%] ",
   //edit weight sm,md,lg
   InnerBox:
-    " flex flex-col border " +
+    " flex flex-col " +
     " my-7 w-[90%] mx-auto " +
     " md:my-15 md:mx-auto md:w-[80%] " +
     " lg:my-15 lg:mx-auto lg:w-[70%] ",
@@ -42,19 +43,8 @@ const item = {
   Arrow: "w-6 pr-1 h-auto " + " md:w-[5.3vw]  md:pr-2.5 " + " lg:w-[3vw] ",
 };
 
-//small fix size??? or w-full?
-
 type GetPageProps = {
   receivedData: gifted | program | club | organization;
-};
-
-const fetchDocument = async (type: string, key: string) => {
-  const res = await fetch(`/api/doc/getDocument?type=${type}&key=${key}`);
-  if (!res.ok) {
-    throw new Error("Failed to fetch document");
-  }
-  const json = await res.json();
-  return json.data as organization;
 };
 
 const getInitialValues = (data: gifted | club | organization | program) => {
@@ -120,8 +110,6 @@ const check_empty = (values: dataType): boolean => {
   }
 
   for (let i = 0; i < values.reviews.length; i++) {
-    console.log(i);
-
     if (
       values.reviews[i].profile === "" ||
       values.reviews[i].nick === "" ||
@@ -133,7 +121,6 @@ const check_empty = (values: dataType): boolean => {
     }
   }
   console.log(values);
-
   return false;
 };
 
@@ -242,10 +229,15 @@ export default function GetPage({ receivedData }: GetPageProps) {
   const formik = useFormik({
     initialValues: getInitialValues(receivedData),
     enableReinitialize: false, //need to edit
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       const hasEmptyFields = check_empty(values);
       if (hasEmptyFields) return;
-      submitMutation.mutate(values);
+      const uploadedData = await uploadAllImg(values);
+      if (!uploadedData) {
+        toast.error("เกิดข้อผิดพลาดในการอัปโหลดรูปภาพ");
+        throw new Error("can't upload img");
+      }
+      submitMutation.mutate(uploadedData);
     },
   });
   //need more edit
@@ -291,7 +283,7 @@ export default function GetPage({ receivedData }: GetPageProps) {
     <>
       <div className={container.OuterBox}>
         {/* ย้อนหลับ button */}
-        <div className=" border flex w-full justify-start items-center">
+        <div className=" flex w-full justify-start items-center">
           <div
             onClick={handleBack}
             className=" flex transition-all hover:scale-110 "
@@ -300,7 +292,7 @@ export default function GetPage({ receivedData }: GetPageProps) {
             <p className={item.h1 + " w-fit "}>ย้อนกลับ</p>
           </div>
         </div>
-        <div className="w-full border">
+        <div className="w-full">
           <FormikProvider value={formik}>
             <form onSubmit={formik.handleSubmit}>
               <TopSection status={receivedData.status} />
