@@ -3,6 +3,7 @@
 import EditIcon from "@/vectors/EditIcon";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
+import LoadingPage from "@/components/LoadingPage";
 import type {
   Groups,
   club,
@@ -44,9 +45,24 @@ const Page = () => {
     queryKey: ["getData", type, id],
     queryFn: async () => await getData(type, id),
   });
-  if (isPending) return "Loading...";
-
-  if (error) return "An error has occurred: " + error.message;
+  if (isPending)
+    return (
+      <LoadingPage
+        top="Loading.."
+        text="กำลังโหลดข้อมูล"
+        from="#042284"
+        to="#354FB0"
+      />
+    );
+  if (error)
+    return (
+      <LoadingPage
+        top="ERROR!"
+        text={`เกิดข้อผิดพลาดในการแสดงข้อมูล (${error.message})`}
+        from="#042284"
+        to="#042284"
+      />
+    );
 
   const handleOnclick = () => {
     const routeMap = {
