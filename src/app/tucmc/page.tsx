@@ -11,6 +11,7 @@ import type {
 } from "@/constant/type";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import LoadingPage from "@/components/LoadingPage";
 
 const statuses: Status[] = ["failed", "pending", "passed"];
 const statusDisplay: Record<Status, { text: string; color: string }> = {
@@ -36,8 +37,24 @@ const TUCMC = () => {
     queryFn: () => getStatusList(status),
     staleTime: 1000 * 60 * 5, //5 min keep old data
   });
-  if (isPending) return "Loading...";
-  if (error) return "An error has occurred: " + error.message;
+  if (isPending)
+    return (
+      <LoadingPage
+        top="Loading.."
+        text="กำลังโหลดข้อมูล"
+        from="#042284"
+        to="#354FB0"
+      />
+    );
+  if (error)
+    return (
+      <LoadingPage
+        top="ERROR!"
+        text={`เกิดข้อผิดพลาดในการแสดงข้อมูล (${error.message})`}
+        from="#042284"
+        to="#042284"
+      />
+    );
 
   const display = statusDisplay[status];
   return (
@@ -52,7 +69,7 @@ const TUCMC = () => {
               <div className="mx-2 " style={{ color: display.color }}>
                 ⬤
               </div>
-              <p className="w-screen">หน่วยงานที่มีสถาน{display.text}</p>
+              <p className="w-screen">หน่วยงานที่มีสถานะ{display.text}</p>
             </div>
             <div className="relative">
               <MenuIcon
