@@ -85,7 +85,7 @@ const RegisterPage = () => {
           <div>
             <form onSubmit={handleSubmit}>
               <div className="relative w-full">
-                <p className="border-2 border-gray-300 rounded px-3 pt-2 pb-2 w-[90%] block relative left-1/2 -translate-x-1/2">
+                <p className="border-2 border-gray-300 rounded px-3 pt-2 pb-2 w-[90%] block relative left-1/2 -translate-x-1/2 cursor-not-allowed">
                   {formik.values.email}
                 </p>
                 <label className="absolute top-0 -translate-y-1/2 left-[10%] text-gray-400 text-sm bg-white p-1">

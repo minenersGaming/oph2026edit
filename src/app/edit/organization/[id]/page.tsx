@@ -25,15 +25,7 @@ export default function GiftedEdit() {
     queryFn: () => fetchDocument("organizations", id as string),
   });
 
-  if (isLoading)
-    return (
-      <LoadingPage
-        top="Loading.."
-        text="กำลังโหลดข้อมูล"
-        from="#042284"
-        to="#354FB0"
-      />
-    );
+  if (isLoading) return <LoadingPage top="Loading..." text="กำลังโหลดข้อมูล" />;
   if (error)
     return (
       <LoadingPage

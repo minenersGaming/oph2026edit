@@ -33,7 +33,7 @@ const Delete: FC<DeleteProps> = ({ className, onClick }) => {
           width="64"
           height="64"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
+          colorInterpolationFilters="sRGB"
         >
           <feFlood flood-opacity="0" result="BackgroundImageFix" />
           <feColorMatrix

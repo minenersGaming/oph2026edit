@@ -28,8 +28,8 @@ const LightRegister: FC<{ className?: string }> = ({ className }) => {
           y2="1402.75"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" stop-opacity="0.74" />
-          <stop offset="1" stop-color="#F3E19D" stop-opacity="0" />
+          <stop stopColor="#F4F2C4" stopOpacity="0.74" />
+          <stop offset="1" stopColor="#F3E19D" stopOpacity="0" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_1904_1379"
@@ -39,8 +39,8 @@ const LightRegister: FC<{ className?: string }> = ({ className }) => {
           y2="1557.93"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#F4F2C4" stop-opacity="0.68" />
-          <stop offset="1" stop-color="#FAD1CF" stop-opacity="0" />
+          <stop stopColor="#F4F2C4" stopOpacity="0.68" />
+          <stop offset="1" stopColor="#FAD1CF" stopOpacity="0" />
         </linearGradient>
       </defs>
     </svg>

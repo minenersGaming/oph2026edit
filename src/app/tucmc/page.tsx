@@ -29,7 +29,7 @@ const getStatusList = async (status: Status) => {
 };
 
 const TUCMC = () => {
-  const [status, setStatus] = useState<Status>("failed");
+  const [status, setStatus] = useState<Status>("pending");
   const [showDropdown, setShowDropdown] = useState(false);
 
   const { isPending, error, data } = useQuery({
@@ -37,22 +37,12 @@ const TUCMC = () => {
     queryFn: () => getStatusList(status),
     staleTime: 1000 * 60 * 5, //5 min keep old data
   });
-  if (isPending)
-    return (
-      <LoadingPage
-        top="Loading.."
-        text="กำลังโหลดข้อมูล"
-        from="#042284"
-        to="#354FB0"
-      />
-    );
+  if (isPending) return <LoadingPage top="Loading..." text="กำลังโหลดข้อมูล" />;
   if (error)
     return (
       <LoadingPage
         top="ERROR!"
         text={`เกิดข้อผิดพลาดในการแสดงข้อมูล (${error.message})`}
-        from="#042284"
-        to="#042284"
       />
     );
 
@@ -69,25 +59,30 @@ const TUCMC = () => {
               <div className="mx-2 " style={{ color: display.color }}>
                 ⬤
               </div>
-              <p className="w-screen">หน่วยงานที่มีสถานะ{display.text}</p>
+              <p className="w-auto">หน่วยงานที่มีสถานะ{display.text}</p>
             </div>
-            <div className="relative">
+            <div className=" relative ">
               <MenuIcon
                 onClick={() => setShowDropdown(!showDropdown)}
                 className="h-8 hover:scale-105 transition-all"
               />
               {showDropdown && (
-                <div className="absolute right-0 mt-2 bg-white border rounded shadow-lg z-50">
+                <div className="absolute right-0 mt-2 bg-white border rounded shadow-lg z-50 w-50">
                   {statuses.map((s) => (
                     <div
                       key={s}
-                      className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                      className={
+                        "transition px-4 py-2 hover:bg-gray-100 cursor-pointer hover:font-bold text-[" +
+                        statusDisplay[s].color +
+                        "]"
+                      }
                       onClick={() => {
                         setStatus(s);
                         setShowDropdown(false);
+                        console.log(data);
                       }}
                     >
-                      {s}
+                      {statusDisplay[s].text}
                     </div>
                   ))}
                 </div>
@@ -99,9 +94,22 @@ const TUCMC = () => {
         </div>
         <div>
           <div className="flex flex-col w-screen justify-center mb-10 ">
-            {data?.map((item: club | organization | program | gifted) => (
-              <InspectorList receivedData={item} />
-            ))}
+            {isPending ? (
+              <LoadingPage top="Loading..." text="กำลังโหลดข้อมูล" />
+            ) : error ? (
+              <LoadingPage
+                top="ERROR!"
+                text={`เกิดข้อผิดพลาดในการแสดงข้อมูล (${error.message})`}
+              />
+            ) : data.length > 0 ? (
+              data?.map((item: club | organization | program | gifted) => (
+                <InspectorList receivedData={item} />
+              ))
+            ) : (
+              <div className="flex w-screen h-20 justify-center items-center text-gray-500">
+                ไม่พบหน่วยงานตามตัวกรองที่ระบุ
+              </div>
+            )}
           </div>
         </div>
       </div>

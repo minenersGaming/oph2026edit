@@ -11,7 +11,7 @@ export async function PUT(req: NextRequest) {
 
     if (!type || !key) {
       return NextResponse.json(
-        { ok:false, reason:"Missing type or key"},
+        { ok: false, reason: "Missing type or key" },
         { status: 400 }
       );
     }
@@ -22,55 +22,52 @@ export async function PUT(req: NextRequest) {
     switch (type) {
       case "gifted":
         updated = await prisma.gifted.update({
-          where: {  key: key },
+          where: { key: key },
           data,
         });
         break;
 
       case "clubs":
         updated = await prisma.club.update({
-          where: {  key: key },
+          where: { key: key },
           data,
         });
         break;
 
       case "organizations":
         updated = await prisma.organization.update({
-          where: {  key: key },
+          where: { key: key },
           data,
         });
         break;
 
       case "programs":
         updated = await prisma.program.update({
-          where: {  key: key },
+          where: { key: key },
           data,
         });
         break;
 
       default:
         return NextResponse.json(
-          { ok:false, reason: "Invalid type provided" },
+          { ok: false, reason: "Invalid type provided" },
           { status: 400 }
         );
     }
 
     if (!updated) {
       return NextResponse.json(
-        { ok:false, reason: "No document found with this key" },
+        { ok: false, reason: "No document found with this key" },
         { status: 404 }
       );
     }
 
     return NextResponse.json(
-      { ok:true, reason: `Document updated successfully update`},
+      { ok: true, reason: `Document updated successfully` },
       { status: 200 }
     );
   } catch (error) {
     console.error(error);
-    return NextResponse.json(
-      { ok:false, reason: error },
-      { status: 500 }
-    );
+    return NextResponse.json({ ok: false, reason: error }, { status: 500 });
   }
 }

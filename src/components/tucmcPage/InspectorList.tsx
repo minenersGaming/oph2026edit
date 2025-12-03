@@ -104,7 +104,7 @@ const InspectorList = ({ receivedData }: GetPageProps) => {
           className="gradient-blue px-6 py-2 rounded-[20px] flex justify-center items-center text-white text-xs md:text-lg text-center hover:scale-105 transition-all cursor-pointer overflow-visible"
         >
           <p className="cursor-pointer">
-            {Toggle ? "ปิดข้อมูลหน่วยงาน" : "ดูข้อมูลหน่วยงาน"}
+            {Toggle ? "ซ่อนข้อมูลหน่วยงาน" : "ดูข้อมูลหน่วยงาน"}
           </p>
         </div>
       </div>

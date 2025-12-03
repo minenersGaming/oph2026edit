@@ -105,7 +105,7 @@ const check_empty = (values: dataType): boolean => {
     }
   }
   if (values.reviews.length < 1) {
-    toast.error("กรุณาใส่reviewอย่างน้อย1คน");
+    toast.error("กรุณาใส่ review อย่างน้อย 1 คน");
     return true;
   }
 
@@ -116,7 +116,7 @@ const check_empty = (values: dataType): boolean => {
       values.reviews[i].gen === "" ||
       values.reviews[i].content === ""
     ) {
-      toast.error("กรุณากรอกข้อมูลreview ให้ครบถ้วน");
+      toast.error("กรุณากรอกข้อมูล review ให้ครบถ้วน");
       return true;
     }
   }
@@ -282,11 +282,11 @@ export default function GetPage({ receivedData }: GetPageProps) {
   return (
     <>
       <div className={container.OuterBox}>
-        {/* ย้อนหลับ button */}
+        {/* ย้อนกลับ button */}
         <div className=" flex w-full justify-start items-center">
           <div
             onClick={handleBack}
-            className=" flex transition-all hover:scale-110 "
+            className="items-center flex transition-all hover:scale-110 "
           >
             <BackArrow className={item.Arrow} />
             <p className={item.h1 + " w-fit "}>ย้อนกลับ</p>

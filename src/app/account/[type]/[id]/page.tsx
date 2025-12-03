@@ -45,15 +45,7 @@ const Page = () => {
     queryKey: ["getData", type, id],
     queryFn: async () => await getData(type, id),
   });
-  if (isPending)
-    return (
-      <LoadingPage
-        top="Loading.."
-        text="กำลังโหลดข้อมูล"
-        from="#042284"
-        to="#354FB0"
-      />
-    );
+  if (isPending) return <LoadingPage top="Loading..." text="กำลังโหลดข้อมูล" />;
   if (error)
     return (
       <LoadingPage
