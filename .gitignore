@@ -60,3 +60,4 @@ dev-dist
 .open-next
 
 src/data
+generated/prisma

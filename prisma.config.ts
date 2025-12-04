@@ -1,16 +1,12 @@
-import path from "node:path";
 import 'dotenv/config'
-import type { PrismaConfig } from "prisma";
-import dotenv from "dotenv";
+import { defineConfig, env } from "prisma/config";
 
-dotenv.config({
-	path: "../../apps/web/.env",
-});
-
-export default {
-	schema: path.join("prisma", "schema"),
+export default defineConfig({
 	migrations: {
-		path: path.join("prisma", "migrations"),
+		path: 'prisma/migrations',
 	},
-} satisfies PrismaConfig;
-
+	engine: "classic",
+	datasource: {
+		url: env("DATABASE_URL")!,
+	}
+})
