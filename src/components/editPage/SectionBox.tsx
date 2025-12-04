@@ -27,7 +27,7 @@ const sectionClass = {
     " lg:gap-[3vw] ",
   header: " block md:hidden " + h2,
   img:
-    " aspect-[509/307] shrink-0 w-full rounded-md bg-gray-300 shadow-sm  -white cursor-pointer " +
+    " aspect-[509/307] shrink-0 w-full rounded-md bg-gray-300 shadow-sm-white cursor-pointer " +
     " md:w-full md:rounded-[23px] md:shadow-md " +
     " lg:w-full lg:rounded-[23px] ",
   descriptionContainer: " flex w-full " + " mt-1 mb-3 ",

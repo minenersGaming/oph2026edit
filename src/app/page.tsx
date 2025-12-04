@@ -59,14 +59,7 @@ export default function Home() {
   }, [user, isError, router]);
 
   if (isPending || isLoading)
-    return (
-      <LoadingPage
-        top="Loading.."
-        text="กำลังโหลดข้อมูลuser"
-        from="#042284"
-        to="#354FB0"
-      />
-    );
+    return <LoadingPage top="Loading.." text="กำลังโหลดข้อมูลuser" />;
 
   const handleLogin = async () => {
     await signIn.social({

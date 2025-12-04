@@ -72,8 +72,8 @@ const ClubsIcon: FC<{
           y2="8.57157"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0C453E" />
-          <stop offset="1" stop-color="#15786C" />
+          <stop stopColor="#0C453E" />
+          <stop offset="1" stopColor="#15786C" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_1105_2956"
@@ -83,8 +83,8 @@ const ClubsIcon: FC<{
           y2="2.26407"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_1105_2956"
@@ -94,8 +94,8 @@ const ClubsIcon: FC<{
           y2="8.57157"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0C453E" />
-          <stop offset="1" stop-color="#15786C" />
+          <stop stopColor="#0C453E" />
+          <stop offset="1" stopColor="#15786C" />
         </linearGradient>
         <linearGradient
           id="paint3_linear_1105_2956"
@@ -105,8 +105,8 @@ const ClubsIcon: FC<{
           y2="2.26407"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint4_linear_1105_2956"
@@ -116,8 +116,8 @@ const ClubsIcon: FC<{
           y2="17.7141"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0C453E" />
-          <stop offset="1" stop-color="#15786C" />
+          <stop stopColor="#0C453E" />
+          <stop offset="1" stopColor="#15786C" />
         </linearGradient>
         <linearGradient
           id="paint5_linear_1105_2956"
@@ -127,8 +127,8 @@ const ClubsIcon: FC<{
           y2="11.4066"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint6_linear_1105_2956"
@@ -138,8 +138,8 @@ const ClubsIcon: FC<{
           y2="21.4204"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0C453E" />
-          <stop offset="1" stop-color="#15786C" />
+          <stop stopColor="#0C453E" />
+          <stop offset="1" stopColor="#15786C" />
         </linearGradient>
         <linearGradient
           id="paint7_linear_1105_2956"
@@ -149,8 +149,8 @@ const ClubsIcon: FC<{
           y2="14.1159"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint8_linear_1105_2956"
@@ -160,8 +160,8 @@ const ClubsIcon: FC<{
           y2="21.4204"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0C453E" />
-          <stop offset="1" stop-color="#15786C" />
+          <stop stopColor="#0C453E" />
+          <stop offset="1" stopColor="#15786C" />
         </linearGradient>
         <linearGradient
           id="paint9_linear_1105_2956"
@@ -171,8 +171,8 @@ const ClubsIcon: FC<{
           y2="14.1159"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
         <linearGradient
           id="paint10_linear_1105_2956"
@@ -182,8 +182,8 @@ const ClubsIcon: FC<{
           y2="31.4642"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#0C453E" />
-          <stop offset="1" stop-color="#15786C" />
+          <stop stopColor="#0C453E" />
+          <stop offset="1" stopColor="#15786C" />
         </linearGradient>
         <linearGradient
           id="paint11_linear_1105_2956"
@@ -193,8 +193,8 @@ const ClubsIcon: FC<{
           y2="25.247"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#354FB0" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#354FB0" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
       </defs>
     </svg>

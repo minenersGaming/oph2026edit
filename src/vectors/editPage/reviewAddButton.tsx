@@ -44,9 +44,9 @@ const ReviewAddButton: FC<ReviewAddButtonProps> = ({ className, onClick }) => {
           y2="108.5"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#ADDB64" />
-          <stop offset="0.45" stop-color="#15786C" />
-          <stop offset="1" stop-color="#0C453E" />
+          <stop stopColor="#ADDB64" />
+          <stop offset="0.45" stopColor="#15786C" />
+          <stop offset="1" stopColor="#0C453E" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_1113_6004"
@@ -56,9 +56,9 @@ const ReviewAddButton: FC<ReviewAddButtonProps> = ({ className, onClick }) => {
           y2="165.325"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#467BCA" />
-          <stop offset="0.46954" stop-color="#354FB0" />
-          <stop offset="1" stop-color="#042284" />
+          <stop stopColor="#467BCA" />
+          <stop offset="0.46954" stopColor="#354FB0" />
+          <stop offset="1" stopColor="#042284" />
         </linearGradient>
       </defs>
     </svg>

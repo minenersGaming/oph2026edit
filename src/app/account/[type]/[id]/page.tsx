@@ -49,23 +49,13 @@ const Page = () => {
     queryFn: async () => await getData(type, id),
   });
 
-  if (isPending)
-    return (
-      <LoadingPage
-        top="Loading.."
-        text="กำลังโหลดข้อมูล"
-        from="#042284"
-        to="#354FB0"
-      />
-    );
+  if (isPending) return <LoadingPage top="Loading..." text="กำลังโหลดข้อมูล" />;
 
   if (error)
     return (
       <LoadingPage
         top="ERROR!"
         text={`เกิดข้อผิดพลาดในการแสดงข้อมูล (${error.message})`}
-        from="#042284"
-        to="#042284"
       />
     );
 

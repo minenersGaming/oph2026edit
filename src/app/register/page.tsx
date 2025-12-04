@@ -7,6 +7,7 @@ import { useSession } from "@/lib/auth-client";
 import { toast } from "react-toastify";
 import { useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
+import LoadingPage from "@/components/LoadingPage";
 
 interface RegisterFormValues {
   email: string;
@@ -71,9 +72,21 @@ const RegisterPage = () => {
     }
   }, [session]);
 
-  if (isPending) return <p>Loading...</p>;
-  if (error) return <p>error...</p>;
-  if (!session) return <p>Session not found</p>;
+  if (isPending) return <LoadingPage top="Loading..." text="กำลังโหลดข้อมูล" />;
+  if (error)
+    return (
+      <LoadingPage
+        top="ERROR!"
+        text={`เกิดข้อผิดพลาดในการแสดงข้อมูล (${error.message})`}
+      />
+    );
+  if (!session)
+    return (
+      <LoadingPage
+        top="ERROR!"
+        text={`เกิดข้อผิดพลาดในการlogin โปรดloginใหม่อีกครั้ง`}
+      />
+    );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,7 +121,7 @@ const RegisterPage = () => {
           <div>
             <form onSubmit={handleSubmit}>
               <div className="relative w-full">
-                <p className="border-2 border-gray-300 rounded px-3 pt-2 pb-2 w-[90%] block relative left-1/2 -translate-x-1/2">
+                <p className="border-2 border-gray-300 rounded px-3 pt-2 pb-2 w-[90%] block relative left-1/2 -translate-x-1/2 cursor-not-allowed">
                   {formik.values.email}
                 </p>
                 <label className="absolute top-0 -translate-y-1/2 left-[10%] text-gray-400 text-sm bg-white p-1">
