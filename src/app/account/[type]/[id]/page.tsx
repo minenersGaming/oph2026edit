@@ -70,9 +70,9 @@ const Page = () => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
+    <div className="flex flex-col items-center justify-center h-screen space-y-3">
       <p className="">ข้อมูลหน่วยงาน</p>
-      <div className="flex flex-col items-center justify-center mt-4">
+      <div className="flex flex-col items-center justify-center">
         <p className="bg-clip-text text-transparent font-bold bg-linear-to-r from-[#4A9FEE] via-[#354FB0] to-[#042284] text-3xl lg:text-4xl">
           {data.thainame}
         </p>
@@ -81,13 +81,13 @@ const Page = () => {
       </div>
       <div
         onClick={handleOnclick}
-        className="gap-2 gradient-blue rounded-full w-45 h-5 flex flex-row justify-center items-center px-5 py-4 mt-4 cursor-pointer hover:scale-105 transition-all"
+        className="gap-2 gradient-blue rounded-full flex flex-row justify-center items-center px-20 py-1 cursor-pointer hover:scale-105 transition-all"
       >
-        <p className="text-white">แก้ไข</p>
+        <p className="text-white text-xl">แก้ไข</p>
         <EditIcon className="w-3 mx-1" />
       </div>
-      <div className="flex flex-row items-center jusitfy-evenly mt-2">
-        <p>สถานะ : </p>
+      <div className="flex items-center text-lg mt-2">
+        <p>สถานะ :</p>
         <div
           className="w-3 h-3 rounded-full mx-1"
           style={{ backgroundColor: statusDisplay[data.status].color }}
@@ -96,7 +96,7 @@ const Page = () => {
           {statusDisplay[data.status].text}
         </p>
       </div>
-      <div className="flex flex-col justify-center items-center mt-6 text-center">
+      <div className="flex flex-col justify-center items-center text-center">
         <p className="text-xl">แก้ไขข้อมูลหน่วยงาน</p>
         <p className="text-gray-500">ข้อมูลจะแสดงผลในหน้าเว็บไซต์</p>
       </div>

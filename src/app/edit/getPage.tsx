@@ -282,7 +282,7 @@ export default function GetPage({ receivedData }: GetPageProps) {
     <>
       <div className={container.OuterBox}>
         {/* ย้อนกลับ button */}
-        <div className=" flex w-full justify-start items-center">
+        <div className=" flex w-full justify-start items-center cursor-pointer">
           <div
             onClick={handleBack}
             className="items-center flex transition-all hover:scale-110 "

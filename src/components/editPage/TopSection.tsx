@@ -23,30 +23,34 @@ const item = {
 };
 
 const TopSection = ({ status }: InputDataType) => {
-  const handlePreview = () => {
-    alert("Previewยังไม่พร้อมใช้งาน");
-  };
+  // const handlePreview = () => {
+  //   alert("Previewยังไม่พร้อมใช้งาน");
+  // };
   const display = statusDisplay[status];
   return (
     <>
       {/*top box*/}
-      <div className=" flex w-full">
+      <div className="flex w-full justify-between">
         {/* status box */}
-        <div className="flex justify-start items-center flex-1 ">
+        <div className="flex items-center">
           <p className={"pr-1 md:pr-2.5 text-[#354FB0] " + item.h2}>
             {"สถานะ :"}
           </p>
+          <div
+          className="w-6 h-6 rounded-full mr-2"
+          style={{ backgroundColor: statusDisplay[status].color }}
+        ></div>
           <p
             className={"text-[#354FB0] " + item.h2}
             style={{ color: display.color }}
           >
-            {`⬤ ${display.text}`}
+            {` ${display.text}`}
           </p>
 
           {/* preview & ส่งการแก้ไข box */}
         </div>
 
-        <div
+        {/* <div
           className={
             " gradient-blue " +
             item.button +
@@ -64,7 +68,7 @@ const TopSection = ({ status }: InputDataType) => {
           >
             <p className={" gradient-text-blue " + item.h2}>preview</p>
           </div>
-        </div>
+        </div> */}
         <button
           type="submit"
           className={

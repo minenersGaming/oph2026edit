@@ -10,6 +10,7 @@ import type { dataType } from "@/constant/type";
 import { toast } from "react-toastify";
 import dynamic from "next/dynamic";
 import "react-quill-new/dist/quill.snow.css";
+import Image from "next/image";
 
 const ReactQuillNew = dynamic(() => import("react-quill-new"), {
   ssr: false,
@@ -77,6 +78,39 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
     fileInputRef.current?.click();
   };
 
+  function AddImage() {
+    return (
+      <div>
+        <input
+          type="file"
+          ref={fileInputRef}
+          className="hidden z-20"
+          accept="image/*"
+          onChange={handleFileChange}
+        />
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center z-10">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={2}
+            stroke="white"
+            className="absolute inset-0 m-auto w-[6vw] h-[6vw] "
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 4v16m8-8H4"
+            />
+          </svg>
+          <p className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[200%] z-10 text-white text-md">
+            คลิกเพื่ออัปโหลด
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -121,61 +155,28 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
             <HeaderSection data={{ type, section: index }} />
           </div>
 
-          <input
-            type="file"
-            ref={fileInputRef}
-            className="hidden"
-            accept="image/*"
-            onChange={handleFileChange}
-          />
           {values.section[index].captureimg ? (
-            <div className=" md:w-[70%] shrink-0 relative ">
+            <div
+              className="md:w-[70%] shrink-0 relative group cursor-pointer"
+              onClick={handleImgOnclick}
+            >
+              {/* Image */}
               <img
+                alt="รูปภาพกิจกรรม"
                 src={preview}
                 className={sectionClass.img}
-                onClick={handleImgOnclick}
               />
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="white"
-                className=" z-10 absolute inset-0 m-auto w-[6vw] h-[6vw] "
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 4v16m8-8H4"
-                />
-              </svg>
-              <p className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[200%] z-10 text-white text-md">
-                คลิกเพื่ออัปโหลด
-              </p>
+              <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30  transition-opacity duration-300 pointer-events-none" />
+              <AddImage />
             </div>
           ) : (
-            <div className=" md:w-[70%] shrink-0 relative ">
+            <div className="md:w-[70%] shrink-0 relative group cursor-pointer">
               <div
-                className={` text-gray-600 ${sectionClass.img}`}
+                className={`text-gray-600 ${sectionClass.img}`}
                 onClick={handleImgOnclick}
               />
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="white"
-                className=" z-10 absolute inset-0 m-auto w-[6vw] h-[6vw] "
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 4v16m8-8H4"
-                />
-              </svg>
-              <p className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[200%] z-10 text-white text-md">
-                คลิกเพื่ออัปโหลด
-              </p>
+              <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30  transition-opacity duration-300 pointer-events-none" />
+              <AddImage />
             </div>
           )}
         </div>
@@ -188,7 +189,7 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
           <div className="w-full md:w-[70%] flex justify-center items-center">
             <Field
               type="text"
-              placeholder="ภาพบรรยากาศในชมรม"
+              placeholder="ภาพบรรยากาศกิจกรรม"
               name={`section[${index}].descimg`}
               className={sectionClass.description}
               innerRef={descriptionRef}

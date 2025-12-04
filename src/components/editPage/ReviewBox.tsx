@@ -115,55 +115,65 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
               onChange={handleFileChange}
             />
             {preview ? (
-              <div className={item.img + "relative overflow-hidden "}>
+              <div
+                className={
+                  item.img + "relative overflow-hidden cursor-pointer group"
+                }
+              >
+              <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30  transition-opacity duration-300 pointer-events-none" />
                 <img
                   className="w-full h-auto aspect-square "
                   src={preview}
                   onClick={handleImgClick}
                 ></img>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="white"
-                  className="absolute top-1/2 left-1/2 w-[6vw] h-[6vw] -translate-x-1/2 -translate-y-1/2"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center z-10">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2}
+                    stroke="white"
+                    className="absolute top-1/2 left-1/2 w-[6vw] h-[6vw] -translate-x-1/2 -translate-y-1/2"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M12 4v16m8-8H4"
+                    />
+                  </svg>
+                </div>
               </div>
             ) : (
               <div
                 className={
                   item.img +
-                  " bg-gray-400 relative flex items-center justify-center"
+                  " bg-gray-400 relative flex items-center justify-center cursor-pointer group"
                 }
                 onClick={handleImgClick}
               >
+              <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30  transition-opacity duration-300 pointer-events-none" />
                 {/* Centered SVG */}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="white"
-                  className="w-[6vw] h-[6vw]"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center z-10">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2}
+                    stroke="white"
+                    className="w-[6vw] h-[6vw]"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M12 4v16m8-8H4"
+                    />
+                  </svg>
 
-                {/* Text below SVG */}
-                <p className=" whitespace-nowrap absolute top-[70%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-white text-[1.2vw]  text-center">
-                  คลิกเพื่ออัปโหลด
-                </p>
+                  {/* Text below SVG */}
+                  <p className=" whitespace-nowrap absolute top-[70%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-white text-[1.2vw] mt-3 text-center">
+                    คลิกเพื่ออัปโหลด
+                  </p>
+                </div>
               </div>
             )}
 
