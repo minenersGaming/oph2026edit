@@ -23,9 +23,7 @@ const getData = async (
   type: Groups,
   id: string
 ): Promise<club | organization | program | gifted> => {
-  const res = await fetch(
-    `http://localhost:3000/api/doc/getDocument?type=${type}&key=${id}`
-  );
+  const res = await fetch(`/api/doc/getDocument?type=${type}&key=${id}`);
   console.log([type, id]);
 
   const json = await res.json();

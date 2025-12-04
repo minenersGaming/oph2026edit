@@ -7,16 +7,14 @@ import type { FormikProps } from "formik";
 import { useRef, useState, useEffect } from "react";
 import TextEditor from "./TextEditor";
 import type { dataType } from "@/constant/type";
-// x img delete icon
-
-// quill
-
+import { toast } from "react-toastify";
 import dynamic from "next/dynamic";
 import "react-quill-new/dist/quill.snow.css";
 
 const ReactQuillNew = dynamic(() => import("react-quill-new"), {
   ssr: false,
 });
+const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB limit
 
 const sectionClass = {
   section: " flex flex-col " + " mb-10 " + " ",
@@ -74,12 +72,18 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const handleImgOnclick = () => {
+    console.log("onclick");
+
     fileInputRef.current?.click();
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      if (file.size > MAX_FILE_SIZE) {
+        toast.error("ขนาดไฟล์ภาพต้องไม่เกิน 2 MB");
+        return;
+      }
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result as string); // preview image
@@ -151,7 +155,10 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
             </div>
           ) : (
             <div className=" md:w-[70%] shrink-0 relative ">
-              <div className={` text-gray-600 ${sectionClass.img}`} />
+              <div
+                className={` text-gray-600 ${sectionClass.img}`}
+                onClick={handleImgOnclick}
+              />
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"

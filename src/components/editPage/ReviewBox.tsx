@@ -5,6 +5,9 @@ import { useRef, useState, useEffect } from "react";
 import { useFormikContext, Field } from "formik";
 import Pencil from "@/vectors/editPage/pencil";
 import TextEditor from "./TextEditor";
+import { toast } from "react-toastify";
+
+const maxSizeMB = 2;
 
 const container = {
   ImgHeaderBox:
@@ -58,6 +61,10 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      if (file.size > maxSizeMB * 1024 * 1024) {
+        toast.error(`ขนาดไฟล์ภาพต้องไม่เกิน ${maxSizeMB} MB`);
+        return;
+      }
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result as string);
@@ -107,7 +114,59 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
               ref={fileInputRef}
               onChange={handleFileChange}
             />
-            <img src={preview} className={item.img} onClick={handleImgClick} />
+            {preview ? (
+              <div className={item.img + "relative overflow-hidden "}>
+                <img
+                  className="w-full h-auto aspect-square "
+                  src={preview}
+                  onClick={handleImgClick}
+                ></img>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={2}
+                  stroke="white"
+                  className="absolute top-1/2 left-1/2 w-[6vw] h-[6vw] -translate-x-1/2 -translate-y-1/2"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 4v16m8-8H4"
+                  />
+                </svg>
+              </div>
+            ) : (
+              <div
+                className={
+                  item.img +
+                  " bg-gray-400 relative flex items-center justify-center"
+                }
+                onClick={handleImgClick}
+              >
+                {/* Centered SVG */}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={2}
+                  stroke="white"
+                  className="w-[6vw] h-[6vw]"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 4v16m8-8H4"
+                  />
+                </svg>
+
+                {/* Text below SVG */}
+                <p className=" whitespace-nowrap absolute top-[70%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-white text-[1.2vw]  text-center">
+                  คลิกเพื่ออัปโหลด
+                </p>
+              </div>
+            )}
+
             <div
               className={
                 " mt-2 flex items-center " + (i === 1 ? " justify-end " : " ")

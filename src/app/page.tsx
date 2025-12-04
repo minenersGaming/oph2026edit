@@ -19,9 +19,7 @@ import LgBrick from "@/vectors/landingPage/LgBrick";
 import Pillar from "@/vectors/landingPage/Pillar";
 
 const fetchUser = async (email: string) => {
-  const res = await fetch(
-    `http://localhost:3000/api/auth/getUser?email=${email}`
-  );
+  const res = await fetch(`/api/auth/getUser?email=${email}`);
   const result = await res.json();
   if (!result.ok) {
     console.log(result.reason);

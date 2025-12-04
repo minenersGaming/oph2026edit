@@ -93,7 +93,7 @@ const getInitialValues = (data: gifted | club | organization | program) => {
   return initialdata;
 };
 const check_empty = (values: dataType): boolean => {
-  if (values.members === "") {
+  if (values.members === "" || values.members === "0") {
     toast.error("กรุณากรอกจำนวนสมาชิกให้ครบถ้วน");
     return true;
   }

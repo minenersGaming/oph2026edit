@@ -4,6 +4,8 @@ import PencilWhite from "@/vectors/editPage/pencil_white";
 import { Field, useFormikContext } from "formik";
 import type { dataType } from "@/constant/type";
 import { useRef, useState } from "react";
+import { toast } from "react-toastify";
+const maxSizeMB = 1;
 
 const BoxImgRounded =
   " rounded-xl " + " md:rounded-[30px] " + " lg:rounded-[2vw] ";
@@ -93,6 +95,10 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       if (file) {
+        if (file.size > maxSizeMB * 1024 * 1024) {
+          toast.error(`ขนาดไฟล์ภาพต้องไม่เกิน ${maxSizeMB} MB`);
+          return;
+        }
         const reader = new FileReader();
         reader.onloadend = () => {
           setPreview(reader.result as string); // update preview
@@ -124,7 +130,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 viewBox="0 0 24 24"
                 strokeWidth={2}
                 stroke="white"
-                className="absolute top-1/2 left-1/2 w-[6vw] h-[6vw] -translate-x-1/2 -translate-y-11"
+                className="absolute top-1/2 left-1/2 w-[6vw] h-[6vw] -translate-x-1/2 -translate-y-1/2"
               >
                 <path
                   strokeLinecap="round"
@@ -132,9 +138,6 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   d="M12 4v16m8-8H4"
                 />
               </svg>
-              <p className="absolute whitespace-nowrap top-1/2 left-1/2 text-white text-md -translate-x-1/2 translate-y-13 text-center">
-                คลิกเพื่ออัปโหลด
-              </p>
             </div>
           ) : (
             <div
@@ -142,6 +145,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 Object.img +
                 " bg-gray-400 relative flex items-center justify-center"
               }
+              onClick={handleImgOnclick}
             >
               {/* Centered SVG */}
               <svg
@@ -160,7 +164,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
               </svg>
 
               {/* Text below SVG */}
-              <p className="absolute top-[70%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-white text-md text-center">
+              <p className=" whitespace-nowrap absolute top-[70%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-white text-[2vw]  text-center">
                 คลิกเพื่ออัปโหลด
               </p>
             </div>

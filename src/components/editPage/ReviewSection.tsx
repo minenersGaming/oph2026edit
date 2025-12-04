@@ -4,8 +4,6 @@ import ReviewBox from "./ReviewBox";
 import { h1 } from "@/constant/textclass";
 import type { FormikProps } from "formik";
 
-///lock ห้ามลบหมด
-
 type DataType = {
   review: review[];
   formik: FormikProps<dataType>; // pass Formik instance??? need to adjust
