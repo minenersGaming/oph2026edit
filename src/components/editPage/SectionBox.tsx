@@ -7,8 +7,6 @@ import type { FormikProps } from "formik";
 import { useRef, useState, useEffect } from "react";
 import TextEditor from "./TextEditor";
 import type { dataType } from "@/constant/type";
-import UserBlue from "@/vectors/editPage/user";
-import { limit } from "@/constant/limit";
 // x img delete icon
 
 // quill

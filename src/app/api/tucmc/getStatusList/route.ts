@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
 
     if (!status) {
       return NextResponse.json(
-        { ok:false, reason:"Missing type or key", data:null },
+        { ok:false, reason:"Missing status", data:null },
         { status: 400 }
       );
     }

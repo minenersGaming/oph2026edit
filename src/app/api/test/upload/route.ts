@@ -15,7 +15,7 @@ const uploadGifted = async() => {
     const gifted = await prisma.gifted.create({
       data: {
         key: data.key,
-        status:"",
+        status:"failed",
         tag: data.tag,
         name: data.name,
         thainame: data.thainame,
@@ -33,6 +33,7 @@ const uploadGifted = async() => {
         captureimg3: data.captureimg3,
         descimg3: data.descimg3,
         reviews: data.reviews, // Prisma should store this as JSON
+        userEmail: "",
       },
     });
     results.push(gifted);
@@ -49,7 +50,7 @@ const uploadClub = async() => {
     const club = await prisma.club.create({
       data: {
         key: data.key,
-        status:"",
+        status:"failed",
         clubKey: data.clubKey,
         tag: data.tag,
         name: data.name,
@@ -69,6 +70,7 @@ const uploadClub = async() => {
         descimg3: data.descimg3,
         logo: data.logo,
         reviews: data.reviews, // Prisma should store this as JSON
+        userEmail: "",
       },
     });
     results.push(club);
@@ -86,7 +88,7 @@ const uploadOrganization = async() => {
     const Organization = await prisma.organization.create({
       data: {
         key: data.key,
-        status:"",
+        status:"failed",
         tag: data.tag,
         name: data.name,
         thainame: data.thainame,
@@ -104,6 +106,7 @@ const uploadOrganization = async() => {
         captureimg3: data.captureimg3,
         descimg3: data.descimg3,
         reviews: data.reviews, // Prisma should store this as JSON
+        userEmail: "",
       },
     });
     results.push(Organization);
@@ -120,7 +123,7 @@ const uploadProgram = async() => {
     const Program = await prisma.program.create({
       data: {
         key: data.key,
-        status:"",
+        status:"failed",
         tag: data.tag,
         name: data.name,
         thainame: data.thainame,
@@ -138,6 +141,7 @@ const uploadProgram = async() => {
         captureimg3: data.captureimg3,
         descimg3: data.descimg3,
         reviews: data.reviews, // Prisma should store this as JSON
+        userEmail: "",
       },
     });
     results.push(Program);
@@ -146,8 +150,8 @@ const uploadProgram = async() => {
 }
 export async function POST(req: NextRequest) {
   try {
-    await uploadOrganization();
-    return NextResponse.json({ message: "Organization data uploaded successfully"});
+    await uploadProgram();
+    return NextResponse.json({ message: "Program data uploaded successfully"});
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Failed to upload gifted data" }, { status: 500 });

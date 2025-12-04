@@ -18,7 +18,7 @@ const fetchDocument = async (type: string, key: string) => {
 
 export default function GiftedEdit() {
   const params = useParams();
-  const id = params?.id;
+  const id = decodeURIComponent((params?.id as string) || "");
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["getData", "programs", id],

@@ -2,7 +2,6 @@ import type { Groups, Status } from "@/constant/type";
 import MemberIcon from "@/vectors/editPage/member_icon";
 import PencilWhite from "@/vectors/editPage/pencil_white";
 import { Field, useFormikContext } from "formik";
-import { limit } from "@/constant/limit";
 import type { dataType } from "@/constant/type";
 import { useRef, useState } from "react";
 
@@ -189,7 +188,6 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                     Header_Text.h3 +
                     "text-end w-[3vw]  appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield]"
                   }
-                  maxLength={limit.member}
                   innerRef={memberInputRef}
                 />
                 <PencilWhite
@@ -207,7 +205,6 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   name="ig"
                   placeholder="xxxxxxxx"
                   className={Containter.contactBoxClub}
-                  maxLength={limit.contact}
                   innerRef={igInputRef}
                 />
                 <PencilWhite
@@ -224,7 +221,6 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   name="fb"
                   placeholder="xxxxxxxx"
                   className={Containter.contactBoxClub}
-                  maxLength={limit.contact}
                   innerRef={fbInputRef}
                 />
                 <PencilWhite
@@ -241,7 +237,6 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   name="others"
                   placeholder="xxxxxxxx"
                   className={Containter.contactBoxClub}
-                  maxLength={limit.contact}
                 />
                 <PencilWhite className={Header_Text.icon} />
               </div>
@@ -271,7 +266,6 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                     " w-[3vw]  appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield] text-end"
                   }
                   innerRef={memberInputRef}
-                  maxLength={limit.member}
                 />
                 <PencilWhite
                   className={Header_Text.icon + " mx-2 "}
@@ -288,7 +282,6 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   name="ig"
                   placeholder="XXXXXXXXXXXXX"
                   className={Containter.contactBoxOther}
-                  maxLength={limit.contact}
                   innerRef={igInputRef}
                 />
                 <PencilWhite
@@ -305,7 +298,6 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   name="fb"
                   placeholder="XXXXXXXXXXXXX"
                   className={Containter.contactBoxOther}
-                  maxLength={limit.contact}
                   innerRef={fbInputRef}
                 />
                 <PencilWhite
@@ -322,7 +314,6 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                   name="others"
                   placeholder="XXXXXXXXXXXXX"
                   className={Containter.contactBoxOther}
-                  maxLength={limit.contact}
                   innerRef={otherInputRef}
                 />
                 <PencilWhite

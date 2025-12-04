@@ -1,6 +1,13 @@
 export type Status = "passed" | "failed" | "pending";
 export type Groups = "clubs" | "programs" | "gifted" | "organizations";
 
+export type UserType = {
+  id: string;
+  email: string;
+  selectedDocumentId: string | null;
+  selectedDocumentType: string | null;
+};
+
 export type review = {
   count: string;
   profile: string;
@@ -9,6 +16,7 @@ export type review = {
   contact: string;
   content: string;
 };
+
 export type dataType = {
   key: string;
   logo: string;
@@ -59,6 +67,7 @@ export type gifted = {
   captureimg3: string;
   descimg3: string;
   reviews: review[];
+  userEmail: string;
 };
 
 export type club = {
@@ -83,6 +92,7 @@ export type club = {
   descimg3: string;
   logo: string;
   reviews: review[];
+  userEmail: string;
 };
 
 export type organization = {
@@ -105,6 +115,7 @@ export type organization = {
   captureimg3: string;
   descimg3: string;
   reviews: review[];
+  userEmail: string;
 };
 
 export type program = {
@@ -127,4 +138,5 @@ export type program = {
   captureimg3: string;
   descimg3: string;
   reviews: review[];
+  userEmail: string;
 };

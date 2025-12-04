@@ -13,9 +13,12 @@ const LoadingPage = ({
   return (
     <>
       <div
-        className={`transition-all overflow-hidden w-screen h-screen bg-linear-to-r from-[${from}] to-[${to}] flex items-center justify-center flex-col text-white ${
+        className={` fixed inset-0 transition-all overflow-hidden w-screen h-screen flex items-center justify-center flex-col text-white ${
           top === "ERROR!" ? "cursor-not-allowed" : "cursor-progress"
         }`}
+        style={{
+          background: `linear-gradient(to right, ${from}, ${to})`,
+        }}
       >
         <p className="font-bold text-5xl p-2">{top}</p>
         <p className="font-light text-xl p-2 ">{text}</p>

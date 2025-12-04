@@ -26,6 +26,8 @@ const getData = async (
   const res = await fetch(
     `http://localhost:3000/api/doc/getDocument?type=${type}&key=${id}`
   );
+  console.log([type, id]);
+
   const json = await res.json();
   if (!json.ok) throw new Error(json.reason);
   return json.data; // <-- return the actual document
@@ -37,7 +39,8 @@ const Page = () => {
     type: Groups;
     id: string;
   };
-  const { type, id } = params;
+  const type = params.type;
+  const id = decodeURIComponent((params?.id as string) || "");
 
   const { isPending, error, data } = useQuery<
     club | organization | program | gifted
@@ -45,6 +48,7 @@ const Page = () => {
     queryKey: ["getData", type, id],
     queryFn: async () => await getData(type, id),
   });
+
   if (isPending)
     return (
       <LoadingPage
@@ -54,6 +58,7 @@ const Page = () => {
         to="#354FB0"
       />
     );
+
   if (error)
     return (
       <LoadingPage

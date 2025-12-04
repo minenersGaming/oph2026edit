@@ -19,6 +19,7 @@ model Gifted {
     captureimg3 String
     descimg3    String
     reviews     Json? // Store reviews as JSON
+    userEmail   String
 }
 
 model Club {
@@ -44,6 +45,7 @@ model Club {
     descimg3    String?
     logo        String?
     reviews     Json?
+    userEmail   String
 }
 
 model Organization {
@@ -67,6 +69,7 @@ model Organization {
     captureimg3 String
     descimg3    String
     reviews     Json? // Store reviews as JSON
+    userEmail   String
 }
 
 model Program {
@@ -90,4 +93,5 @@ model Program {
     captureimg3 String
     descimg3    String
     reviews     Json? // Store reviews as JSON
+    userEmail   String
 }

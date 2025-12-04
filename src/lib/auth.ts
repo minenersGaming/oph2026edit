@@ -11,6 +11,20 @@ export const auth = betterAuth({
         }, 
     },
     database: prismaAdapter(prisma, {
-    provider: "mongodb",
-  }),
+        provider: "mongodb",
+    }),
+    user: {
+        additionalFields: {
+            selectedDocumentId: {
+                type: "string",
+                defaultValue: "",
+                required: false,
+            },
+            selectedDocumentType: {
+                type: "string", 
+                defaultValue: "",
+                required: false,
+            },
+        },
+    },
 })

@@ -3,7 +3,6 @@ import Delete from "@/vectors/editPage/delete";
 import { p1 } from "@/constant/textclass";
 import { useRef, useState, useEffect } from "react";
 import { useFormikContext, Field } from "formik";
-import { limit } from "@/constant/limit";
 import Pencil from "@/vectors/editPage/pencil";
 import TextEditor from "./TextEditor";
 
@@ -123,7 +122,6 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
                   " w-full  shrink-0 " +
                   (i === 1 ? " text-end " : " ")
                 }
-                maxLength={limit.review.Name}
                 innerRef={nameRef}
               />
               <Pencil
@@ -154,7 +152,6 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
                   item.h2 +
                   " w-[17%] appearance-none shrink-0 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-appearance:textfield] text-end"
                 }
-                maxLength={limit.review.tu}
                 innerRef={tuRef}
               />
               <Pencil
@@ -176,7 +173,6 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
                   "  w-full shrink-0 " +
                   (i === 1 ? " text-end " : " ")
                 }
-                maxLength={limit.review.contact}
                 innerRef={contactRef}
               />
               <Pencil

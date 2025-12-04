@@ -3,11 +3,13 @@ import type { FC } from "react";
 
 const CrossIcon: FC<{
   className?: string;
-}> = ({ className }) => {
+  onClick?: () => void;
+}> = ({ className, onClick }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       className={`${className}`}
+      onClick={onClick}
       viewBox="0 0 30 30"
       fill="none"
     >

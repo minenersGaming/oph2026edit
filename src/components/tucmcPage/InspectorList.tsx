@@ -6,6 +6,9 @@ import { useState } from "react";
 import GetIcon from "./GetIcon";
 import TickIcon from "@/vectors/tucmcPage/TickIcon";
 import CrossIcon from "@/vectors/tucmcPage/CrossIcon";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-toastify";
+import type { Status } from "@/constant/type";
 import type {
   dataType,
   gifted,
@@ -88,6 +91,38 @@ const InspectorList = ({ receivedData }: GetPageProps) => {
   } else if (icon === "clubs") {
     IconComponent = <ClubsIcon className="w-6" />;
   }
+
+  const queryClient = useQueryClient();
+  const updateStatusMutation = useMutation({
+    mutationFn: async ({
+      status,
+      type,
+      key,
+    }: {
+      status: Status;
+      type: string;
+      key: string;
+    }) => {
+      const res = await fetch(
+        `/api/tucmc/updateStatus?status=${status}&type=${type}&key=${key}`,
+        {
+          method: "POST",
+        }
+      );
+      const data = await res.json();
+      if (!res.ok || !data.ok)
+        throw new Error(data.reason || "Failed to update");
+      return data;
+    },
+    onSuccess: (_, variables) => {
+      toast.success(`Status updated to "${variables.status}"`);
+      queryClient.invalidateQueries({ queryKey: ["statusList"], exact: false });
+    },
+    onError: (error: any) => {
+      toast.error(error.message || "Server error");
+    },
+  });
+
   return (
     <div className=" w-screen flex flex-col items-center mb-2">
       <div className="border-[#D9D9D9] border rounded-[20px] flex flex-row justify-between px-4 py-5 w-[80vw] md:w-[75vw] items-center">
@@ -121,10 +156,28 @@ const InspectorList = ({ receivedData }: GetPageProps) => {
             </div>
             <div className="flex flex-row justify-end m-5 items-center">
               <div className="aspect-square w-6 lg:w-8 bg-[#19C57C] rounded flex items-center justify-center cursor-pointer transition-all hover:scale-110 m-2">
-                <TickIcon className="w-4 lg:w-6 " />
+                <TickIcon
+                  className="w-4 lg:w-6 "
+                  onClick={() =>
+                    updateStatusMutation.mutate({
+                      status: "passed",
+                      key: data.key,
+                      type: data.tag,
+                    })
+                  }
+                />
               </div>
               <div className="aspect-square w-6 lg:w-8 bg-[#F83E3E] rounded flex items-center justify-center cursor-pointer transition-all hover:scale-110 m-2">
-                <CrossIcon className="w-4  lg:w-5" />
+                <CrossIcon
+                  className="w-4  lg:w-5"
+                  onClick={() =>
+                    updateStatusMutation.mutate({
+                      status: "failed",
+                      key: data.key,
+                      type: data.tag,
+                    })
+                  }
+                />
               </div>
             </div>
           </div>

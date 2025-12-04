@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
 import { toast } from "react-toastify";
 import { useEffect } from "react";
+import { useMutation } from "@tanstack/react-query";
 
 interface RegisterFormValues {
   email: string;
@@ -16,6 +17,31 @@ interface RegisterFormValues {
 const RegisterPage = () => {
   const { data: session, isPending, error } = useSession();
   const router = useRouter();
+
+  const registerMutation = useMutation({
+    mutationFn: async (values: RegisterFormValues) => {
+      const params = new URLSearchParams({
+        email: values.email,
+        type: values.type,
+        key: values.subtype,
+      });
+
+      const res = await fetch(`/api/auth/setUserDoc?${params.toString()}`, {
+        method: "POST",
+      });
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.reason || "Error updating user");
+      return data;
+    },
+    onSuccess: (data) => {
+      toast.success("ส่งข้อมูลสำเร็จ!");
+      router.push(`/account/${formik.values.type}/${formik.values.subtype}`);
+    },
+    onError: (error: any) => {
+      toast.error(error.message || "เกิดข้อผิดพลาด");
+    },
+  });
 
   const formik = useFormik<RegisterFormValues>({
     initialValues: {
@@ -34,10 +60,7 @@ const RegisterPage = () => {
       return errors;
     },
     onSubmit: async (values) => {
-      //api?
-      toast.success("ส่งข้อมูลสำเร็จ!");
-      router.push(`/account/${values.type}/${values.subtype}` as any);
-      console.log("Form submitted:", values);
+      registerMutation.mutate(values);
     },
   });
 

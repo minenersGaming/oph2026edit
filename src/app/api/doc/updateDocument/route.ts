@@ -7,7 +7,16 @@ export async function PUT(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const type = searchParams.get("type");
-    const key = searchParams.get("key");
+    const rawKey = searchParams.get("key");
+
+    if (!rawKey) {
+      return NextResponse.json(
+        { error: "Key parameter is required" },
+        { status: 400 }
+      );
+    }
+
+    const key = decodeURIComponent(rawKey);
 
     if (!type || !key) {
       return NextResponse.json(

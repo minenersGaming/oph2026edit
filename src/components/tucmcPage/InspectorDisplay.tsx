@@ -52,7 +52,17 @@ const InspectorDisplay = ({ data }: { data: dataType }) => {
             {DescriptiveText[receivedData.tag][i]}
           </p>
 
-          <img className={imgClass} src={receivedData.section[i].captureimg} />
+          {receivedData.section[i].captureimg ? (
+            <img
+              className={imgClass}
+              src={receivedData.section[i].captureimg}
+            />
+          ) : (
+            <div className=" rounded-[20px] aspect-[1.6] m-2 lg:m-5 bg-gray-400 flex justify-center items-center w-[76vw] max-w-[400px]">
+              <p className=" text-white ">ไม่มีรูปภาพ</p>
+            </div>
+          )}
+
           <p className="text-[#354FB0] p-1 text-md lg:text-lg font-light">
             {receivedData.section[i].descimg}
           </p>
@@ -80,10 +90,17 @@ const InspectorDisplay = ({ data }: { data: dataType }) => {
             <div
               className={`flex flex-col justify-center items-center m-2 lg:min-w-35`}
             >
-              <img
-                className="rounded-[20px] p-2 aspect-square object-cover w-30 xl:w-60"
-                src={rev.profile}
-              />
+              {rev.profile ? (
+                <img
+                  className="rounded-[20px] p-2 aspect-square object-cover w-[400px] xl:w-60"
+                  src={rev.profile}
+                />
+              ) : (
+                <div className="flex items-center justify-center rounded-[20px] p-2 aspect-square object-cover bg-gray-400 w-30 xl:w-60">
+                  <p className="text-white">ไม่มีรูปภาพ</p>
+                </div>
+              )}
+
               <p
                 className={`text-[#042284] font-bold text-lg ${
                   index % 2 === 0 ? "lg:text-left" : "lg:text-right"

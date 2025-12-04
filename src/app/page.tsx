@@ -1,3 +1,11 @@
+"use client";
+import { signIn, useSession } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
+import GoogleIcon from "@/vectors/landingPage/GoogleIcon";
+import { useQuery } from "@tanstack/react-query";
+import type { UserType } from "@/constant/type";
+import LoadingPage from "@/components/LoadingPage";
+import { useEffect } from "react";
 import Topline from "@/vectors/landingPage/Topline";
 import Windows from "@/vectors/landingPage/Windows";
 import LightBeams from "@/vectors/landingPage/LightBeams";
@@ -8,10 +16,65 @@ import StarRLg from "@/vectors/landingPage/StarRLg";
 import MobileBrick from "@/vectors/landingPage/MobileBrick";
 import ToplineLg from "@/vectors/landingPage/ToplineLg";
 import LgBrick from "@/vectors/landingPage/LgBrick";
-import GoogleButton from "@/components/landingPage/googleButton";
 import Pillar from "@/vectors/landingPage/Pillar";
 
+const fetchUser = async (email: string) => {
+  const res = await fetch(
+    `http://localhost:3000/api/auth/getUser?email=${email}`
+  );
+  const result = await res.json();
+  if (!result.ok) {
+    console.log(result.reason);
+    throw new Error(result.reason || "Update failed");
+  }
+  return result.user;
+};
+
 export default function Home() {
+  const { data: session, isPending } = useSession();
+  const router = useRouter();
+
+  const {
+    data: user,
+    isLoading,
+    isError,
+  } = useQuery<UserType, Error>({
+    queryKey: ["getUser", session?.user.email],
+    queryFn: () => fetchUser(session!.user.email),
+    enabled: !!session, // only fetch if session exists
+  });
+
+  useEffect(() => {
+    if (user) {
+      if (user.selectedDocumentId && user.selectedDocumentType) {
+        router.push(
+          `/account/${user.selectedDocumentType}/${user.selectedDocumentId}`
+        );
+      } else {
+        router.push("/register");
+      }
+    } else if (isError) {
+      router.push("/register"); // fallback
+    }
+  }, [user, isError, router]);
+
+  if (isPending || isLoading)
+    return (
+      <LoadingPage
+        top="Loading.."
+        text="กำลังโหลดข้อมูลuser"
+        from="#042284"
+        to="#354FB0"
+      />
+    );
+
+  const handleLogin = async () => {
+    await signIn.social({
+      provider: "google",
+      callbackURL: "/register",
+    });
+  };
+
   return (
     <section className="h-screen bg-linear-to-bl from-[#467BCA] via-[#354FB0] via-41% to-[#042284] relative overflow-clip">
       {/*TopLine md*/}
@@ -63,7 +126,15 @@ export default function Home() {
               ลงทะเบียน
             </p>
           </div>
-          <GoogleButton />
+          <button
+            onClick={handleLogin}
+            className="mt-2 bg-linear-to-r from-[#FAD1CF] from-[1.12%] to-[#F4F2C4] to-[66.02%] cursor-pointer hover:scale-105 transition-all py-3 px-4 lg:px-11 lg:py-5 rounded-full flex justify-evenly items-center"
+          >
+            <GoogleIcon className="h-5 lg:h-7 mr-2" />
+            <p className="font-bold text-[#193596] font-[Noto_Sans_Thai] text-nowrap lg:text-xl">
+              Sign In With Google
+            </p>
+          </button>
           <div className="flex items-center justify-center mt-2">
             <p
               translate="no"

@@ -63,7 +63,8 @@ const getInitialValues = (data: gifted | club | organization | program) => {
       {
         text:
           ("activities" in data && data.activities) ||
-          ("admissions" in data && data.admissions),
+          ("admissions" in data && data.admissions) ||
+          "",
         captureimg: data.captureimg1,
         descimg: data.descimg1,
       },
@@ -71,14 +72,16 @@ const getInitialValues = (data: gifted | club | organization | program) => {
         text:
           ("benefits" in data && data.benefits) ||
           ("position" in data && data.position) ||
-          ("courses" in data && data.courses),
+          ("courses" in data && data.courses) ||
+          "",
         captureimg: data.captureimg2,
         descimg: data.descimg2,
       },
       {
         text:
           ("working" in data && data.working) ||
-          ("interests" in data && data.interests),
+          ("interests" in data && data.interests) ||
+          "",
         captureimg: data.captureimg3,
         descimg: data.descimg3,
       },
@@ -93,16 +96,6 @@ const check_empty = (values: dataType): boolean => {
   if (values.members === "") {
     toast.error("กรุณากรอกจำนวนสมาชิกให้ครบถ้วน");
     return true;
-  }
-  for (let i = 0; i < 3; i++) {
-    if (
-      values.section[i].captureimg === "" ||
-      values.section[i].descimg === "" ||
-      values.section[i].text === ""
-    ) {
-      toast.error("กรุณากรอกข้อมูลsectionให้ครบถ้วน");
-      return true;
-    }
   }
   if (values.reviews.length < 1) {
     toast.error("กรุณาใส่reviewอย่างน้อย1คน");
@@ -124,122 +117,113 @@ const check_empty = (values: dataType): boolean => {
   return false;
 };
 
-const changeDataType = (data: dataType) => {
-  switch (data.tag) {
-    case "clubs":
-      const clubData: club = {
-        key: data.key,
-        tag: data.tag,
-        status: data.status,
-        clubKey: data.key,
-        name: data.name,
-        thainame: data.thainame,
-        members: data.members,
-        ig: data.ig,
-        fb: data.fb,
-        others: data.others,
-        activities: data.section[0].text,
-        benefits: data.section[1].text,
-        working: data.section[2].text,
-        captureimg1: data.section[0].captureimg,
-        descimg1: data.section[0].descimg,
-        captureimg2: data.section[1].captureimg,
-        descimg2: data.section[1].descimg,
-        captureimg3: data.section[2].captureimg,
-        descimg3: data.section[2].descimg,
-        logo: data.logo,
-        reviews: data.reviews,
-      };
-      return clubData;
-    case "programs":
-      const programData: program = {
-        key: data.key,
-        tag: data.tag,
-        status: data.status,
-        name: data.name,
-        thainame: data.thainame,
-        members: data.members,
-        ig: data.ig,
-        fb: data.fb,
-        others: data.others,
-        admissions: data.section[0].text,
-        courses: data.section[1].text,
-        interests: data.section[2].text,
-        captureimg1: data.section[0].captureimg,
-        descimg1: data.section[0].descimg,
-        captureimg2: data.section[1].captureimg,
-        descimg2: data.section[1].descimg,
-        captureimg3: data.section[2].captureimg,
-        descimg3: data.section[2].descimg,
-        reviews: data.reviews,
-      };
-      return programData;
-    case "gifted":
-      const giftedData: gifted = {
-        key: data.key,
-        tag: data.tag,
-        status: data.status,
-        name: data.name,
-        thainame: data.thainame,
-        members: data.members,
-        ig: data.ig,
-        fb: data.fb,
-        others: data.others,
-        admissions: data.section[0].text,
-        courses: data.section[1].text,
-        interests: data.section[2].text,
-        captureimg1: data.section[0].captureimg,
-        descimg1: data.section[0].descimg,
-        captureimg2: data.section[1].captureimg,
-        descimg2: data.section[1].descimg,
-        captureimg3: data.section[2].captureimg,
-        descimg3: data.section[2].descimg,
-        reviews: data.reviews,
-      };
-      return giftedData;
-    case "organizations":
-      const organizationData: organization = {
-        key: data.key,
-        tag: data.tag,
-        status: data.status,
-        name: data.name,
-        thainame: data.thainame,
-        members: data.members,
-        ig: data.ig,
-        fb: data.fb,
-        others: data.others,
-        activities: data.section[0].text,
-        position: data.section[1].text,
-        working: data.section[2].text,
-        captureimg1: data.section[0].captureimg,
-        descimg1: data.section[0].descimg,
-        captureimg2: data.section[1].captureimg,
-        descimg2: data.section[1].descimg,
-        captureimg3: data.section[2].captureimg,
-        descimg3: data.section[2].descimg,
-        reviews: data.reviews,
-      };
-      return organizationData;
-  }
-};
 export default function GetPage({ receivedData }: GetPageProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const formik = useFormik({
-    initialValues: getInitialValues(receivedData),
-    enableReinitialize: false, //need to edit
-    onSubmit: async (values) => {
-      const hasEmptyFields = check_empty(values);
-      if (hasEmptyFields) return;
-      const uploadedData = await uploadAllImg(values);
-      if (!uploadedData) {
-        toast.error("เกิดข้อผิดพลาดในการอัปโหลดรูปภาพ");
-        throw new Error("can't upload img");
-      }
-      submitMutation.mutate(uploadedData);
-    },
-  });
+  const changeDataType = (data: dataType) => {
+    switch (data.tag) {
+      case "clubs":
+        const clubData: club = {
+          key: data.key,
+          tag: data.tag,
+          status: data.status,
+          clubKey: data.key,
+          name: data.name,
+          thainame: data.thainame,
+          members: data.members,
+          ig: data.ig,
+          fb: data.fb,
+          others: data.others,
+          activities: data.section[0].text,
+          benefits: data.section[1].text,
+          working: data.section[2].text,
+          captureimg1: data.section[0].captureimg,
+          descimg1: data.section[0].descimg,
+          captureimg2: data.section[1].captureimg,
+          descimg2: data.section[1].descimg,
+          captureimg3: data.section[2].captureimg,
+          descimg3: data.section[2].descimg,
+          logo: data.logo,
+          reviews: data.reviews,
+          userEmail: receivedData.userEmail,
+        };
+        return clubData;
+      case "programs":
+        const programData: program = {
+          key: data.key,
+          tag: data.tag,
+          status: data.status,
+          name: data.name,
+          thainame: data.thainame,
+          members: data.members,
+          ig: data.ig,
+          fb: data.fb,
+          others: data.others,
+          admissions: data.section[0].text,
+          courses: data.section[1].text,
+          interests: data.section[2].text,
+          captureimg1: data.section[0].captureimg,
+          descimg1: data.section[0].descimg,
+          captureimg2: data.section[1].captureimg,
+          descimg2: data.section[1].descimg,
+          captureimg3: data.section[2].captureimg,
+          descimg3: data.section[2].descimg,
+          reviews: data.reviews,
+          userEmail: receivedData.userEmail,
+        };
+        return programData;
+      case "gifted":
+        const giftedData: gifted = {
+          key: data.key,
+          tag: data.tag,
+          status: data.status,
+          name: data.name,
+          thainame: data.thainame,
+          members: data.members,
+          ig: data.ig,
+          fb: data.fb,
+          others: data.others,
+          admissions: data.section[0].text,
+          courses: data.section[1].text,
+          interests: data.section[2].text,
+          captureimg1: data.section[0].captureimg,
+          descimg1: data.section[0].descimg,
+          captureimg2: data.section[1].captureimg,
+          descimg2: data.section[1].descimg,
+          captureimg3: data.section[2].captureimg,
+          descimg3: data.section[2].descimg,
+          reviews: data.reviews,
+          userEmail: receivedData.userEmail,
+        };
+        return giftedData;
+      case "organizations":
+        const organizationData: organization = {
+          key: data.key,
+          tag: data.tag,
+          status: data.status,
+          name: data.name,
+          thainame: data.thainame,
+          members: data.members,
+          ig: data.ig,
+          fb: data.fb,
+          others: data.others,
+          activities: data.section[0].text,
+          position: data.section[1].text,
+          working: data.section[2].text,
+          captureimg1: data.section[0].captureimg,
+          descimg1: data.section[0].descimg,
+          captureimg2: data.section[1].captureimg,
+          descimg2: data.section[1].descimg,
+          captureimg3: data.section[2].captureimg,
+          descimg3: data.section[2].descimg,
+          reviews: data.reviews,
+          userEmail: receivedData.userEmail,
+        };
+        return organizationData;
+    }
+  };
+
   //need more edit
   const updateProgram = async (data: dataType) => {
     const sendData: club | program | organization | gifted =
@@ -255,23 +239,38 @@ export default function GetPage({ receivedData }: GetPageProps) {
     const result = await res.json();
     if (!res.ok) {
       console.log(result.reason);
-
       throw new Error(result.reason || "Update failed");
     }
-
     return result;
   };
 
   const submitMutation = useMutation({
     mutationFn: updateProgram,
     onSuccess: (data) => {
+      console.log("getData", receivedData.tag, receivedData.key);
       queryClient.invalidateQueries({
         queryKey: ["getData", receivedData.tag, receivedData.key],
+        exact: true, // Add this to ensure exact match
       });
       toast.success(data.reason);
     },
     onError: (error) => {
       toast.error(error.message);
+    },
+  });
+
+  const formik = useFormik({
+    initialValues: getInitialValues(receivedData),
+    enableReinitialize: false, //need to edit
+    onSubmit: async (values) => {
+      const hasEmptyFields = check_empty(values);
+      if (hasEmptyFields) return;
+      const uploadedData = await uploadAllImg(values);
+      if (!uploadedData) {
+        toast.error("เกิดข้อผิดพลาดในการอัปโหลดรูปภาพ");
+        throw new Error("can't upload img");
+      }
+      submitMutation.mutate(uploadedData);
     },
   });
 
