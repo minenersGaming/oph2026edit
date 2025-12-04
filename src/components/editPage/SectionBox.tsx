@@ -39,7 +39,7 @@ const sectionClass = {
 };
 
 const SmHeaderText: Record<string, Record<number, string>> = {
-  club: {
+  clubs: {
     0: "ชมรมนี้ทำอะไร",
     1: "ประโยชน์ที่ได้รับจากการเข้าชมรม",
     2: "ผลงานของชมรม",
@@ -49,12 +49,12 @@ const SmHeaderText: Record<string, Record<number, string>> = {
     1: "ประโยชน์ของโครงการ",
     2: "ใครสามารถเข้าร่วม",
   },
-  program: {
+  programs: {
     0: "โปรแกรมนี้คืออะไร",
     1: "เนื้อหาที่เรียน",
     2: "เส้นทางอาชีพ",
   },
-  organization: {
+  organizations: {
     0: "องค์กรนี้ทำอะไร",
     1: "บทบาทสำคัญ",
     2: "วิธีเข้าร่วม",
@@ -117,7 +117,7 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
           <p className={sectionClass.header}>
             {SmHeaderText[type]?.[index] ?? ""}
           </p>
-          <div className="hidden md:block md:">
+          <div className="hidden md:block">
             <HeaderSection data={{ type, section: index }} />
           </div>
 
