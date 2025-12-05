@@ -6,9 +6,8 @@ export default async function proxy(request: NextRequest) {
   const currentPath = decodeURIComponent(path);
   const url = new URL(request.url);
 
-  // Call your API route
   const res = await fetch(`${url.origin}/api/auth/check-session`, {
-    headers: request.headers, // pass cookies/auth headers
+    headers: request.headers,
   });
   const json = await res.json();
   
