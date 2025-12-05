@@ -87,7 +87,7 @@ const Page = () => {
       </div>
       <div
         onClick={handleOnclick}
-        className="gap-2 gradient-blue rounded-full flex flex-row justify-center items-center px-20 py-1 cursor-pointer hover:scale-105 transition-all"
+        className="gap-2 gradient-blue rounded-full flex flex-row justify-center items-center px-20 py-1 cursor-pointer hover:scale-105 transition-all duration-300"
       >
         <p className="text-white text-xl">แก้ไข</p>
         <EditIcon className="w-3 mx-1" />
@@ -106,7 +106,7 @@ const Page = () => {
         <p className="text-xl">แก้ไขข้อมูลหน่วยงาน</p>
         <p className="text-gray-500">ข้อมูลจะแสดงผลในหน้าเว็บไซต์</p>
       </div>
-      <p onClick={handleLogOut} className="text-gray-700 text-sm underline cursor-pointer">Log Out</p>
+      <p onClick={handleLogOut} className="relative text-sm text-neutral-500 before:absolute before:bottom-0 before:left-0 before:h-[1px] before:w-0 before:bg-neutral-500 before:transition-all before:duration-300 hover:before:w-full cursor-pointer">Log Out</p>
     </div>
   );
 };

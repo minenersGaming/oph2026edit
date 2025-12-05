@@ -118,19 +118,20 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
             onChange={handleFileChange}
           />
           {preview ? (
-            <div className={Object.img + "relative overflow-hidden "}>
+            <div className={Object.img + "relative overflow-hidden group"}>
               <img
                 className="w-full h-auto aspect-square "
                 src={preview}
                 onClick={handleImgOnclick}
               ></img>
+              <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30 transition-opacity duration-300 pointer-events-none" />
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={2}
                 stroke="white"
-                className="absolute top-1/2 left-1/2 w-[6vw] h-[6vw] -translate-x-1/2 -translate-y-1/2"
+                className="absolute pointer-events-none top-1/2 left-1/2 w-[6vw] h-[6vw] -translate-x-1/2 -translate-y-1/2"
               >
                 <path
                   strokeLinecap="round"
@@ -143,10 +144,12 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
             <div
               className={
                 Object.img +
-                " bg-gray-400 relative flex items-center justify-center"
+                " bg-gray-400 relative flex items-center space-y-2 justify-center group"
               }
               onClick={handleImgOnclick}
             >
+              <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30  transition-opacity duration-300 pointer-events-none" />
+
               {/* Centered SVG */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -154,7 +157,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
                 viewBox="0 0 24 24"
                 strokeWidth={2}
                 stroke="white"
-                className="w-[6vw] h-[6vw]"
+                className="w-[6vw] h-[6vw] pointer-events-none"
               >
                 <path
                   strokeLinecap="round"
@@ -164,7 +167,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
               </svg>
 
               {/* Text below SVG */}
-              <p className=" whitespace-nowrap absolute top-[70%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-white text-[2vw]  text-center">
+              <p className="pointer-events-none whitespace-nowrap absolute top-[70%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-white text-[2vw]  text-center">
                 คลิกเพื่ออัปโหลด
               </p>
             </div>
