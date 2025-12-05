@@ -12,20 +12,11 @@ const nextConfig: NextConfig = {
 		],
 	},
 	
-	// Add Prisma support for Vercel serverless
-	webpack: (config, { isServer }) => {
-		if (isServer) {
-			config.externals.push({
-				'utf-8-validate': 'commonjs utf-8-validate',
-				'bufferutil': 'commonjs bufferutil',
-			});
-		}
-		return config;
-	},
+	// Updated for Next.js 16 - moved from experimental
+	serverExternalPackages: ['@prisma/client', '@prisma/engines'],
 	
-	experimental: {
-		serverComponentsExternalPackages: ['@prisma/client', '@prisma/engines'],
-	},
+	// Add empty turbopack config to silence the webpack warning
+	turbopack: {},
 };
 
 export default nextConfig;

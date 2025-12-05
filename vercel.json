@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "src/app/**/*.ts": {
+      "includeFiles": "generated/prisma/**"
+    },
+    "src/app/**/*.js": {
+      "includeFiles": "generated/prisma/**"
+    }
+  }
+}
