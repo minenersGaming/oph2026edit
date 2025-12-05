@@ -73,7 +73,7 @@ const Page = () => {
     <div className="flex flex-col items-center justify-center h-screen space-y-3">
       <p className="">ข้อมูลหน่วยงาน</p>
       <div className="flex flex-col items-center justify-center">
-        <p className="bg-clip-text text-transparent font-bold bg-linear-to-r from-[#4A9FEE] via-[#354FB0] to-[#042284] text-3xl lg:text-4xl">
+        <p className="text-center bg-clip-text text-transparent font-bold bg-linear-to-r from-[#4A9FEE] via-[#354FB0] to-[#042284] text-3xl lg:text-4xl">
           {data.thainame}
         </p>
         <p className="uppercase text-gray-500 text-xl">{data.name}</p>
