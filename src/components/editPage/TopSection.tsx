@@ -37,7 +37,7 @@ const TopSection = ({ status }: InputDataType) => {
             {"สถานะ :"}
           </p>
           <div
-          className="w-6 h-6 rounded-full mr-2"
+          className="size-3 lg:size-4 xl:size-5 rounded-full mr-1 lg:mr-2"
           style={{ backgroundColor: statusDisplay[status].color }}
         ></div>
           <p
@@ -78,7 +78,7 @@ const TopSection = ({ status }: InputDataType) => {
             buttonweight
           }
         >
-          <p className={" text-white " + item.h2}>ส่งการแก้ไข</p>
+          <p className={" text-white cursor-pointer" + item.h2}>ส่งการแก้ไข</p>
         </button>
       </div>
     </>

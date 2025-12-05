@@ -12,6 +12,7 @@ import type {
   gifted,
 } from "@/constant/type";
 import { useParams } from "next/navigation";
+import { signOut } from "@/lib/auth-client";
 
 const statusDisplay = {
   passed: { text: "ผ่านการตรวจสอบ", color: "#19C57C" },
@@ -69,6 +70,11 @@ const Page = () => {
     if (route) router.push(route as any);
   };
 
+  const handleLogOut = async () => {
+    await signOut();
+    router.push("/");
+  }
+
   return (
     <div className="flex flex-col items-center justify-center h-screen space-y-3">
       <p className="">ข้อมูลหน่วยงาน</p>
@@ -100,6 +106,7 @@ const Page = () => {
         <p className="text-xl">แก้ไขข้อมูลหน่วยงาน</p>
         <p className="text-gray-500">ข้อมูลจะแสดงผลในหน้าเว็บไซต์</p>
       </div>
+      <p onClick={handleLogOut} className="text-gray-700 text-sm underline cursor-pointer">Log Out</p>
     </div>
   );
 };
