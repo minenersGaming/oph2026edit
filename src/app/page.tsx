@@ -63,7 +63,7 @@ export default function Home() {
         <LightBeams className="h-screen" />
       </div>
       {/* window md */}
-      <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end h-full lg:w-[80vw] space-y-16 z-30 relative">
+      <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end h-full lg:w-[80vw] space-y-16 z-30  lg:relative">
         <div className="-mt-10 lg:absolute lg:right-1/2 -bottom-40">
           <Windows className="h-[40vh] lg:h-[105vh] " />
         </div>
@@ -79,7 +79,7 @@ export default function Home() {
           </div>
           <button
             onClick={handleLogin}
-            className="mt-2 bg-linear-to-r from-[#FAD1CF] from-[1.12%] to-[#F4F2C4] to-[66.02%] cursor-pointer hover:scale-105 transition-all py-3 px-4 lg:px-11 lg:py-5 rounded-full flex justify-evenly items-center"
+            className="mt-2 bg-linear-to-r from-[#FAD1CF] from-[1.12%] to-[#F4F2C4] to-[66.02%] cursor-pointer hover:scale-105 transition-all py-3 px-4 lg:px-11 lg:py-5 rounded-full flex justify-evenly items-center  z-9999"
           >
             <GoogleIcon className="h-5 lg:h-7 mr-2" />
             <p className="font-bold text-[#193596] font-[Noto_Sans_Thai] text-nowrap lg:text-xl">
