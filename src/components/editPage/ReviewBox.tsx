@@ -7,7 +7,7 @@ import Pencil from "@/vectors/editPage/pencil";
 import TextEditor from "./TextEditor";
 import { toast } from "react-toastify";
 
-const maxSizeMB = 2;
+const maxSizeMB = 5;
 
 const container = {
   ImgHeaderBox:
@@ -120,7 +120,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
                   item.img + "relative overflow-hidden cursor-pointer group"
                 }
               >
-              <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30  transition-opacity duration-300 pointer-events-none" />
+                <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30  transition-opacity duration-300 pointer-events-none" />
                 <img
                   className="w-full h-auto aspect-square "
                   src={preview}
@@ -151,7 +151,7 @@ export default function ReviewBox({ data, i, formik }: ReviewBoxProps) {
                 }
                 onClick={handleImgClick}
               >
-              <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30  transition-opacity duration-300 pointer-events-none" />
+                <div className="absolute inset-0 bg-gray-600 rounded-md md:rounded-[23px] opacity-0 group-hover:opacity-30  transition-opacity duration-300 pointer-events-none" />
                 {/* Centered SVG */}
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center z-10">
                   <svg

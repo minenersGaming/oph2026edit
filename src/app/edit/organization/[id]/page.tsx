@@ -6,6 +6,8 @@ import type { organization } from "@/constant/type";
 import { useQuery } from "@tanstack/react-query";
 import GetPage from "../../getPage";
 import LoadingPage from "@/components/LoadingPage";
+import { useSession } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 const fetchDocument = async (type: string, key: string) => {
   const res = await fetch(`/api/doc/getDocument?type=${type}&key=${key}`);
@@ -17,6 +19,8 @@ const fetchDocument = async (type: string, key: string) => {
 };
 
 export default function GiftedEdit() {
+  const { data: session, isPending: sessionLoading } = useSession();
+  const router = useRouter();
   const params = useParams();
   const id = decodeURIComponent((params?.id as string) || "");
 
@@ -33,5 +37,14 @@ export default function GiftedEdit() {
         text={`เกิดข้อผิดพลาดในการแสดงข้อมูล (${error.message})`}
       />
     );
+
+  if (!data || !session?.user?.email) {
+    router.replace("/");
+    return null;
+  }
+  if (session.user.email !== data.userEmail) {
+    router.replace("/");
+    return null;
+  }
   return <>{data && <GetPage receivedData={data} />}</>;
 }

@@ -15,7 +15,8 @@ import Image from "next/image";
 const ReactQuillNew = dynamic(() => import("react-quill-new"), {
   ssr: false,
 });
-const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB limit
+
+const maxSizeMB = 5;
 
 const sectionClass = {
   section: " flex flex-col " + " mb-10 " + " ",
@@ -114,8 +115,8 @@ const SectionBlock = ({ index, type }: SectionBlockProps) => {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      if (file.size > MAX_FILE_SIZE) {
-        toast.error("ขนาดไฟล์ภาพต้องไม่เกิน 2 MB");
+      if (file.size > maxSizeMB * 1024 * 1024) {
+        toast.error(`ขนาดไฟล์ภาพต้องไม่เกิน ${maxSizeMB} MB`);
         return;
       }
       const reader = new FileReader();

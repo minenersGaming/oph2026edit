@@ -18,47 +18,7 @@ import ToplineLg from "@/vectors/landingPage/ToplineLg";
 import LgBrick from "@/vectors/landingPage/LgBrick";
 import Pillar from "@/vectors/landingPage/Pillar";
 
-const fetchUser = async (email: string) => {
-  const res = await fetch(`/api/auth/getUser?email=${email}`);
-  const result = await res.json();
-  if (!result.ok) {
-    console.log(result.reason);
-    throw new Error(result.reason || "Update failed");
-  }
-  return result.user;
-};
-
 export default function Home() {
-  const { data: session, isPending } = useSession();
-  const router = useRouter();
-
-  const {
-    data: user,
-    isLoading,
-    isError,
-  } = useQuery<UserType, Error>({
-    queryKey: ["getUser", session?.user.email],
-    queryFn: () => fetchUser(session!.user.email),
-    enabled: !!session, // only fetch if session exists
-  });
-
-  useEffect(() => {
-    if (user) {
-      if (user.selectedDocumentId && user.selectedDocumentType) {
-        router.push(
-          `/account/${user.selectedDocumentType}/${user.selectedDocumentId}`
-        );
-      } else {
-        router.push("/register");
-      }
-    } else if (isError) {
-      router.push("/register"); // fallback
-    }
-  }, [user, isError, router]);
-
-  if (isPending || isLoading)
-    return <LoadingPage top="Loading.." text="กำลังโหลดข้อมูลผู้ใช้" />;
-
   const handleLogin = async () => {
     await signIn.social({
       provider: "google",

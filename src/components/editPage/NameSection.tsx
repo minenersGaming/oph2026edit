@@ -5,7 +5,7 @@ import { Field, useFormikContext } from "formik";
 import type { dataType } from "@/constant/type";
 import { useRef, useState } from "react";
 import { toast } from "react-toastify";
-const maxSizeMB = 1;
+const maxSizeMB = 5;
 
 const BoxImgRounded =
   " rounded-xl " + " md:rounded-[30px] " + " lg:rounded-[2vw] ";
