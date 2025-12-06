@@ -148,10 +148,14 @@ const uploadProgram = async() => {
 }
     console.log("Program created:", results);
 }
+
 export async function POST(req: NextRequest) {
   try {
     await uploadProgram();
-    return NextResponse.json({ message: "Program data uploaded successfully"});
+    await uploadOrganization();
+    await uploadClub();
+    await uploadGifted();
+    return NextResponse.json({ message: "data uploaded successfully"});
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Failed to upload gifted data" }, { status: 500 });
