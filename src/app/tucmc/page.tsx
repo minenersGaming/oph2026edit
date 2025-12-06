@@ -67,7 +67,7 @@ const TUCMC = () => {
                 className="h-8 hover:scale-105 transition-all"
               />
               {showDropdown && (
-                <div className="absolute right-0 mt-2 bg-white border rounded shadow-lg z-50">
+                <div className="absolute right-0 mt-2 bg-white border rounded shadow-lg z-50 w-50">
                   {statuses.map((s) => (
                     <div
                       key={s}
@@ -77,7 +77,7 @@ const TUCMC = () => {
                         setShowDropdown(false);
                       }}
                     >
-                      {s}
+                      {statusDisplay[s].text}
                     </div>
                   ))}
                 </div>
@@ -89,9 +89,15 @@ const TUCMC = () => {
         </div>
         <div>
           <div className="flex flex-col w-screen justify-center mb-10 ">
-            {data?.map((item: club | organization | program | gifted) => (
-              <InspectorList receivedData={item} />
-            ))}
+            {data.length === 0 ? (
+              <p className="w-screen flex justify-center items-center text-gray-500 p-2">
+                ไม่มีหน่วยงานที่ตรงตามตัวกรอง
+              </p>
+            ) : (
+              data?.map((item: club | organization | program | gifted) => (
+                <InspectorList receivedData={item} />
+              ))
+            )}
           </div>
         </div>
       </div>
