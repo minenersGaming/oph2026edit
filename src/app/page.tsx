@@ -64,7 +64,7 @@ export default function Home() {
       </div>
       {/* window md */}
       <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end h-full lg:w-[80vw] space-y-16 z-30  lg:relative">
-        <div className="-mt-10 lg:absolute lg:right-1/2 -bottom-40">
+        <div className="-mt-10 lg:absolute lg:right-1/2 -bottom-40 z-30">
           <Windows className="h-[40vh] lg:h-[105vh] " />
         </div>
         <div className="h-40 flex flex-col items-center justify-center space-y-2 w-[250px] lg:w-[300px]">
