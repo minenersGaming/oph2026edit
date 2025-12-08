@@ -29,7 +29,7 @@ export default function Home() {
   return (
     <section className="h-screen bg-linear-to-bl from-[#467BCA] via-[#354FB0] via-41% to-[#042284] relative overflow-clip">
       {/*TopLine md*/}
-      <div className="absolute w-full h-auto flex justify-center pt-0 lg:hidden z-5">
+      <div className="absolute w-full h-auto flex justify-center pt-0 lg:hidden z-45">
         <Topline className="w-[80vw] h-auto block" />
       </div>
       {/*TopLine lg*/}
@@ -51,7 +51,7 @@ export default function Home() {
       {/*star md*/}
       <div className="absolute ml-3 h-screen justify-start flex z-40 lg:hidden">
         <StarL className="w-1/2" />
-        <StarR className="w-1/2" />
+        <StarR className="w-1/2 mt-[-70]" />
       </div>
       {/*star lg*/}
       <div className="absolute h-screen hidden lg:block z-40">
@@ -63,7 +63,7 @@ export default function Home() {
         <LightBeams className="h-screen" />
       </div>
       {/* window md */}
-      <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end h-full lg:w-[80vw] space-y-16 z-30  lg:relative">
+      <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end h-full lg:w-[80vw] space-y-16 z-30 lg:relative">
         <div className="-mt-10 lg:absolute lg:right-1/2 -bottom-40 z-30">
           <Windows className="h-[40vh] lg:h-[105vh] " />
         </div>
