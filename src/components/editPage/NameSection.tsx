@@ -265,7 +265,7 @@ const NameSection = ({ receivedData }: NameSectionProps) => {
               <p className={Header_Text.h3 + " flex "}>
                 สมาชิก
                 <Field
-                  type="number"
+                  type="text"
                   name="members"
                   placeholder="0"
                   className={

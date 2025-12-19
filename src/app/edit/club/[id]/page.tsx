@@ -8,6 +8,7 @@ import GetPage from "../../getPage";
 import LoadingPage from "@/components/LoadingPage";
 import { useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 const fetchDocument = async (type: string, key: string) => {
   const res = await fetch(`/api/doc/getDocument?type=${type}&key=${key}`);
@@ -30,6 +31,17 @@ export default function GiftedEdit() {
     queryFn: () => fetchDocument("clubs", id as string),
   });
 
+  useEffect(() => {
+    if (sessionLoading || isLoading) return;
+    if (!data || !session?.user?.email) {
+      router.replace("/");
+      return;
+    }
+    if (session.user.email !== data.userEmail) {
+      router.replace("/");
+    }
+  }, [data, session, isLoading, sessionLoading, router]);
+
   if (isLoading || sessionLoading)
     return <LoadingPage top="Loading..." text="กำลังโหลดข้อมูล" />;
   if (error)
@@ -39,13 +51,5 @@ export default function GiftedEdit() {
         text={`เกิดข้อผิดพลาดในการแสดงข้อมูล (${error.message})`}
       />
     );
-  if (!data || !session?.user?.email) {
-    router.replace("/");
-    return null;
-  }
-  if (session.user.email !== data.userEmail) {
-    router.replace("/");
-    return null;
-  }
   return <>{data && <GetPage receivedData={data} />}</>;
 }
