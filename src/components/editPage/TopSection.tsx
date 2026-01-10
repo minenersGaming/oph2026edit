@@ -37,9 +37,9 @@ const TopSection = ({ status }: InputDataType) => {
             {"สถานะ :"}
           </p>
           <div
-          className="size-3 lg:size-4 xl:size-5 rounded-full mr-1 lg:mr-2"
-          style={{ backgroundColor: statusDisplay[status].color }}
-        ></div>
+            className="size-3 lg:size-4 xl:size-5 rounded-full mr-1 lg:mr-2"
+            style={{ backgroundColor: statusDisplay[status].color }}
+          ></div>
           <p
             className={"text-[#354FB0] " + item.h2}
             style={{ color: display.color }}
@@ -69,7 +69,7 @@ const TopSection = ({ status }: InputDataType) => {
             <p className={" gradient-text-blue " + item.h2}>preview</p>
           </div>
         </div> */}
-        <button
+        {/* <button
           type="submit"
           className={
             " gradient-blue transition-all hover:scale-105  " +
@@ -79,7 +79,7 @@ const TopSection = ({ status }: InputDataType) => {
           }
         >
           <p className={" text-white cursor-pointer" + item.h2}>ส่งการแก้ไข</p>
-        </button>
+        </button> */}
       </div>
     </>
   );
